@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'tests/generate_localizations.py'
+      - '.github/workflows/localize.yml'
 permissions:
   contents: write
 concurrency:
