@@ -25,7 +25,10 @@ def read_table(path: Path) -> dict[str, str]:
     return entries
 
 
-LANGUAGES = ("zh-Hans", "de", "ar", "it", "es", "ko", "pt-BR", "ru", "pl", "tr", "th", "vi", "ja")
+LANGUAGES = ("zh-Hans", "de", "ar", "it", "es", "ko", "pt-BR", "ru", "pl", "tr", "th", "vi", "ja",
+             "fr", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "el", "he",
+             "uk", "id", "ms", "hi", "bn", "ta", "ur", "fa", "bg", "hr", "sr", "sl",
+             "et", "lv", "lt", "is", "ca", "fil")
 # Embeddings, overrides and isolates can hide or reorder text; the plain
 # LRM/RLM marks are allowed (Arabic uses LRM before a path like /private/var).
 BIDI_CONTROLS = re.compile("[\u202a-\u202e\u2066-\u2069]")
@@ -109,6 +112,14 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn("wq_alert_action(wqp_type_key(t)", source)
         self.assertNotRegex(source, r"wq_alert_action\(\s*wqp_type_name\(")
         self.assertIn("return WQVerbatim(WQLocalized(wqp_type_key(t)));", source)
+
+
+    def test_location_permission_prompt_is_localized_everywhere(self):
+        expected = {"en", *LANGUAGES}
+        for language in expected:
+            table = read_table(ROOT / f"{language}.lproj/InfoPlist.strings")
+            self.assertIn("NSLocationWhenInUseUsageDescription", table, language)
+            self.assertTrue(table["NSLocationWhenInUseUsageDescription"].strip(), language)
 
     def test_localized_lookup_honors_verbatim(self):
         source = (ROOT / "WQLocalization.m").read_text(encoding="utf-8")
