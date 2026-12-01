@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "WQ Files uses one location fix when it opens to choose a language for your country. Location is not tracked in the background.";

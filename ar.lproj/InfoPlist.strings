@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "يستخدم WQ Files تحديد موقع واحدًا عند فتح التطبيق لاختيار اللغة المناسبة لبلدك. لا يتم تتبع الموقع في الخلفية.";

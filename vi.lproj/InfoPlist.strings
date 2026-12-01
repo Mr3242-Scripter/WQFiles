@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "WQ Files chỉ lấy vị trí một lần khi mở ứng dụng để chọn ngôn ngữ cho quốc gia của bạn. Ứng dụng không theo dõi vị trí trong nền.";

@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "При запуске WQ Files один раз определяет местоположение, чтобы выбрать язык для вашей страны. В фоновом режиме местоположение не отслеживается.";

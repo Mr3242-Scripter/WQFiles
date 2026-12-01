@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "WQ Files는 실행될 때 위치를 한 번만 확인하여 해당 국가의 언어를 선택합니다. 백그라운드에서 위치를 추적하지 않습니다.";

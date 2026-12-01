@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "WQ Files verwendet beim Öffnen einmalig Ihren Standort, um eine Sprache für Ihr Land auszuwählen. Im Hintergrund wird Ihr Standort nicht verfolgt.";

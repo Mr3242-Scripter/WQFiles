@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "Quando si apre, WQ Files rileva la posizione una sola volta per scegliere una lingua per il tuo Paese. La posizione non viene tracciata in background.";

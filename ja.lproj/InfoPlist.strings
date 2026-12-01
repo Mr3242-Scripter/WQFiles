@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "WQ Filesは起動時に位置情報を1回だけ取得し、国に応じた言語を選択します。バックグラウンドで位置情報を追跡することはありません。";

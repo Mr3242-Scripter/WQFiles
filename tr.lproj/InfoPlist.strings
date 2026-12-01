@@ -1,0 +1,2 @@
+/* Location permission explanation */
+"NSLocationWhenInUseUsageDescription" = "WQ Files, ülkeniz için bir dil seçmek üzere açıldığında konumu yalnızca bir kez alır. Konum arka planda izlenmez.";
