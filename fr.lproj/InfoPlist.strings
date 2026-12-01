@@ -1,0 +1,2 @@
+/* Autorisation de localisation */
+"NSLocationWhenInUseUsageDescription" = "WQ Files utilise une seule position à son ouverture pour choisir la langue correspondant à votre pays. Votre position n’est pas suivie en arrière-plan.";
