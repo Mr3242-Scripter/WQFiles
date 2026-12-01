@@ -1189,3 +1189,7 @@
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ มีไฟล์จากข้อมูลสำรองอีกครั้ง ข้อมูลก่อนหน้าเก็บไว้เป็นข้อมูลสำรอง %@%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "สำเนาไม่ตรงกับต้นฉบับ (%@) บันทึกแสดงความแตกต่างทั้งหมด";
 "Release Notes" = "บันทึกประจำรุ่น";
+
+/* GPS language selection */
+"Use GPS for Language" = "ใช้ GPS เพื่อเลือกภาษา";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "เมื่อเปิดใช้ WQ Files จะขอตำแหน่งเพียงครั้งเดียวทุกครั้งที่เปิดแอป แล้วเลือกภาษาที่รองรับตามประเทศ จะไม่มีการติดตามตำแหน่งในเบื้องหลัง";

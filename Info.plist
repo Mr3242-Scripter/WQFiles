@@ -100,6 +100,8 @@
 	<string>26.0</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Wi-Fi Sharing lets browsers on your network open the folder you share.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>WQ Files uses one location fix when it opens to choose a language for your country. Location is not tracked in the background.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -1189,3 +1189,7 @@
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@에 백업의 파일이 다시 들어갔습니다. 이전 데이터는 백업 %@(으)로 보관됩니다.%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "사본이 원본과 일치하지 않습니다(%@). 모든 차이는 로그에 나와 있습니다";
 "Release Notes" = "릴리스 노트";
+
+/* GPS language selection */
+"Use GPS for Language" = "언어 선택에 GPS 사용";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "켜면 WQ Files가 실행될 때마다 위치를 한 번만 확인하고 국가에 맞는 지원 언어를 선택합니다. 백그라운드에서 위치를 추적하지 않습니다.";

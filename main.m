@@ -41,6 +41,8 @@
 #import "WQInspector.h"
 #import <AVKit/AVKit.h>
 #import <AVFoundation/AVFoundation.h>
+#import <CoreLocation/CoreLocation.h>
+#import <math.h>
 #import <objc/runtime.h>
 #import <sys/mount.h>
 
@@ -113,6 +115,8 @@ static NSString *const kWQShowFolderSizesPref = @"WQShowFolderSizes";
 static const NSTimeInterval kWQFolderSizeMaxAge = 600;
 static NSString *const kWQFolderSizesFooter = @"Show Folder Sizes: shows how much space each folder takes, measured in the background with the folders on screen first. Every file below each folder is read for this, so large folders and App Data take a while. Sizes are kept for ten minutes; pull down to measure again.";
 static NSString *const kWQShortcutsFooter = @"Allow Shortcuts to Change Files: WQ Files adds actions to the Shortcuts app. Listing a folder and getting a file always work. When on, shortcuts and automations can also copy, move, rename, save and delete files, clean an app's caches and back up an app, without asking each time. Deleting and cleaning also need Allow Deleting.";
+static NSString *const kWQGPSLanguagePref = @"WQUseGPSForLanguage";
+static NSString *const kWQGPSLanguageFooter = @"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background.";
 
 // The switch row, the same in both Settings designs.
 static void wq_configure_shortcuts_row(UITableViewCell *cell, UIListContentConfiguration *c)
@@ -131,6 +135,142 @@ static void wq_configure_shortcuts_row(UITableViewCell *cell, UIListContentConfi
 }
 
 static NSString *const kWQStoreIconsFooter = @"App Store Icons: other apps' icons can't be read with worse_query. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps and your region to Apple. Sideloaded apps keep the placeholder.";
+
+static NSString *wq_language_for_country(NSString *country)
+{
+    static NSDictionary<NSString *, NSString *> *mapping;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        mapping = @{
+            @"US":@"en", @"GB":@"en", @"IE":@"en", @"AU":@"en", @"NZ":@"en", @"ZA":@"en",
+            @"FR":@"fr", @"BE":@"fr", @"LU":@"fr", @"MC":@"fr",
+            @"DE":@"de", @"AT":@"de", @"CH":@"de",
+            @"ES":@"es", @"MX":@"es", @"AR":@"es", @"CL":@"es", @"CO":@"es", @"PE":@"es",
+            @"IT":@"it", @"SM":@"it", @"VA":@"it", @"JP":@"ja", @"KR":@"ko", @"PL":@"pl",
+            @"BR":@"pt-BR", @"PT":@"pt-BR", @"RU":@"ru", @"BY":@"ru", @"KZ":@"ru",
+            @"TH":@"th", @"TR":@"tr", @"VN":@"vi", @"CN":@"zh-Hans", @"SG":@"zh-Hans",
+            @"SA":@"ar", @"AE":@"ar", @"EG":@"ar", @"MA":@"ar", @"DZ":@"ar", @"TN":@"ar",
+            @"NL":@"nl", @"SE":@"sv", @"DK":@"da", @"NO":@"nb", @"FI":@"fi",
+            @"CZ":@"cs", @"SK":@"sk", @"HU":@"hu", @"RO":@"ro", @"GR":@"el",
+            @"IL":@"he", @"UA":@"uk", @"ID":@"id", @"MY":@"ms", @"IN":@"hi",
+            @"BD":@"bn", @"LK":@"ta", @"PK":@"ur", @"IR":@"fa",
+            @"BG":@"bg", @"HR":@"hr", @"RS":@"sr", @"SI":@"sl",
+            @"EE":@"et", @"LV":@"lv", @"LT":@"lt", @"IS":@"is", @"PH":@"fil"
+        };
+    });
+    NSString *wanted = mapping[country.uppercaseString];
+    if (!wanted.length) return nil;
+    NSArray<NSString *> *available = NSBundle.mainBundle.localizations;
+    for (NSString *code in available)
+        if ([code caseInsensitiveCompare:wanted] == NSOrderedSame) return code;
+    NSString *base = [[wanted componentsSeparatedByString:@"-"] firstObject];
+    for (NSString *code in available) {
+        NSString *canonical = [NSLocale canonicalLanguageIdentifierFromString:code];
+        NSString *codeBase = [[canonical componentsSeparatedByString:@"-"] firstObject];
+        if ([codeBase caseInsensitiveCompare:base] == NSOrderedSame) return code;
+    }
+    return nil;
+}
+
+@interface WQGPSLanguageLocator : NSObject <CLLocationManagerDelegate>
+@property (nonatomic, strong) CLLocationManager *manager;
+@property (nonatomic, strong) CLGeocoder *geocoder;
+@property (nonatomic) BOOL requestStarted;
+@end
+
+@implementation WQGPSLanguageLocator
+
+- (instancetype)init
+{
+    if ((self = [super init])) {
+        _manager = [CLLocationManager new];
+        _manager.delegate = self;
+        _manager.desiredAccuracy = kCLLocationAccuracyKilometer;
+        _manager.distanceFilter = kCLDistanceFilterNone;
+        _geocoder = [CLGeocoder new];
+    }
+    return self;
+}
+
+- (void)startIfEnabled
+{
+    if (![NSUserDefaults.standardUserDefaults boolForKey:kWQGPSLanguagePref]) return;
+    [self handleAuthorization:_manager.authorizationStatus];
+}
+
+- (void)handleAuthorization:(CLAuthorizationStatus)status
+{
+    if (self.requestStarted) return;
+    if (status == kCLAuthorizationStatusNotDetermined) {
+        [_manager requestWhenInUseAuthorization];
+        return;
+    }
+    if (status != kCLAuthorizationStatusAuthorizedWhenInUse &&
+        status != kCLAuthorizationStatusAuthorizedAlways) {
+        wq_log(@"GPS language: location permission unavailable (%d)", (int)status);
+        return;
+    }
+    self.requestStarted = YES;
+    [_manager requestLocation];
+}
+
+- (void)locationManagerDidChangeAuthorization:(CLLocationManager *)manager
+{
+    [self handleAuthorization:manager.authorizationStatus];
+}
+
+- (void)locationManager:(CLLocationManager *)manager didUpdateLocations:(NSArray<CLLocation *> *)locations
+{
+    [manager stopUpdatingLocation];
+    CLLocation *location = locations.lastObject;
+    if (!location || fabs(location.timestamp.timeIntervalSinceNow) > 120.0) {
+        wq_log(@"GPS language: no fresh location fix");
+        return;
+    }
+    __weak typeof(self) weakSelf = self;
+    [_geocoder reverseGeocodeLocation:location completionHandler:^(NSArray<CLPlacemark *> *placemarks, NSError *error) {
+        WQGPSLanguageLocator *strongSelf = weakSelf;
+        if (!strongSelf) return;
+        NSString *country = placemarks.firstObject.ISOcountryCode;
+        NSString *language = country.length ? wq_language_for_country(country) : nil;
+        if (error || !language.length) {
+            wq_log(@"GPS language: country lookup unavailable (%@)", error.localizedDescription ?: country ?: @"unknown country");
+            return;
+        }
+        NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+        NSString *current = [defaults stringForKey:@"WQLanguage"];
+        if ([current isEqualToString:language]) return;
+        [defaults setObject:language forKey:@"WQLanguage"];
+        [defaults setObject:@[language] forKey:@"AppleLanguages"];
+        [defaults synchronize];
+        wq_log(@"GPS language: country %@ selected %@", country, language);
+    }];
+}
+
+- (void)locationManager:(CLLocationManager *)manager didFailWithError:(NSError *)error
+{
+    [manager stopUpdatingLocation];
+    wq_log(@"GPS language: location request failed (%@)", error.localizedDescription);
+}
+
+@end
+
+static WQGPSLanguageLocator *gWQGPSLanguageLocator;
+
+static void wq_configure_gps_language_row(UITableViewCell *cell, UIListContentConfiguration *c)
+{
+    c.text = WQLocalized(@"Use GPS for Language");
+    c.image = [UIImage systemImageNamed:@"location.circle"];
+    UISwitch *toggle = [UISwitch new];
+    toggle.on = [NSUserDefaults.standardUserDefaults boolForKey:kWQGPSLanguagePref];
+    [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
+        [NSUserDefaults.standardUserDefaults setBool:((UISwitch *)action.sender).isOn forKey:kWQGPSLanguagePref];
+    }] forControlEvents:UIControlEventValueChanged];
+    cell.contentConfiguration = c;
+    cell.accessoryType = UITableViewCellAccessoryNone;
+    cell.accessoryView = toggle;
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+}
 static BOOL wq_show_folder_sizes(void)
 {
     return [NSUserDefaults.standardUserDefaults boolForKey:kWQShowFolderSizesPref];
@@ -6934,7 +7074,7 @@ static NSString *const kWQTroubleshootingFooter =
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    return section == 0 ? 10 : section == 1 ? 6 : 1;   // row 6: Show Folder Sizes, row 7: Theme, row 8: App Store Icons, row 9: Shortcuts; section 1 row 2: Inspectors, row 4: Release Notes
+    return section == 0 ? 11 : section == 1 ? 6 : 1;   // row 6: Show Folder Sizes, row 7: Theme, row 8: App Store Icons, row 9: Shortcuts, row 10: GPS Language; section 1 row 2: Inspectors, row 4: Release Notes
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
@@ -6954,7 +7094,8 @@ static NSString *const kWQTroubleshootingFooter =
             WQLocalized(@"Theme: the colors of the new design: the built-in ones, a color you pick, or themes you import."),
             WQLocalized(kWQFolderSizesFooter),
             WQLocalized(kWQStoreIconsFooter),
-            WQLocalized(kWQShortcutsFooter)];
+            WQLocalized(kWQShortcutsFooter),
+            WQLocalized(kWQGPSLanguageFooter)];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -6975,6 +7116,10 @@ static NSString *const kWQTroubleshootingFooter =
             : WQLocalized([active isEqualToString:WQThemeCustomColor] ? @"Custom Color" : @"Default");
         cell.contentConfiguration = v;
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        return cell;
+    }
+    if (indexPath.section == 0 && indexPath.row == 10) {
+        wq_configure_gps_language_row(cell, c);
         return cell;
     }
     if (indexPath.section == 0 && indexPath.row == 9) {
@@ -7515,7 +7660,7 @@ static NSString *const kWQTroubleshootingFooter =
 {
     // System Groups is the extra last row, on iOS 27 only.
     if (section == 3) return 1;
-    if (section == 2) return 11;   // row 7: Sharing Password, row 8: Show Folder Sizes, row 9: App Store Icons, row 10: Shortcuts
+    if (section == 2) return 12;   // row 7: Sharing Password, row 8: Show Folder Sizes, row 9: App Store Icons, row 10: Shortcuts, row 11: GPS Language
     return section == 0 ? (NSInteger)_locations.count + (wq_system_areas_reachable() ? 1 : 0) : 11;   // row 10: Release Notes
 }
 
@@ -7536,7 +7681,7 @@ static NSString *const kWQTroubleshootingFooter =
                 [NSString stringWithFormat:@"%@\n\n%@", WQLocalized(@"Keep Data Before Restore: restoring an app or file backup first backs up what's there now, so a failed restore can be undone. When off, that backup is deleted once the restore succeeded."),
                  [NSString stringWithFormat:@"%@\n\n%@\n\n%@", WQLocalized(@"Reopen Last Folder: WQ Files starts in the folder you were in. Check for Updates: twice a day WQ Files reads the public release list on GitHub and shows a note when a new version is out; nothing about your device is sent."),
                   WQLocalized(@"Sharing Password: a fixed password for Wi-Fi Sharing instead of a new random one each time. It is kept in the keychain."),
-                  [NSString stringWithFormat:@"%@\n\n%@\n\n%@", WQLocalized(kWQFolderSizesFooter), WQLocalized(kWQStoreIconsFooter), WQLocalized(kWQShortcutsFooter)]]]];
+                  [NSString stringWithFormat:@"%@\n\n%@\n\n%@", WQLocalized(kWQFolderSizesFooter), WQLocalized(kWQStoreIconsFooter), WQLocalized(kWQShortcutsFooter), WQLocalized(kWQGPSLanguageFooter)]]]];
     return section == 1
         ? WQLocalized(@"Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it.")
         : nil;
@@ -7572,6 +7717,10 @@ static NSString *const kWQTroubleshootingFooter =
         v.secondaryText = wq_language_name(wq_chosen_language());
         cell.contentConfiguration = v;
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        return cell;
+    }
+    if (indexPath.section == 2 && indexPath.row == 11) {
+        wq_configure_gps_language_row(cell, c);
         return cell;
     }
     if (indexPath.section == 2 && indexPath.row == 10) {
@@ -8253,6 +8402,13 @@ static BOOL wq_full_scan_has_background_time(void)
 @end
 
 @implementation WQAppDelegate
+
+- (BOOL)application:(UIApplication *__unused)application didFinishLaunchingWithOptions:(NSDictionary *__unused)launchOptions
+{
+    gWQGPSLanguageLocator = [WQGPSLanguageLocator new];
+    [gWQGPSLanguageLocator startIfEnabled];
+    return YES;
+}
 
 - (UISceneConfiguration *)application:(UIApplication *)application
 configurationForConnectingSceneSession:(UISceneSession *)session

@@ -1185,3 +1185,7 @@
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "Die App Group %@ enthält wieder die Dateien des Backups. Die Daten von vorher sind als Backup %@ gesichert.%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "Die Kopie stimmt nicht mit dem Original überein (%@); das Protokoll listet alle Unterschiede";
 "Release Notes" = "Versionshinweise";
+
+/* GPS language selection */
+"Use GPS for Language" = "GPS für Sprache verwenden";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "Wenn diese Option aktiviert ist, ermittelt WQ Files bei jedem Öffnen einmal den Standort und wählt anhand des Landes eine unterstützte Sprache. Im Hintergrund findet keine Standortverfolgung statt.";

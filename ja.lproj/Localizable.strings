@@ -1185,3 +1185,7 @@
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App グループ %@ にバックアップのファイルが戻りました。以前のデータはバックアップ %@ として保持されています。%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "コピーが元と一致しません（%@）。すべての違いはログに記載されています";
 "Release Notes" = "リリースノート";
+
+/* GPS language selection */
+"Use GPS for Language" = "GPSで言語を選択";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "オンにすると、WQ Filesは起動するたびに位置情報を1回だけ取得し、国に応じて対応言語を選択します。バックグラウンドで位置情報を追跡することはありません。";

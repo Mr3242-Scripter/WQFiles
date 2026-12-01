@@ -1189,3 +1189,7 @@
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "Nhóm ứng dụng %@ lại có các tệp của bản sao lưu. Dữ liệu trước đó được giữ thành bản sao lưu %@.%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "Bản sao không khớp với bản gốc (%@); Nhật ký liệt kê mọi khác biệt";
 "Release Notes" = "Ghi chú phát hành";
+
+/* GPS language selection */
+"Use GPS for Language" = "Dùng GPS để chọn ngôn ngữ";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "Khi bật, WQ Files chỉ lấy vị trí một lần mỗi khi mở ứng dụng rồi chọn ngôn ngữ được hỗ trợ theo quốc gia. Ứng dụng không theo dõi vị trí trong nền.";

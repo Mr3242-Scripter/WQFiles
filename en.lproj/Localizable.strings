@@ -1189,3 +1189,7 @@
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "The copy doesn't match the original (%@); the Log lists every difference";
 "Release Notes" = "Release Notes";
+
+/* GPS language selection */
+"Use GPS for Language" = "Use GPS for Language";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background.";

@@ -1189,3 +1189,7 @@
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "应用组 %@ 已恢复为备份中的文件。之前的数据保留为备份 %@。%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "副本与原件不一致（%@）；所有差异已列在日志中";
 "Release Notes" = "版本说明";
+
+/* GPS language selection */
+"Use GPS for Language" = "使用 GPS 选择语言";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "开启后，WQ Files 每次打开时只获取一次位置，并根据所在国家选择支持的语言。不会在后台持续跟踪位置。";

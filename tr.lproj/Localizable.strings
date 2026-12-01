@@ -1189,3 +1189,7 @@
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "%@ Uygulama Grubunda yedeğin dosyaları yeniden var. Önceki veriler %@ yedeği olarak saklanıyor.%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "Kopya orijinalle eşleşmiyor (%@); tüm farklar Günlük'te listeleniyor";
 "Release Notes" = "Sürüm Notları";
+
+/* GPS language selection */
+"Use GPS for Language" = "Dil için GPS kullan";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "Açıkken WQ Files her açılışta konumu yalnızca bir kez alır ve ülkeye göre desteklenen dili seçer. Konum arka planda izlenmez.";
