@@ -5142,6 +5142,8 @@ static UIImage *wq_language_flag(NSString *code)
     NSString *code = indexPath.section == 0 ? @"" : _codes[(NSUInteger)indexPath.row];
     if ([code isEqualToString:wq_chosen_language() ?: @""]) return;
     NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+    // An explicit choice takes precedence over automatic GPS language selection.
+    [defaults setBool:NO forKey:kWQGPSLanguagePref];
     if (code.length) {
         [defaults setObject:code forKey:kWQLanguagePref];
         [defaults setObject:@[code] forKey:@"AppleLanguages"];
