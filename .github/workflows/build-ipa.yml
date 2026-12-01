@@ -18,7 +18,7 @@ on:
       - '.github/workflows/build-ipa.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: wqfiles-ipa-${{ github.ref }}
@@ -53,3 +53,27 @@ jobs:
           path: WQFiles.ipa
           if-no-files-found: error
           retention-days: 14
+
+      - name: Find or create a GitHub release and upload IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          RELEASE_TAG="$(gh release list --limit 100 --json tagName,isDraft,isPrerelease --jq '[.[] | select(.isDraft == false and .isPrerelease == false)][0].tagName // empty')"
+
+          if [ -z "$RELEASE_TAG" ]; then
+            RELEASE_TAG="wqfiles-builds"
+            if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+              echo "Found existing release: $RELEASE_TAG"
+            else
+              echo "No published release found; creating $RELEASE_TAG"
+              gh release create "$RELEASE_TAG" \
+                --title "WQFiles Builds" \
+                --notes "Automated WQFiles IPA builds from GitHub Actions."
+            fi
+          else
+            echo "Using latest published release: $RELEASE_TAG"
+          fi
+
+          gh release upload "$RELEASE_TAG" WQFiles.ipa --clobber
+          echo "Uploaded WQFiles.ipa to release: $RELEASE_TAG"
