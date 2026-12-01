@@ -37,7 +37,7 @@ def parse_strings(path: Path) -> list[tuple[str, str]]:
         match = ENTRY.match(line)
         if not match:
             raise RuntimeError(f"{path}:{line_no}: unsupported .strings syntax")
-        result.append((json.loads(match.group(1)), json.loads(match.group(3))))
+        result.append((json.loads(match.group(1)), json.loads(match.group(2))))
     return result
 
 def quote(value: str) -> str:
