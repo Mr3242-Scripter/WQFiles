@@ -61,7 +61,7 @@ def protect(text: str) -> tuple[str, dict[str, str], list[str]]:
     return text, replacements, ordered
 
 def unprotect(text: str, replacements: dict[str, str]) -> str:
-    text = text.replace("\n", " WQPHNEWLINETOKEN ")
+    text = text.replace("WQPHNEWLINETOKEN", "\n")
     for token, value in replacements.items():
         text = text.replace(token, value)
     return text.strip()
