@@ -8161,7 +8161,7 @@ static UIViewController *wq_top_view_controller(void);
 
 @implementation WQSceneDelegate
 
-- (void)sceneWillEnterForeground:(UIScene *)scene
+- (void)sceneWillEnterForeground:(UIScene *__unused)scene
 {
     [gWQGPSLanguageLocator startIfEnabled];
 }
