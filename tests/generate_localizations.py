@@ -17,6 +17,11 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+EXISTING_INFO_LANGUAGES = {
+    "ar": "ar", "de": "de", "es": "es", "it": "it", "ja": "ja",
+    "ko": "ko", "pl": "pl", "pt-BR": "pt", "ru": "ru", "th": "th",
+    "tr": "tr", "vi": "vi", "zh-Hans": "zh-CN",
+}
 LANGUAGES = {
     "fr": "fr", "nl": "nl", "sv": "sv", "da": "da", "nb": "no",
     "fi": "fi", "cs": "cs", "sk": "sk", "hu": "hu", "ro": "ro",
@@ -159,6 +164,17 @@ def main() -> int:
             ("NSLocationWhenInUseUsageDescription", info)
         ])
         print(f"[{locale}] wrote {len(entries)} strings + InfoPlist.strings", flush=True)
+    # The new locale tables above also need translated permission prompts in
+    # every pre-existing language, including the English identity table.
+    for locale, target in EXISTING_INFO_LANGUAGES.items():
+        translated_info = translate_batch([info_text], target)[0]
+        write_table(ROOT / f"{locale}.lproj/InfoPlist.strings", [
+            ("NSLocationWhenInUseUsageDescription", translated_info)
+        ])
+        print(f"[{locale}] wrote InfoPlist.strings", flush=True)
+    write_table(ROOT / "en.lproj/InfoPlist.strings", [
+        ("NSLocationWhenInUseUsageDescription", info_text)
+    ])
     return 0
 
 if __name__ == "__main__":
