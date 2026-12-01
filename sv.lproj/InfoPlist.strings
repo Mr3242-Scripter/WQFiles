@@ -1,0 +1,2 @@
+/* Location permission */
+"NSLocationWhenInUseUsageDescription" = "WQ Files behöver åtkomst till din plats för att avgöra landet och välja ett språk som stöds. Din plats spåras inte i bakgrunden.";
