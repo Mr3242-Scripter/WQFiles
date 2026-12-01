@@ -1,4 +1,5 @@
 name: Build WQFiles IPA
+run-name: WQFiles IPA build (${{ github.sha }})
 
 on:
   workflow_dispatch:
