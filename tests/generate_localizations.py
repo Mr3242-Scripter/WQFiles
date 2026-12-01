@@ -12,6 +12,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -76,10 +77,26 @@ def request_translation(text: str, target: str) -> str:
         "client": "gtx", "sl": "en", "tl": target, "dt": "t", "q": text,
     })
     url = "https://translate.googleapis.com/translate_a/single?" + query
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 WQFiles-localization/1.0"})
-    with urllib.request.urlopen(req, timeout=35) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    return "".join(part[0] for part in (payload[0] or []) if part and part[0])
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 WQFiles-localization/1.0",
+        "Referer": "https://translate.google.com/",
+    })
+    # Keep the unauthenticated web endpoint below its burst limit. A 429 is
+    # retried using Retry-After when supplied, otherwise with a 60s cooldown.
+    for attempt in range(8):
+        time.sleep(1.0)
+        try:
+            with urllib.request.urlopen(req, timeout=45) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            return "".join(part[0] for part in (payload[0] or []) if part and part[0])
+        except urllib.error.HTTPError as error:
+            if error.code != 429 and error.code < 500:
+                raise
+            retry_after = error.headers.get("Retry-After")
+            delay = max(60.0, float(retry_after)) if retry_after else min(60.0, 5.0 * (2 ** attempt))
+            print(f"translation endpoint returned HTTP {error.code}; waiting {delay:.0f}s", flush=True)
+            time.sleep(delay)
+    raise RuntimeError("translation endpoint remained rate-limited after retries")
 
 def translate_batch(items: list[str], target: str) -> list[str]:
     protected = [protect(item) for item in items]
@@ -132,7 +149,7 @@ def translate_table(source: list[tuple[str, str]], target: str) -> list[tuple[st
                     raise
                 time.sleep(2 ** attempt)
         raise AssertionError("unreachable")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
         for index, translated in pool.map(work, enumerate(batches)):
             translated_batches[index] = translated
     translated = [value for batch in translated_batches for value in (batch or [])]
