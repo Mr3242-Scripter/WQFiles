@@ -198,8 +198,22 @@ static NSString *wq_language_for_country(NSString *country)
     [self handleAuthorization:_manager.authorizationStatus];
 }
 
+- (void)setEnabled:(BOOL)enabled
+{
+    [NSUserDefaults.standardUserDefaults setBool:enabled forKey:kWQGPSLanguagePref];
+    if (!enabled) {
+        [_manager stopUpdatingLocation];
+        [_geocoder cancelGeocode];
+        self.requestStarted = NO;
+        return;
+    }
+    self.requestStarted = NO;
+    [self startIfEnabled];
+}
+
 - (void)handleAuthorization:(CLAuthorizationStatus)status
 {
+    if (![NSUserDefaults.standardUserDefaults boolForKey:kWQGPSLanguagePref]) return;
     if (self.requestStarted) return;
     if (status == kCLAuthorizationStatusNotDetermined) {
         [_manager requestWhenInUseAuthorization];
@@ -267,7 +281,7 @@ static void wq_configure_gps_language_row(UITableViewCell *cell, UIListContentCo
     UISwitch *toggle = [UISwitch new];
     toggle.on = [NSUserDefaults.standardUserDefaults boolForKey:kWQGPSLanguagePref];
     [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
-        [NSUserDefaults.standardUserDefaults setBool:((UISwitch *)action.sender).isOn forKey:kWQGPSLanguagePref];
+        [gWQGPSLanguageLocator setEnabled:((UISwitch *)action.sender).isOn];
     }] forControlEvents:UIControlEventValueChanged];
     cell.contentConfiguration = c;
     cell.accessoryType = UITableViewCellAccessoryNone;
@@ -5151,7 +5165,7 @@ static UIImage *wq_language_flag(NSString *code)
     if ([code isEqualToString:wq_chosen_language() ?: @""]) return;
     NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
     // An explicit choice takes precedence over automatic GPS language selection.
-    [defaults setBool:NO forKey:kWQGPSLanguagePref];
+    [gWQGPSLanguageLocator setEnabled:NO];
     if (code.length) {
         [defaults setObject:code forKey:kWQLanguagePref];
         [defaults setObject:@[code] forKey:@"AppleLanguages"];
