@@ -5038,7 +5038,12 @@ static UIImage *wq_language_flag(NSString *code)
     dispatch_once(&once, ^{
         regions = @{ @"en": @"GB", @"de": @"DE", @"it": @"IT", @"es": @"ES", @"pt-BR": @"BR", @"pl": @"PL",
                      @"ru": @"RU", @"ko": @"KR", @"zh-Hans": @"CN", @"ar": @"SA", @"tr": @"TR", @"th": @"TH", @"vi": @"VN",
-                     @"ja": @"JP" };
+                     @"ja": @"JP", @"fr": @"FR", @"nl": @"NL", @"sv": @"SE", @"da": @"DK", @"nb": @"NO",
+                     @"fi": @"FI", @"cs": @"CZ", @"sk": @"SK", @"hu": @"HU", @"ro": @"RO", @"el": @"GR",
+                     @"he": @"IL", @"uk": @"UA", @"id": @"ID", @"ms": @"MY", @"hi": @"IN", @"bn": @"BD",
+                     @"ta": @"LK", @"ur": @"PK", @"fa": @"IR", @"bg": @"BG", @"hr": @"HR", @"sr": @"RS",
+                     @"sl": @"SI", @"et": @"EE", @"lv": @"LV", @"lt": @"LT", @"is": @"IS", @"ca": @"AD",
+                     @"fil": @"PH" };
         images = [NSCache new];
     });
     NSString *region = regions[code];
