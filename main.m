@@ -195,6 +195,11 @@ static NSString *wq_language_for_country(NSString *country)
 - (void)startIfEnabled
 {
     if (![NSUserDefaults.standardUserDefaults boolForKey:kWQGPSLanguagePref]) return;
+    // A foreground transition is a new app opening, including when a host
+    // such as LiveContainer reuses the process instead of relaunching it.
+    [_manager stopUpdatingLocation];
+    [_geocoder cancelGeocode];
+    self.requestStarted = NO;
     [self handleAuthorization:_manager.authorizationStatus];
 }
 
@@ -8156,6 +8161,11 @@ static UIViewController *wq_top_view_controller(void);
 
 @implementation WQSceneDelegate
 
+- (void)sceneWillEnterForeground:(UIScene *)scene
+{
+    [gWQGPSLanguageLocator startIfEnabled];
+}
+
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options
 {
 #if WQ_TOUCH_TRACE
@@ -8430,7 +8440,6 @@ static BOOL wq_full_scan_has_background_time(void)
 - (BOOL)application:(UIApplication *__unused)application didFinishLaunchingWithOptions:(NSDictionary *__unused)launchOptions
 {
     gWQGPSLanguageLocator = [WQGPSLanguageLocator new];
-    [gWQGPSLanguageLocator startIfEnabled];
     return YES;
 }
 
