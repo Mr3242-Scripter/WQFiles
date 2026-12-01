@@ -155,7 +155,7 @@ static NSString *wq_language_for_country(NSString *country)
             @"IL":@"he", @"UA":@"uk", @"ID":@"id", @"MY":@"ms", @"IN":@"hi",
             @"BD":@"bn", @"LK":@"ta", @"PK":@"ur", @"IR":@"fa",
             @"BG":@"bg", @"HR":@"hr", @"RS":@"sr", @"SI":@"sl",
-            @"EE":@"et", @"LV":@"lv", @"LT":@"lt", @"IS":@"is", @"PH":@"fil"
+            @"EE":@"et", @"LV":@"lv", @"LT":@"lt", @"IS":@"is", @"PH":@"fil", @"AD":@"ca"
         };
     });
     NSString *wanted = mapping[country.uppercaseString];
@@ -238,9 +238,12 @@ static NSString *wq_language_for_country(NSString *country)
             return;
         }
         NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
-        NSString *current = [defaults stringForKey:@"WQLanguage"];
+        // A user may turn auto-selection off or pick a language while the
+        // one-shot location/geocoder request is still in flight.
+        if (![defaults boolForKey:kWQGPSLanguagePref]) return;
+        NSString *current = [defaults stringForKey:WQLanguageDefaultsKey];
         if ([current isEqualToString:language]) return;
-        [defaults setObject:language forKey:@"WQLanguage"];
+        [defaults setObject:language forKey:WQLanguageDefaultsKey];
         [defaults setObject:@[language] forKey:@"AppleLanguages"];
         [defaults synchronize];
         wq_log(@"GPS language: country %@ selected %@", country, language);
