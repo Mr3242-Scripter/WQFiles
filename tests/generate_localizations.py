@@ -25,8 +25,8 @@ LANGUAGES = {
     "bg": "bg", "hr": "hr", "sr": "sr", "sl": "sl", "et": "et",
     "lv": "lv", "lt": "lt", "is": "is", "ca": "ca", "fil": "tl",
 }
-ENTRY = re.compile(r'^(("(?:\\.|[^"\\])*"))\\s*=\\s*("(?:\\.|[^"\\])*)";$')
-PLACEHOLDER = re.compile(r'%(?:\\d+\\$)?[-+ #0\']*(?:\\d+|\\*)?(?:\\.(?:\\d+|\\*))?(?:hh|ll|[hljztLq])?[@diuoxXfFeEgGaAcCsSpn%]')
+ENTRY = re.compile(r'^("(?:\\.|[^"\\])*")\s*=\s*("(?:\\.|[^"\\])*");$')
+PLACEHOLDER = re.compile(r'%(?:\d+\$)?[-+ #0\']*(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:hh|ll|[hljztLq])?[@diuoxXfFeEgGaAcCsSpn%]')
 TOKEN = re.compile(r'WQPH[0-9]+TOKEN')
 
 def parse_strings(path: Path) -> list[tuple[str, str]]:
@@ -57,11 +57,11 @@ def protect(text: str) -> tuple[str, dict[str, str], list[str]]:
             token = f"WQPH{len(replacements)}TOKEN"
             replacements[token] = literal
             text = text.replace(literal, token)
-    text = text.replace("\\n", " WQPHNEWLINETOKEN ")
+    text = text.replace("\n", " WQPHNEWLINETOKEN ")
     return text, replacements, ordered
 
 def unprotect(text: str, replacements: dict[str, str]) -> str:
-    text = text.replace("WQPHNEWLINETOKEN", "\\n")
+    text = text.replace("\n", " WQPHNEWLINETOKEN ")
     for token, value in replacements.items():
         text = text.replace(token, value)
     return text.strip()
