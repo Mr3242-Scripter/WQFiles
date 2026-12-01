@@ -1,0 +1,2 @@
+/* Location permission */
+"NSLocationWhenInUseUsageDescription" = "WQ Files skal have adgang til din lokalitet for at fastslå landet og vælge et understøttet sprog. Din lokalitet spores ikke i baggrunden.";
