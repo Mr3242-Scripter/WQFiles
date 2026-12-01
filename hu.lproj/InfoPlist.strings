@@ -1,0 +1,2 @@
+/* Location permission */
+"NSLocationWhenInUseUsageDescription" = "A WQ Files hozzáférést kér a tartózkodási helyéhez az ország meghatározásához és egy támogatott nyelv kiválasztásához. A helyzetét nem követi a háttérben.";
