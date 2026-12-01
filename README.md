@@ -24,10 +24,23 @@ app data, the Cache Cleaner and the file browser work as on iOS 27. App icons
 don't: iOS 26 hands WQ Files only placeholder icons and doesn't let it read
 other apps' bundles, so apps show a placeholder (see App Store Icons below).
 
-WQ Files is available in English, German, Italian, Spanish, Portuguese
-(Brazil), Russian, Polish, Turkish, Thai, Vietnamese, Korean, Arabic, Japanese and Simplified Chinese. It follows
-the device language; **Language** in WQ Files' Settings picks another, used
-from the next start.
+WQ Files is available in 43 languages: English, French, Dutch, Swedish,
+Danish, Norwegian Bokmål, Finnish, Czech, Slovak, Hungarian, Romanian, Greek,
+Hebrew, Ukrainian, Indonesian, Malay, Hindi, Bengali, Tamil, Urdu, Persian,
+Bulgarian, Croatian, Serbian, Slovenian, Estonian, Latvian, Lithuanian,
+Icelandic, Catalan, Filipino, German, Italian, Spanish, Portuguese (Brazil),
+Russian, Polish, Turkish, Thai, Vietnamese, Korean, Arabic, Japanese and
+Simplified Chinese. It follows the device language; **Language** in WQ Files'
+Settings picks another, used from the next start.
+
+The optional **Use GPS for Language** setting requests one location fix each
+time WQ Files enters the foreground, identifies the country and saves the
+matching supported language for the next start. It stops after that one fix
+and does not track location in the background. Turning the setting off cancels
+a pending lookup; choosing a language manually also turns automatic selection
+off. Location permission is required, and reverse geocoding needs a network
+connection. In LiveContainer, location permission behavior depends on the
+host app and must be allowed there as well.
 
 ## Tested devices
 
