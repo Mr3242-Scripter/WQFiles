@@ -1,0 +1,55 @@
+name: Build WQFiles IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.m'
+      - '**.h'
+      - '**.swift'
+      - '**.plist'
+      - 'build.sh'
+      - 'tests/**'
+      - 'icons/**'
+      - '*.lproj/**'
+      - 'themes/**'
+      - '.github/workflows/build-ipa.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wqfiles-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test on macOS
+    runs-on: macos-15
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Select and report Xcode
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          python3 --version
+
+      - name: Run regression tests and build IPA
+        run: |
+          chmod +x build.sh tests/run_all_tests.sh
+          ./build.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WQFiles-IPA
+          path: WQFiles.ipa
+          if-no-files-found: error
+          retention-days: 14
