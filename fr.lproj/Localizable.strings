@@ -1014,7 +1014,7 @@
 "inspect() must return an object with \"sections\"." = "inspect() doit renvoyer un objet contenant « sections ».";
 "manifest.json is not a JSON object (or larger than 64 KB)." = "manifest.json n’est pas un objet JSON (ou dépasse 64 Ko).";
 "manifest.json needs \"api\": 1." = "manifest.json doit contenir \"api\": 1.";
-"manifest.json needs \"extensions\", for example [\"json\"] or [\"*\"] ." = "manifest.json doit contenir « extensions », par exemple [\"json\"] ou [\"*\"] .";
+"manifest.json needs \"extensions\", for example [\"json\"] or [\"*\"]." = "manifest.json doit contenir « extensions », par exemple [\"json\"] ou [\"*\"] .";
 "manifest.json needs a \"name\" of 1 to 80 characters." = "manifest.json doit contenir un « name » de 1 à 80 caractères.";
 "\"title\" must be a string." = "\"title\" doit être une chaîne de caractères.";
 "None" = "Aucun";
