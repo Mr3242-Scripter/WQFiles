@@ -227,7 +227,7 @@
 "Wait for the save to finish before leaving or changing these edits." = "A kilépés vagy a módosítások további változtatása előtt várja meg a mentés befejezését.";
 "Save unavailable" = "A mentés nem érhető el";
 "The file version could not be verified. Close and reopen it before saving." = "A fájlverzió nem ellenőrizhető. Mentés előtt zárja be, majd nyissa meg újra.";
-"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "A(z) %@ helyén %lu bájt felülírásra kerül. Előbb biztonsági másolat készül az aktuális fájlról.";
+"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "Helyben %lu bájt felülírása történik ebben: %@. Előbb biztonsági másolat készül az aktuális fájlról.";
 "Your byte changes have not been saved." = "A bájtokon végzett módosítások nem lettek mentve.";
 "Go to Offset" = "Ugrás az eltoláshoz";
 "Hex (0x1a2b) or decimal" = "Hexadecimális (0x1a2b) vagy decimális";
