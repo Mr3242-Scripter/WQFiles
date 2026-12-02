@@ -227,7 +227,7 @@
 "Wait for the save to finish before leaving or changing these edits." = "Před odchodem nebo změnou těchto úprav počkejte na dokončení ukládání.";
 "Save unavailable" = "Ukládání není dostupné";
 "The file version could not be verified. Close and reopen it before saving." = "Verzi souboru se nepodařilo ověřit. Před uložením soubor zavřete a znovu otevřete.";
-"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "V položce %@ bude na místě přepsáno %lu bajtů. Aktuální soubor se nejprve zazálohuje.";
+"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "Na místě bude přepsáno %lu bajtů v %@. Aktuální soubor se nejprve zazálohuje.";
 "Your byte changes have not been saved." = "Vaše změny bajtů nebyly uloženy.";
 "Go to Offset" = "Přejít na posun";
 "Hex (0x1a2b) or decimal" = "Hexadecimálně (0x1a2b) nebo desítkově";
