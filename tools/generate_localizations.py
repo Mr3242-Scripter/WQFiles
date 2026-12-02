@@ -89,18 +89,13 @@ def load_argos_translator(language: str):
     import argostranslate.package
     import argostranslate.translate
 
-    with urllib.request.urlopen(ARGOS_INDEX, timeout=60) as response:
-        packages = json.load(response)
+    argostranslate.package.update_package_index()
     target = ARGOS_CODES[language]
-    candidates = [p for p in packages if p["from_code"] == "en" and p["to_code"] == target]
-    if not candidates:
+    package = next((p for p in argostranslate.package.get_available_packages()
+                    if p.from_code == "en" and p.to_code == target), None)
+    if package is None:
         raise RuntimeError(f"No English -> {target} Argos package is published")
-    package = sorted(candidates, key=lambda p: p.get("package_version", "0"))[-1]
-    model_path = argostranslate.package.download_and_install_from_path if False else None
-    package_path = argostranslate.package.download_package(
-        next(p for p in argostranslate.package.get_available_packages()
-             if p.from_code == "en" and p.to_code == target)
-    )
+    package_path = package.download()
     argostranslate.package.install_from_path(package_path)
     translator = argostranslate.translate.get_translation_from_codes("en", target)
     if translator is None:
