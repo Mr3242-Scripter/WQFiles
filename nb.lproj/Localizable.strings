@@ -665,7 +665,7 @@
 "the crash-log target is not the expected canonical directory" = "målet for krasjloggene er ikke den forventede standardkatalogen";
 "the scanned cache targets are incomplete" = "de skannede cache-målene er ufullstendige";
 "the app container identity or ancestry is unavailable" = "identiteten eller opphavskjeden til app-containeren er utilgjengelig";
-"WQ Files %@ (%@)\\n%@\\n\\n%@" = "WQ Files %@ (%@)\\n%@\\n\\n%@";
+"WQ Files %@ (%@)\n%@\n\n%@" = "WQ Files %@ (%@)\\n%@\\n\\n%@";
 "0 KB" = "0 KB";
 "Discard" = "Forkast";
 "%@ · %@ · no identifier" = "%@ · %@ · ingen identifikator";
@@ -675,8 +675,8 @@
 "Please wait…" = "Vent litt…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ overskrives på stedet. Den gjeldende versjonen sikkerhetskopieres først til Sikkerhetskopier.";
 "%@, %@" = "%@, %@";
-"%@\\n\\nSome files may already be in %@." = "%@\\n\\nNoen filer kan allerede være i %@.";
-"%@\\n\\nThis method only opens containers. Use App Data, App Groups, Extension Data, Internal Daemons or System Groups for the folders inside /private/var." = "%@\\n\\nDenne metoden åpner bare containere. Bruk App Data, App Groups, Extension Data, Internal Daemons eller System Groups for mappene i /private/var.";
+"%@\n\nSome files may already be in %@." = "%@\\n\\nNoen filer kan allerede være i %@.";
+"%@\n\nThis method only opens containers. Use App Data, App Groups, Extension Data, Internal Daemons or System Groups for the folders inside /private/var." = "%@\\n\\nDenne metoden åpner bare containere. Bruk App Data, App Groups, Extension Data, Internal Daemons eller System Groups for mappene i /private/var.";
 "%@ · %@%@" = "%@ · %@%@";
 "change" = "endre";
 "read" = "lese";
@@ -709,7 +709,7 @@
 "It is already in this folder" = "Den er allerede i denne mappen";
 "A folder can't be moved into itself" = "En mappe kan ikke flyttes inn i seg selv";
 "Backup storage cannot be changed through the file browser." = "Sikkerhetskopilagringen kan ikke endres via filbehandleren.";
-"An item named \\\"%@\\\" is already there" = "Det finnes allerede et element med navnet \\\"%@\\\"";
+"An item named \"%@\" is already there" = "Det finnes allerede et element med navnet \\\"%@\\\"";
 "Items can't be moved to another volume" = "Elementer kan ikke flyttes til et annet volum";
 "%@ isn't installed, or WQ Files can't reach its data. A backup can only be restored into the installed app: install it, open it once, then try again." = "%@ er ikke installert, eller WQ Files får ikke tilgang til dataene. En sikkerhetskopi kan bare gjenopprettes til den installerte appen: Installer den, åpne den én gang, og prøv igjen.";
 "%@ selected in %lu item" = "%@ valgt i %lu element";
