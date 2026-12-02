@@ -81,7 +81,7 @@
 "see Log" = "se loggen";
 "The file changed while it was being read. Open it again." = "Filen blev ændret, mens den blev læst. Åbn den igen.";
 "Could not establish a stable file version. Open it again." = "Det var ikke muligt at fastslå en stabil filversion. Åbn den igen.";
-"Cannot read this file.\\n\\n%@" = "Denne fil kan ikke læses.\\n\\n%@";
+"Cannot read this file.\n\n%@" = "Denne fil kan ikke læses.\n\n%@";
 "%@ · read only" = "%@ · skrivebeskyttet";
 "Cannot read %@" = "Kan ikke læse %@";
 "Cannot access %@" = "Kan ikke få adgang til %@";
