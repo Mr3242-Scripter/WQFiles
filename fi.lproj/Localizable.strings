@@ -227,7 +227,7 @@
 "Wait for the save to finish before leaving or changing these edits." = "Odota tallennuksen valmistumista ennen poistumista tai näiden muokkausten muuttamista.";
 "Save unavailable" = "Tallennus ei ole käytettävissä";
 "The file version could not be verified. Close and reopen it before saving." = "Tiedoston versiota ei voitu vahvistaa. Sulje ja avaa tiedosto uudelleen ennen tallentamista.";
-"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "Kohteessa %@ korvataan paikallaan %lu tavua. Nykyisestä tiedostosta tehdään ensin varmuuskopio.";
+"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "Ylikirjoitetaan paikallaan %lu tavua kohteessa %@. Nykyisestä tiedostosta tehdään ensin varmuuskopio.";
 "Your byte changes have not been saved." = "Tavuihin tekemiäsi muutoksia ei ole tallennettu.";
 "Go to Offset" = "Siirry siirtymään";
 "Hex (0x1a2b) or decimal" = "Heksa (0x1a2b) tai desimaaliluku";
