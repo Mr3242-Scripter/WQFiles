@@ -12,7 +12,7 @@
 "Containers" = "Contêineres";
 "Tools" = "Ferramentas";
 "App Data" = "Dados de apps";
-"App Groups" = "App Groups";
+"App Groups" = "Grupos de Apps";
 "Extension Data" = "Dados de extensões";
 "Internal Daemons" = "Daemons internos";
 "App Bundles" = "Pacotes de apps";
@@ -22,8 +22,8 @@
 "Cache Cleaner" = "Limpeza de cache";
 "Go to Path…" = "Ir para o caminho…";
 "App Backups" = "Backups de apps";
-"Backups" = "Backups";
-"Log" = "Log";
+"Backups" = "Cópias de segurança";
+"Log" = "Registro";
 "Home" = "Início";
 "Loading…" = "Carregando…";
 "Open As" = "Abrir como";

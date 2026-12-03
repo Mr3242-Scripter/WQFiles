@@ -10,7 +10,7 @@
 "Restore recovery" = "Recuperación de la restauración";
 "WQ Files" = "WQ Files";
 "Containers" = "Contenedores";
-"Tools" = "Tools";
+"Tools" = "Herramientas";
 "App Data" = "Datos de apps";
 "App Groups" = "Grupos de apps";
 "Extension Data" = "Datos de extensiones";
@@ -23,7 +23,7 @@
 "Go to Path…" = "Ir a ruta…";
 "App Backups" = "Copias de apps";
 "Backups" = "Copias de seguridad";
-"Log" = "Log";
+"Log" = "Registro";
 "Home" = "Inicio";
 "Loading…" = "Cargando…";
 "Open As" = "Abrir como";
@@ -150,7 +150,7 @@
 "Open in Hex Viewer" = "Abrir en el visor hexadecimal";
 "String" = "Cadena";
 "Number" = "Número";
-"Real" = "Real";
+"Real" = "Número real";
 "Boolean" = "Booleano";
 "Date" = "Fecha";
 "Data" = "Datos";
