@@ -10,7 +10,7 @@
 "Restore recovery" = "Recupero del ripristino";
 "WQ Files" = "WQ Files";
 "Containers" = "Container";
-"Tools" = "Tools";
+"Tools" = "Strumenti";
 "App Data" = "Dati app";
 "App Groups" = "App Group";
 "Extension Data" = "Dati estensioni";
@@ -23,8 +23,8 @@
 "Go to Path…" = "Vai al percorso…";
 "App Backups" = "Backup app";
 "Backups" = "Backup";
-"Log" = "Log";
-"Home" = "Home";
+"Log" = "Registro";
+"Home" = "Inizio";
 "Loading…" = "Caricamento…";
 "Open As" = "Apri come";
 "Plist Editor" = "Editor plist";
@@ -144,7 +144,7 @@
 "Replace existing file?" = "Sostituire il file esistente?";
 "%@ already exists. It is backed up before being replaced." = "%@ esiste già. Ne viene eseguito il backup prima della sostituzione.";
 "This method only opens containers. Use App Data, App Groups, Extension Data, Internal Daemons or System Groups for the folders inside /private/var." = "Questo metodo apre solo container. Usa Dati app, App Group, Dati estensioni, Daemon interni o Gruppi di sistema per le cartelle in /private/var.";
-"symlink · " = "symlink · ";
+"symlink · " = "link simbolico · ";
 "Restore" = "Ripristina";
 "Open as XML Text" = "Apri come testo XML";
 "Open in Hex Viewer" = "Apri nel visualizzatore hex";
@@ -954,7 +954,7 @@
 "Backups are checked before every restore." = "I backup vengono verificati prima di ogni ripristino.";
 "Access check passed." = "Controllo dell'accesso superato.";
 "Access check failed." = "Controllo dell'accesso non riuscito.";
-"Info" = "Info";
+"Info" = "Informazioni";
 "More" = "Altro";
 "About" = "Informazioni";
 "New Design" = "Nuovo design";

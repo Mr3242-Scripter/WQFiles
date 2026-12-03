@@ -199,7 +199,7 @@
 "Expected: %@" = "अपेक्षित: %@";
 "Type of the new value" = "नई वैल्यू का प्रकार";
 "New Item" = "नया आइटम";
-"Key" = "Key";
+"Key" = "कुंजी";
 "Key exists" = "Key पहले से मौजूद है";
 "There is already a key named \"%@\"." = "\"%@\" नाम की key पहले से मौजूद है।";
 "Rename Key" = "Key का नाम बदलें";
@@ -350,8 +350,8 @@
 "Select Large Caches (50 MB+)" = "बड़े कैश चुनें (50 MB+)";
 "Scan incomplete: %@. See Log." = "स्कैन अधूरा है: %@। लॉग देखें।";
 "limited rows are excluded; the remaining rows can still be cleaned" = "सीमित एक्सेस वाली पंक्तियाँ शामिल नहीं हैं; बाकी पंक्तियाँ फिर भी साफ़ की जा सकती हैं";
-"Crash Logs" = "Crash Logs";
-"Crash Logs · osanalytics" = "Crash Logs · osanalytics";
+"Crash Logs" = "क्रैश लॉग";
+"Crash Logs · osanalytics" = "क्रैश लॉग · osanalytics";
 "Crash Logs · access limited" = "Crash Logs · एक्सेस सीमित";
 "cache %@ · temp %@%@" = "कैश %@ · अस्थायी %@%@";
 " · access limited" = " · एक्सेस सीमित";
@@ -1178,7 +1178,7 @@
 "Backing up App Groups…" = "App Groups का बैकअप लिया जा रहा है…";
 "App Group not found" = "App Group नहीं मिला";
 "WQ Files can't find the App Group %@ on this device. A group backup can only be restored into the group: install an app that uses it, open it once, then try again." = "WQ Files को इस डिवाइस पर App Group %@ नहीं मिला। समूह का बैकअप केवल उसी समूह में पुनर्स्थापित किया जा सकता है: इसका इस्तेमाल करने वाला ऐप इंस्टॉल करें, उसे एक बार खोलें और फिर कोशिश करें।";
-"App Groups… (%lu)" = "App Groups… (%lu)";
+"App Groups… (%lu)" = "ऐप ग्रुप… (%lu)";
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "App Group %@ की पूरी सामग्री को %@ के बैकअप से बदलता है। पहले मौजूदा सामग्री का बैकअप लिया जाएगा और कोई गड़बड़ी होने पर उसे वापस रखा जाएगा। इस समूह का इस्तेमाल करने वाले हर ऐप को बदलाव दिखेगा: पहले उन्हें बंद करें।";
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "सफल पुनर्स्थापना के बाद वह बैकअप हटा दिया जाता है (पुनर्स्थापना से पहले डेटा रखें बंद है)।";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ में फिर से बैकअप की फ़ाइलें मौजूद हैं। पहले का डेटा सुरक्षित नहीं रखा गया (पुनर्स्थापना से पहले डेटा रखें बंद है)।";

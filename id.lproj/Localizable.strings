@@ -183,7 +183,7 @@
 "read only · writing is not supported" = "hanya baca · penulisan tidak didukung";
 "%@ property list · %@" = "%@ property list · %@";
 "%@ property list. Tap a value to edit it, swipe to delete or rename, + to add." = "%@ property list. Ketuk nilai untuk mengeditnya, geser untuk menghapus atau mengganti nama, + untuk menambahkan.";
-"Item %ld" = "Item %ld";
+"Item %ld" = "Elemen %ld";
 "Reference value" = "Nilai referensi";
 "Keyed-archive references are read-only in this editor. Edit the archived data through its owning key instead." = "Referensi keyed-archive hanya dapat dibaca di editor ini. Edit data arsip melalui key pemiliknya.";
 "Too large to edit here" = "Terlalu besar untuk diedit di sini";
@@ -783,7 +783,7 @@
 "Can't edit this copy" = "Tidak dapat mengedit salinan ini";
 "Cannot change" = "Tidak dapat mengubah";
 "Could not make a safety copy first: %@" = "Tidak dapat membuat salinan pengaman terlebih dahulu: %@";
-"Edit database" = "Edit database";
+"Edit database" = "Sunting basis data";
 "Editing WQ Files' copy: tap a value in a row to change it, swipe a row to delete it, or use SQL. Save writes the copy to the app; force-quit the app first." = "Mengedit salinan WQ Files: ketuk nilai dalam baris untuk mengubahnya, geser baris untuk menghapusnya, atau gunakan SQL. Simpan akan menulis salinan ke aplikasi; hentikan aplikasi secara paksa terlebih dahulu.";
 "Force-quit the app first (swipe it away in the app switcher): saving while it runs can corrupt its data. The previous database is kept in Backups." = "Hentikan aplikasi secara paksa terlebih dahulu (geser keluar dari pengalih aplikasi): menyimpan saat aplikasi berjalan dapat merusak datanya. Database sebelumnya disimpan di Cadangan.";
 "Not saved" = "Belum disimpan";
@@ -1178,7 +1178,7 @@
 "Backing up App Groups…" = "Mencadangkan App Groups…";
 "App Group not found" = "App Group tidak ditemukan";
 "WQ Files can't find the App Group %@ on this device. A group backup can only be restored into the group: install an app that uses it, open it once, then try again." = "WQ Files tidak dapat menemukan App Group %@ di perangkat ini. Cadangan grup hanya dapat dipulihkan ke grup tersebut: instal aplikasi yang menggunakannya, buka sekali, lalu coba lagi.";
-"App Groups… (%lu)" = "App Groups… (%lu)";
+"App Groups… (%lu)" = "Grup App… (%lu)";
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "Mengganti seluruh isi App Group %@ dengan cadangan dari %@. Isi saat ini dicadangkan terlebih dahulu dan dikembalikan jika terjadi kegagalan. Semua aplikasi yang menggunakan grup ini akan melihat perubahan tersebut: tutup semuanya terlebih dahulu.";
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Setelah pemulihan berhasil, cadangan tersebut dihapus (Simpan Data Sebelum Pemulihan dinonaktifkan).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ kembali berisi file dari cadangan. Data sebelumnya tidak disimpan (Simpan Data Sebelum Pemulihan dinonaktifkan).";

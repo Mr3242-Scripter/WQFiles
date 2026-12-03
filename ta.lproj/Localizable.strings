@@ -350,8 +350,8 @@
 "Select Large Caches (50 MB+)" = "பெரிய கேஷ்களைத் தேர்ந்தெடு (50 MB+)";
 "Scan incomplete: %@. See Log." = "ஸ்கேன் முழுமையடையவில்லை: %@. பதிவைப் பார்க்கவும்.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "வரையறுக்கப்பட்ட வரிசைகள் விலக்கப்பட்டுள்ளன; மீதமுள்ள வரிசைகளை இன்னும் சுத்தம் செய்யலாம்";
-"Crash Logs" = "Crash Logs";
-"Crash Logs · osanalytics" = "Crash Logs · osanalytics";
+"Crash Logs" = "செயலிழப்பு பதிவுகள்";
+"Crash Logs · osanalytics" = "செயலிழப்பு பதிவுகள் · osanalytics";
 "Crash Logs · access limited" = "Crash Logs · அணுகல் வரையறுக்கப்பட்டது";
 "cache %@ · temp %@%@" = "கேச் %@ · தற்காலிகம் %@%@";
 " · access limited" = " · அணுகல் வரையறுக்கப்பட்டது";
@@ -1178,7 +1178,7 @@
 "Backing up App Groups…" = "App Groups-க்கு காப்புப்பிரதி எடுக்கிறது…";
 "App Group not found" = "App Group காணப்படவில்லை";
 "WQ Files can't find the App Group %@ on this device. A group backup can only be restored into the group: install an app that uses it, open it once, then try again." = "இந்தச் சாதனத்தில் %@ App Group-ஐ WQ Files கண்டறிய முடியவில்லை. குழு காப்புப்பிரதியை அதே குழுவிற்கே மீட்டமைக்க முடியும்: அதைப் பயன்படுத்தும் செயலியை நிறுவி, ஒருமுறை திறந்து, மீண்டும் முயற்சிக்கவும்.";
-"App Groups… (%lu)" = "App Groups… (%lu)";
+"App Groups… (%lu)" = "App Group-கள்… (%lu)";
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "App Group %@-இன் அனைத்தையும் %@-இலிருந்து வரும் காப்புப்பிரதியால் மாற்றும். தற்போதைய உள்ளடக்கம் முதலில் காப்புப்பிரதி எடுக்கப்பட்டு, ஏதேனும் தோல்வியடைந்தால் மீண்டும் வைக்கப்படும். இந்தக் குழுவைப் பயன்படுத்தும் ஒவ்வொரு செயலியும் மாற்றத்தைக் காணும்: அவற்றை முதலில் மூடவும்.";
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "மீட்டமைப்பு வெற்றியடைந்ததும் அந்தக் காப்புப்பிரதி நீக்கப்படும் (மீட்டமைப்பதற்கு முன் தரவைப் பாதுகாத்து வை முடக்கப்பட்டுள்ளது).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ மீண்டும் காப்புப்பிரதியின் கோப்புகளைக் கொண்டுள்ளது. முந்தைய தரவு பாதுகாக்கப்படவில்லை (மீட்டமைப்பதற்கு முன் தரவைப் பாதுகாத்து வை முடக்கப்பட்டுள்ளது).";

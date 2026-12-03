@@ -144,7 +144,7 @@
 "Replace existing file?" = "موجودہ فائل تبدیل کریں؟";
 "%@ already exists. It is backed up before being replaced." = "%@ پہلے سے موجود ہے۔ تبدیل کرنے سے پہلے اس کا بیک اپ لیا جائے گا۔";
 "This method only opens containers. Use App Data, App Groups, Extension Data, Internal Daemons or System Groups for the folders inside /private/var." = "یہ طریقہ صرف کنٹینرز کھولتا ہے۔ /private/var کے اندر موجود فولڈرز کے لیے App Data، App Groups، Extension Data، Internal Daemons یا System Groups استعمال کریں۔";
-"symlink · " = "symlink · ";
+"symlink · " = "علامتی لنک · ";
 "Restore" = "بحال کریں";
 "Open as XML Text" = "XML متن کے طور پر کھولیں";
 "Open in Hex Viewer" = "Hex ویوئر میں کھولیں";
@@ -164,7 +164,7 @@
 " … (%lu chars)" = " … (%lu حروف)";
 "keyed-archive reference" = "keyed-archive حوالہ";
 "%lu bytes · %@" = "%lu بائٹس · %@";
-"%lu keys" = "%lu keys";
+"%lu keys" = "%lu کلیدیں";
 "%lu items" = "%lu آئٹمز";
 "%@ · %@" = "%@ · %@";
 "Not a property list: %@" = "یہ property list نہیں ہے: %@";
@@ -350,8 +350,8 @@
 "Select Large Caches (50 MB+)" = "بڑے کیش منتخب کریں (50 MB+)";
 "Scan incomplete: %@. See Log." = "اسکین نامکمل ہے: %@۔ Log دیکھیں۔";
 "limited rows are excluded; the remaining rows can still be cleaned" = "محدود رسائی والی قطاریں خارج ہیں؛ باقی قطاریں پھر بھی صاف کی جا سکتی ہیں";
-"Crash Logs" = "Crash Logs";
-"Crash Logs · osanalytics" = "Crash Logs · osanalytics";
+"Crash Logs" = "کریش لاگز";
+"Crash Logs · osanalytics" = "کریش لاگز · osanalytics";
 "Crash Logs · access limited" = "Crash Logs · رسائی محدود";
 "cache %@ · temp %@%@" = "کیش %@ · عارضی %@%@";
 " · access limited" = " · رسائی محدود";
@@ -1178,7 +1178,7 @@
 "Backing up App Groups…" = "App Groups کا بیک اپ لیا جا رہا ہے…";
 "App Group not found" = "App Group نہیں ملا";
 "WQ Files can't find the App Group %@ on this device. A group backup can only be restored into the group: install an app that uses it, open it once, then try again." = "WQ Files کو اس ڈیوائس پر App Group %@ نہیں ملا۔ گروپ کا بیک اپ صرف اسی گروپ میں بحال ہوسکتا ہے: اسے استعمال کرنے والی ایپ انسٹال کریں، ایک بار کھولیں، پھر دوبارہ کوشش کریں۔";
-"App Groups… (%lu)" = "App Groups… (%lu)";
+"App Groups… (%lu)" = "ایپ گروپس… (%lu)";
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "App Group %@ کا تمام مواد %@ کے بیک اپ سے بدل دیتا ہے۔ موجودہ مواد کا پہلے بیک اپ لیا جاتا ہے اور ناکامی کی صورت میں واپس رکھا جاتا ہے۔ اس گروپ کو استعمال کرنے والی ہر ایپ یہ تبدیلی دیکھے گی: انہیں پہلے بند کریں۔";
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "کامیاب بحالی کے بعد وہ بیک اپ حذف ہوجاتا ہے (Keep Data Before Restore بند ہے)۔";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ میں دوبارہ بیک اپ کی فائلیں موجود ہیں۔ پہلے کا ڈیٹا محفوظ نہیں رکھا گیا (Keep Data Before Restore بند ہے)۔";

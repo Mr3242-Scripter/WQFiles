@@ -1089,7 +1089,7 @@
 "Custom inspectors are small JavaScript programs that show a file's contents your way. Put one folder per inspector (manifest.json and inspect.js) into WQ Files' Inspectors folder, also reachable in the Files app. The README on GitHub describes the format." = "Aangepaste inspectors zijn kleine JavaScript-programma's die de inhoud van een bestand op uw manier tonen. Plaats voor elke inspector één map (manifest.json en inspect.js) in de map Inspectors van WQ Files, die ook bereikbaar is via de Bestanden-app. De README op GitHub beschrijft de indeling.";
 "Fix the inspector's script, then tap to run it again." = "Herstel het script van de inspector en tik daarna om het opnieuw uit te voeren.";
 "From the inspector in %@. Tap a value to copy it." = "Van de inspector in %@. Tik op een waarde om deze te kopiëren.";
-"Inspectors" = "Inspectors";
+"Inspectors" = "Inspecteurs";
 "No Custom Inspectors" = "Geen aangepaste inspectors";
 "No inspector is set up for .%@ files. Use one anyway?" = "Er is geen inspector ingesteld voor .%@-bestanden. Toch een gebruiken?";
 "Open Inspectors Folder" = "Map Inspectors openen";
