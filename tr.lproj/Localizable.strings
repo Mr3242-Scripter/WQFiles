@@ -151,7 +151,7 @@
 "String" = "Dize";
 "Number" = "Sayı";
 "Real" = "Ondalık Sayı";
-"Boolean" = "Boolean";
+"Boolean" = "Boole değeri";
 "Date" = "Tarih";
 "Data" = "Veri";
 "Dictionary" = "Sözlük";

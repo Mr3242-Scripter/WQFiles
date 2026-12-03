@@ -144,7 +144,7 @@
 "Replace existing file?" = "Thay thế tệp hiện tại?";
 "%@ already exists. It is backed up before being replaced." = "%@ đã tồn tại. Tệp sẽ được sao lưu trước khi bị thay thế.";
 "This method only opens containers. Use App Data, App Groups, Extension Data, Internal Daemons or System Groups for the folders inside /private/var." = "Phương pháp này chỉ mở các vùng chứa. Sử dụng Dữ liệu ứng dụng, Nhóm ứng dụng, Dữ liệu tiện ích, Trình nền nội bộ hoặc Nhóm hệ thống cho các thư mục bên trong /private/var.";
-"symlink · " = "symlink · ";
+"symlink · " = "liên kết tượng trưng · ";
 "Restore" = "Khôi phục";
 "Open as XML Text" = "Mở dưới dạng Văn bản XML";
 "Open in Hex Viewer" = "Mở trong Trình xem Hex";

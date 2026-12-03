@@ -12,7 +12,7 @@
 "Containers" = "Kontenery";
 "Tools" = "Narzędzia";
 "App Data" = "Dane aplikacji";
-"App Groups" = "App Groups";
+"App Groups" = "Grupy aplikacji";
 "Extension Data" = "Dane rozszerzeń";
 "Internal Daemons" = "Wewnętrzne demony";
 "App Bundles" = "Pakiety aplikacji";
@@ -23,7 +23,7 @@
 "Go to Path…" = "Przejdź do ścieżki…";
 "App Backups" = "Kopie zapasowe aplikacji";
 "Backups" = "Kopie zapasowe";
-"Log" = "Log";
+"Log" = "Dziennik";
 "Home" = "Początek";
 "Loading…" = "Wczytywanie…";
 "Open As" = "Otwórz jako";
@@ -144,7 +144,7 @@
 "Replace existing file?" = "Zamienić istniejący plik?";
 "%@ already exists. It is backed up before being replaced." = "%@ już istnieje. Przed zamianą zostanie utworzona jego kopia zapasowa.";
 "This method only opens containers. Use App Data, App Groups, Extension Data, Internal Daemons or System Groups for the folders inside /private/var." = "Ta metoda otwiera tylko kontenery. Użyj Danych aplikacji, App Groups, Danych rozszerzeń, Wewnętrznych demonów lub Grup systemowych dla folderów w /private/var.";
-"symlink · " = "symlink · ";
+"symlink · " = "dowiązanie symboliczne · ";
 "Restore" = "Przywróć";
 "Open as XML Text" = "Otwórz jako tekst XML";
 "Open in Hex Viewer" = "Otwórz w podglądzie szesnastkowym";
