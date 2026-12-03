@@ -227,7 +227,7 @@
 "Wait for the save to finish before leaving or changing these edits." = "வெளியேறுவதற்கு அல்லது இந்தத் திருத்தங்களை மாற்றுவதற்கு முன் சேமிப்பு முடியும் வரை காத்திருக்கவும்.";
 "Save unavailable" = "சேமிப்பு கிடைக்கவில்லை";
 "The file version could not be verified. Close and reopen it before saving." = "கோப்பின் பதிப்பைச் சரிபார்க்க முடியவில்லை. சேமிப்பதற்கு முன் மூடி மீண்டும் திறக்கவும்.";
-"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%@ இல் உள்ள %lu பைட்டுகள் அதே இடத்தில் மேலெழுதப்படும். முதலில் தற்போதைய கோப்பிற்குக் காப்புப்பிரதி எடுக்கப்படும்.";
+"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%@ இல் %lu பைட்டுகள் அதே இடத்தில் மேலெழுதப்படும். முதலில் தற்போதைய கோப்பிற்குக் காப்புப்பிரதி எடுக்கப்படும்.";
 "Your byte changes have not been saved." = "உங்கள் பைட் மாற்றங்கள் சேமிக்கப்படவில்லை.";
 "Go to Offset" = "Offset-க்குச் செல்";
 "Hex (0x1a2b) or decimal" = "Hex (0x1a2b) அல்லது தசமம்";
@@ -712,8 +712,8 @@
 "An item named \"%@\" is already there" = "\"%@\" என்ற பெயருடைய உருப்படி ஏற்கனவே உள்ளது";
 "Items can't be moved to another volume" = "உருப்படிகளை வேறொரு volume-க்கு நகர்த்த முடியாது";
 "%@ isn't installed, or WQ Files can't reach its data. A backup can only be restored into the installed app: install it, open it once, then try again." = "%@ நிறுவப்படவில்லை அல்லது WQ Files அதன் தரவை அணுக முடியவில்லை. நிறுவப்பட்ட செயலிக்குள் மட்டுமே காப்புப்பிரதியை மீட்டமைக்க முடியும்: அதை நிறுவி, ஒருமுறை திறந்து, மீண்டும் முயற்சிக்கவும்.";
-"%@ selected in %lu item" = "%lu உருப்படியில் %@ தேர்ந்தெடுக்கப்பட்டது";
-"%@ selected in %lu items" = "%lu உருப்படிகளில் %@ தேர்ந்தெடுக்கப்பட்டது";
+"%@ selected in %lu item" = "%@ தேர்ந்தெடுக்கப்பட்டது (%lu உருப்படி)";
+"%@ selected in %lu items" = "%@ தேர்ந்தெடுக்கப்பட்டது (%lu உருப்படிகள்)";
 "%ld item" = "%ld உருப்படி";
 "%ld items" = "%ld உருப்படிகள்";
 "%lu cache tree measurement was limited" = "%lu கேச் கோப்பு மர அளவீடு வரையறுக்கப்பட்டது";
