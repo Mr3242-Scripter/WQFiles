@@ -227,7 +227,7 @@
 "Wait for the save to finish before leaving or changing these edits." = "বের হওয়ার বা এই সম্পাদনাগুলো পরিবর্তন করার আগে সংরক্ষণ সম্পন্ন হওয়া পর্যন্ত অপেক্ষা করুন।";
 "Save unavailable" = "সংরক্ষণ উপলভ্য নয়";
 "The file version could not be verified. Close and reopen it before saving." = "ফাইলের সংস্করণ যাচাই করা যায়নি। সংরক্ষণের আগে এটি বন্ধ করে আবার খুলুন।";
-"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%@-এর %lu বাইট একই অবস্থানে ওভাররাইট হবে। আগে বর্তমান ফাইলের ব্যাকআপ নেওয়া হবে।";
+"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%lu বাইট %@-এ একই অবস্থানে ওভাররাইট হবে। আগে বর্তমান ফাইলের ব্যাকআপ নেওয়া হবে।";
 "Your byte changes have not been saved." = "আপনার বাইটের পরিবর্তনগুলো সংরক্ষণ করা হয়নি।";
 "Go to Offset" = "অফসেটে যান";
 "Hex (0x1a2b) or decimal" = "হেক্স (0x1a2b) অথবা দশমিক";
@@ -712,8 +712,8 @@
 "An item named \"%@\" is already there" = "\"%@\" নামের একটি আইটেম ইতিমধ্যে রয়েছে";
 "Items can't be moved to another volume" = "আইটেমগুলো অন্য ভলিউমে সরানো যায় না";
 "%@ isn't installed, or WQ Files can't reach its data. A backup can only be restored into the installed app: install it, open it once, then try again." = "%@ ইনস্টল করা নেই, অথবা WQ Files এর ডেটায় পৌঁছাতে পারছে না। ব্যাকআপ শুধু ইনস্টল করা অ্যাপেই পুনরুদ্ধার করা যায়: অ্যাপটি ইনস্টল করুন, একবার খুলুন, তারপর আবার চেষ্টা করুন।";
-"%@ selected in %lu item" = "%luটি আইটেমে %@ নির্বাচিত";
-"%@ selected in %lu items" = "%luটি আইটেমে %@ নির্বাচিত";
+"%@ selected in %lu item" = "নির্বাচিত: %@ (%luটি আইটেম)";
+"%@ selected in %lu items" = "নির্বাচিত: %@ (%luটি আইটেম)";
 "%ld item" = "%ldটি আইটেম";
 "%ld items" = "%ldটি আইটেম";
 "%lu cache tree measurement was limited" = "%luটি ক্যাশ ট্রি পরিমাপ সীমাবদ্ধ ছিল";
@@ -734,10 +734,10 @@
 "Delete Library/Caches and tmp for %lu apps" = "%luটি অ্যাপের Library/Caches ও tmp মুছুন";
 "Delete Library/Caches and tmp for %lu apps, plus Crash Logs" = "%luটি অ্যাপের Library/Caches ও tmp এবং ক্র্যাশ লগ মুছুন";
 "Deleting is turned off" = "মুছে ফেলা বন্ধ আছে";
-"Extracted %lu file into %@. %lu symbolic link in the ZIP was left out." = "%@-এ %luটি ফাইল এক্সট্র্যাক্ট করা হয়েছে। ZIP-এর %luটি সিম্বলিক লিংক বাদ দেওয়া হয়েছে।";
-"Extracted %lu file into %@. %lu symbolic links in the ZIP were left out." = "%@-এ %luটি ফাইল এক্সট্র্যাক্ট করা হয়েছে। ZIP-এর %luটি সিম্বলিক লিংক বাদ দেওয়া হয়েছে।";
-"Extracted %lu files into %@. %lu symbolic link in the ZIP was left out." = "%@-এ %luটি ফাইল এক্সট্র্যাক্ট করা হয়েছে। ZIP-এর %luটি সিম্বলিক লিংক বাদ দেওয়া হয়েছে।";
-"Extracted %lu files into %@. %lu symbolic links in the ZIP were left out." = "%@-এ %luটি ফাইল এক্সট্র্যাক্ট করা হয়েছে। ZIP-এর %luটি সিম্বলিক লিংক বাদ দেওয়া হয়েছে।";
+"Extracted %lu file into %@. %lu symbolic link in the ZIP was left out." = "%luটি ফাইল %@-এ এক্সট্র্যাক্ট করা হয়েছে। ZIP-এর %luটি সিম্বলিক লিংক বাদ দেওয়া হয়েছে।";
+"Extracted %lu file into %@. %lu symbolic links in the ZIP were left out." = "%luটি ফাইল %@-এ এক্সট্র্যাক্ট করা হয়েছে। ZIP-এর %luটি সিম্বলিক লিংক বাদ দেওয়া হয়েছে।";
+"Extracted %lu files into %@. %lu symbolic link in the ZIP was left out." = "%luটি ফাইল %@-এ এক্সট্র্যাক্ট করা হয়েছে। ZIP-এর %luটি সিম্বলিক লিংক বাদ দেওয়া হয়েছে।";
+"Extracted %lu files into %@. %lu symbolic links in the ZIP were left out." = "%luটি ফাইল %@-এ এক্সট্র্যাক্ট করা হয়েছে। ZIP-এর %luটি সিম্বলিক লিংক বাদ দেওয়া হয়েছে।";
 "No %@ container found." = "কোনো %@ কনটেইনার পাওয়া যায়নি।";
 "No %@ containers found." = "কোনো %@ কনটেইনার পাওয়া যায়নি।";
 "No backup" = "কোনো ব্যাকআপ নেই";
