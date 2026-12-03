@@ -734,10 +734,10 @@
 "Delete Library/Caches and tmp for %lu apps" = "Izbriši Library/Caches in tmp za %lu aplikacij";
 "Delete Library/Caches and tmp for %lu apps, plus Crash Logs" = "Izbriši Library/Caches in tmp za %lu aplikacij ter dnevnike zrušitev";
 "Deleting is turned off" = "Brisanje je izklopljeno";
-"Extracted %lu file into %@. %lu symbolic link in the ZIP was left out." = "V %@ je bila razširjena %lu datoteka. Izpuščena je bila %lu simbolna povezava v ZIP-u.";
-"Extracted %lu file into %@. %lu symbolic links in the ZIP were left out." = "V %@ je bila razširjena %lu datoteka. Izpuščenih je bilo %lu simbolnih povezav v ZIP-u.";
-"Extracted %lu files into %@. %lu symbolic link in the ZIP was left out." = "V %@ je bilo razširjenih %lu datotek. Izpuščena je bila %lu simbolna povezava v ZIP-u.";
-"Extracted %lu files into %@. %lu symbolic links in the ZIP were left out." = "V %@ je bilo razširjenih %lu datotek. Izpuščenih je bilo %lu simbolnih povezav v ZIP-u.";
+"Extracted %lu file into %@. %lu symbolic link in the ZIP was left out." = "Razširjena %lu datoteka v %@. Izpuščena je bila %lu simbolna povezava v ZIP-u.";
+"Extracted %lu file into %@. %lu symbolic links in the ZIP were left out." = "Razširjena %lu datoteka v %@. Izpuščenih je bilo %lu simbolnih povezav v ZIP-u.";
+"Extracted %lu files into %@. %lu symbolic link in the ZIP was left out." = "Razširjenih %lu datotek v %@. Izpuščena je bila %lu simbolna povezava v ZIP-u.";
+"Extracted %lu files into %@. %lu symbolic links in the ZIP were left out." = "Razširjenih %lu datotek v %@. Izpuščenih je bilo %lu simbolnih povezav v ZIP-u.";
 "No %@ container found." = "Vsebnik %@ ni bil najden.";
 "No %@ containers found." = "Vsebniki %@ niso bili najdeni.";
 "No backup" = "Ni varnostne kopije";
