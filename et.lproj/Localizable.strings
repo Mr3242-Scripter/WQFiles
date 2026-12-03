@@ -227,7 +227,7 @@
 "Wait for the save to finish before leaving or changing these edits." = "Enne lahkumist või muudatuste muutmist oodake salvestamise lõppemiseni.";
 "Save unavailable" = "Salvestamine pole saadaval";
 "The file version could not be verified. Close and reopen it before saving." = "Failiversiooni ei õnnestunud kontrollida. Enne salvestamist sulgege fail ja avage see uuesti.";
-"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%@ sees kirjutatakse %lu baiti samas asukohas üle. Praegusest failist luuakse esmalt varukoopia.";
+"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%lu baiti kirjutatakse failis %@ samas kohas üle. Praegusest failist luuakse esmalt varukoopia.";
 "Your byte changes have not been saved." = "Teie baidimuudatusi pole salvestatud.";
 "Go to Offset" = "Mine nihkele";
 "Hex (0x1a2b) or decimal" = "Kuueteistkümnend (0x1a2b) või kümnend";
