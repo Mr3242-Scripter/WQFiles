@@ -727,7 +727,7 @@
 "Deleting is turned off" = "המחיקה כבויה";
 "Extracted %lu file into %@. %lu symbolic link in the ZIP was left out." = "חולץ קובץ אחד (%lu) אל %@. קישור סמלי אחד (%lu) ב־ZIP לא נכלל.";
 "Extracted %lu file into %@. %lu symbolic links in the ZIP were left out." = "חולץ קובץ אחד (%lu) אל %@. %lu קישורים סמליים ב־ZIP לא נכללו.";
-"Extracted %lu files into %@. %lu symbolic link in the ZIP was left out." = "חולצו %lu קבצים אל %@. קישור סמלי אחד ב־ZIP לא נכלל.";
+"Extracted %lu files into %@. %lu symbolic link in the ZIP was left out." = "חולצו %lu קבצים אל %@. קישור סמלי אחד (%lu) ב־ZIP לא נכלל.";
 "Extracted %lu files into %@. %lu symbolic links in the ZIP were left out." = "חולצו %lu קבצים אל %@. %lu קישורים סמליים ב־ZIP לא נכללו.";
 "No %@ container found." = "לא נמצאה מכולת %@.";
 "No %@ containers found." = "לא נמצאו מכולות %@.";
@@ -1178,3 +1178,12 @@
 "Release Notes" = "הערות גרסה";
 "Use GPS for Language" = "שימוש ב־GPS לבחירת שפה";
 "When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "כאשר האפשרות מופעלת, WQ Files מבקש קביעת מיקום אחת בכל פתיחה ומשתמש במדינה כדי לבחור שפה נתמכת. המיקום אינו נמצא במעקב ברקע.";
+"Only empty folders can be deleted" = "ניתן למחוק רק תיקיות ריקות";
+"Only a complete backup unit can be deleted here." = "ניתן למחוק כאן רק יחידת גיבוי מלאה.";
+"Could not remove everything inside the backup." = "לא ניתן להסיר את כל התוכן שבתוך הגיבוי.";
+"Backup storage cannot be modified through the file browser." = "לא ניתן לשנות את אחסון הגיבויים דרך דפדפן הקבצים.";
+"Backup storage cannot be overwritten or deleted through the file browser." = "לא ניתן לדרוס או למחוק את אחסון הגיבויים דרך דפדפן הקבצים.";
+"Backup storage cannot be renamed through the file browser." = "לא ניתן לשנות את שם אחסון הגיבויים דרך דפדפן הקבצים.";
+"An item with that name already exists" = "כבר קיים פריט בשם הזה";
+"Source and destination are the same file" = "קובץ המקור והיעד זהים";
+"The source changed while it was being copied" = "המקור השתנה במהלך העתקתו";
