@@ -888,7 +888,7 @@
 "%@ An unfinished copy remains in %@." = "%@ Nedovršena kopija je ostala u %@.";
 "Finishing…" = "Dovršavanje…";
 "It had already finished when you cancelled, so the result was kept." = "Već je bilo završeno kada ste otkazali, pa je rezultat zadržan.";
-"The item was moved, replaced or changed after it was selected. It was left as it is." = "Stavka je premeštena, zamenjena ili promenjena nakon izbora. Ostavљена je kakva jeste.";
+"The item was moved, replaced or changed after it was selected. It was left as it is." = "Stavka je premeštena, zamenjena ili promenjena nakon izbora. Ostavljena je kakva jeste.";
 "Files are copied to Backups first. Links and special files (pipes, sockets) are removed without a backup and can't be restored." = "Datoteke se prvo kopiraju u Rezervne kopije. Veze i posebne datoteke (cevi, utičnice) uklanjaju se bez rezervne kopije i ne mogu se vratiti.";
 "%lu links or special files (pipes, sockets) are removed without a backup and can't be restored." = "%lu veza ili posebnih datoteka (cevi, utičnice) uklanja se bez rezervne kopije i ne može se vratiti.";
 "Counting stopped at %lu items, so there may be more." = "Brojanje je zaustavljeno na %lu stavki, pa ih možda ima još.";
