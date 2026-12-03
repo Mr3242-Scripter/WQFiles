@@ -227,7 +227,7 @@
 "Wait for the save to finish before leaving or changing these edits." = "باہر جانے یا ان ترامیم کو بدلنے سے پہلے محفوظ ہونے کا عمل مکمل ہونے دیں۔";
 "Save unavailable" = "محفوظ کرنا دستیاب نہیں";
 "The file version could not be verified. Close and reopen it before saving." = "فائل کے ورژن کی تصدیق نہیں ہوسکی۔ محفوظ کرنے سے پہلے اسے بند کرکے دوبارہ کھولیں۔";
-"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%@ میں %lu بائٹس اسی جگہ اوور رائٹ ہوں گی۔ پہلے موجودہ فائل کا بیک اپ لیا جائے گا۔";
+"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%lu بائٹس %@ میں اسی جگہ اوور رائٹ ہوں گی۔ پہلے موجودہ فائل کا بیک اپ لیا جائے گا۔";
 "Your byte changes have not been saved." = "آپ کی بائٹ تبدیلیاں محفوظ نہیں ہوئیں۔";
 "Go to Offset" = "Offset پر جائیں";
 "Hex (0x1a2b) or decimal" = "Hex (0x1a2b) یا اعشاریہ";
@@ -712,8 +712,8 @@
 "An item named \"%@\" is already there" = "\"%@\" نام کا آئٹم پہلے سے موجود ہے";
 "Items can't be moved to another volume" = "آئٹمز کو دوسرے والیوم میں منتقل نہیں کیا جا سکتا";
 "%@ isn't installed, or WQ Files can't reach its data. A backup can only be restored into the installed app: install it, open it once, then try again." = "%@ انسٹال نہیں ہے یا WQ Files اس کے ڈیٹا تک نہیں پہنچ سکتا۔ بیک اپ صرف انسٹال شدہ ایپ میں بحال کیا جا سکتا ہے: اسے انسٹال کریں، ایک بار کھولیں، پھر دوبارہ کوشش کریں۔";
-"%@ selected in %lu item" = "%lu آئٹم میں %@ منتخب";
-"%@ selected in %lu items" = "%lu آئٹمز میں %@ منتخب";
+"%@ selected in %lu item" = "%@ منتخب (%lu آئٹم)";
+"%@ selected in %lu items" = "%@ منتخب (%lu آئٹمز)";
 "%ld item" = "%ld آئٹم";
 "%ld items" = "%ld آئٹمز";
 "%lu cache tree measurement was limited" = "%lu کیش درخت کی پیمائش محدود تھی";
