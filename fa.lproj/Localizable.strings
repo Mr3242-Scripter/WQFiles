@@ -781,7 +781,7 @@
 "Later" = "بعداً";
 "Quit Now" = "اکنون خروج";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "%lld ردیف در کپی تغییر کرده است. گزینهٔ ذخیره در صفحهٔ پایگاه داده، آن‌ها را در برنامه می‌نویسد.";
-"Binary values can't be edited here. Use SQL with a hex literal, for example UPDATE t SET c = Xمقادیر دودویی را نمی‌توان اینجا ویرایش کرد. از SQL با مقدار هگزادسیمال استفاده کنید؛ برای نمونه: UPDATE t SET c = X'00ff' WHERE rowid = 1.";
+"Binary values can't be edited here. Use SQL with a hex literal, for example UPDATE t SET c = X'00ff' WHERE rowid = 1." = "ویرایش مقادیر دودویی در اینجا ممکن نیست. از دستور SQL با مقدار هگزادسیمال استفاده کنید؛ برای مثال: UPDATE t SET c = X'00ff' WHERE rowid = 1.";
 "Can't edit here" = "اینجا قابل ویرایش نیست";
 "Can't edit this copy" = "این کپی قابل ویرایش نیست";
 "Cannot change" = "تغییر ممکن نیست";
@@ -878,7 +878,7 @@
 "This removes %lu backed-up files, including other files in the selected backups. Older copies may still be available." = "این کار %lu فایل پشتیبان را حذف می‌کند، از جمله فایل‌های دیگر موجود در نسخه‌های پشتیبان انتخاب‌شده. ممکن است نسخه‌های قدیمی‌تر همچنان موجود باشند.";
 "Items not moved: %lu of %lu.\n\n%@" = "موارد منتقل‌نشده: %lu از %lu.\\n\\n%@";
 "Items not deleted: %lu of %lu.\n\n%@" = "موارد حذف‌نشده: %lu از %lu.\\n\\n%@";
-"This text has bytes that aren't plain UTF-8 (invalid or NUL bytes), so editing it here would change bytes you didn't touch. Use SQL with a hex literal, for example UPDATE t SET c = Cاین متن بایت‌هایی دارد که UTF-8 ساده نیستند (بایت نامعتبر یا NUL)؛ بنابراین ویرایش آن در اینجا بایت‌هایی را که تغییر نداده‌اید نیز عوض می‌کند. از SQL با مقدار هگزادسیمال استفاده کنید؛ برای نمونه UPDATE t SET c = CAST(X'610062' AS TEXT) WHERE rowid = 1.";
+"This text has bytes that aren't plain UTF-8 (invalid or NUL bytes), so editing it here would change bytes you didn't touch. Use SQL with a hex literal, for example UPDATE t SET c = CAST(X'610062' AS TEXT) WHERE rowid = 1." = "این متن دارای بایت‌هایی خارج از UTF-8 معمولی (نامعتبر یا NUL) است؛ بنابراین ویرایش آن در اینجا بایت‌هایی را که تغییر نداده‌اید نیز تغییر می‌دهد. از دستور SQL با مقدار هگزادسیمال استفاده کنید؛ برای مثال: UPDATE t SET c = CAST(X'610062' AS TEXT) WHERE rowid = 1.";
 "The value was changed in the copy, but the row could not be read again. Go back to see the current rows." = "مقدار در کپی تغییر کرد، اما خواندن دوبارهٔ ردیف ممکن نبود. برای دیدن ردیف‌های فعلی، بازگردید.";
 "The ZIP file is ambiguous (it has more than one directory)" = "فایل ZIP مبهم است (بیش از یک فهرست راهنما دارد)";
 "This ZIP has too many items (more than %lu)." = "این فایل ZIP موارد بیش از حد زیادی دارد (بیش از %lu مورد).";
