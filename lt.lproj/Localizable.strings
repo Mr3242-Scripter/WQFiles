@@ -142,7 +142,7 @@
 "Cannot open this folder" = "Nepavyko atverti šio aplanko";
 "Replace existing file?" = "Pakeisti esamą failą?";
 "%@ already exists. It is backed up before being replaced." = "%@ jau yra. Prieš jį pakeičiant bus sukurta atsarginė kopija.";
-"This method only opens containers. Use App Data, App Groups, Extension Data, Internal Daemons or System Groups for the folders inside /private/var." = "Šiuo būdu atveriami tik konteineriai. Aplankams, esantiems /private/var viduje, naudokite „Programos duomenys“, „Programų grupės“, „Plėtinių duomenys“, „Vidinės tarnybos“ arba „Sistemos grupės“.";
+"This method only opens containers. Use App Data, App Groups, Extension Data, Internal Daemons or System Groups for the folders inside /private/var." = "Šiuo būdu atveriami tik konteineriai. Aplankams, esantiems /private/var viduje, naudokite „Programos duomenys", „Programų grupės", „Plėtinių duomenys", „Vidinės tarnybos" arba „Sistemos grupės".";
 "symlink · " = "simbolinė nuoroda · ";
 "Restore" = "Atkurti";
 "Open as XML Text" = "Atverti kaip XML tekstą";
@@ -170,7 +170,7 @@
 "Cannot read this file: %@" = "Nepavyksta perskaityti šio failo: %@";
 "Your edits to this property list have not been saved." = "Jūsų šio nuosavybių sąrašo pakeitimai neišsaugoti.";
 "Read-only format" = "Tik skaitymo formatas";
-"This property list uses an OpenStep/unknown format that cannot be saved by the editor. Use Open as XML Text and choose a supported format explicitly." = "Šis nuosavybių sąrašas naudoja OpenStep arba nežinomą formatą, kurio redaktorius negali išsaugoti. Pasirinkite „Atverti kaip XML tekstą“ ir aiškiai nurodykite palaikomą formatą.";
+"This property list uses an OpenStep/unknown format that cannot be saved by the editor. Use Open as XML Text and choose a supported format explicitly." = "Šis nuosavybių sąrašas naudoja OpenStep arba nežinomą formatą, kurio redaktorius negali išsaugoti. Pasirinkite „Atverti kaip XML tekstą" ir aiškiai nurodykite palaikomą formatą.";
 "Cannot save safely" = "Nepavyksta saugiai išsaugoti";
 "The current file version is unavailable. Reopen the file before saving again." = "Dabartinė failo versija nepasiekiama. Prieš bandydami išsaugoti dar kartą, atverkite failą iš naujo.";
 "%@ is overwritten in place (%@ format). The current version is backed up first." = "%@ perrašomas vietoje (%@ formatu). Pirmiausia sukuriama dabartinės versijos atsarginė kopija.";
@@ -215,4 +215,8 @@
 " · Saving…" = " · Išsaugoma…";
 "Discard Changes" = "Atmesti pakeitimus";
 "Go to Offset…" = "Pereiti prie poslinkio…";
-"Find Hex Bytes…" = "Ieškoti šešioliktainių bait
+"Find Hex Bytes…" = "Ieškoti šešioliktainių baitų…";
+"Extracted %lu file into %@. %lu symbolic link in the ZIP was left out." = "%lu failas išskleistas į %@. ZIP faile praleista %lu simbolinė nuoroda.";
+"Extracted %lu file into %@. %lu symbolic links in the ZIP were left out." = "%lu failas išskleistas į %@. ZIP faile buvusios %lu simbolinės nuorodos praleistos.";
+"Extracted %lu files into %@. %lu symbolic link in the ZIP was left out." = "%lu failai išskleisti į %@. ZIP faile praleista %lu simbolinė nuoroda.";
+"Extracted %lu files into %@. %lu symbolic links in the ZIP were left out." = "%lu failai išskleisti į %@. ZIP faile buvusios %lu simbolinės nuorodos praleistos.";
