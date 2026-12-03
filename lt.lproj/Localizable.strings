@@ -781,7 +781,7 @@
 "Later" = "Vėliau";
 "Quit Now" = "Išeiti dabar";
 "%lld rows changed in the copy. Save on the database screen writes them to the app." = "Kopijoje pakeista %lld eilučių. Duomenų bazės ekrane paspaudus „Išsaugoti“, jos bus įrašytos į programą.";
-"Binary values can't be edited here. Use SQL with a hex literal, for example UPDATE t SET c = XDvejetainių reikšmių čia redaguoti negalima. Naudokite SQL su šešioliktainiu literalu, pvz., UPDATE t SET c = X'00ff' WHERE rowid = 1.";
+"Binary values can't be edited here. Use SQL with a hex literal, for example UPDATE t SET c = X'00ff' WHERE rowid = 1." = "Dvejetainių reikšmių čia redaguoti negalima. Naudokite SQL komandą su šešioliktainiu literalu, pvz.: UPDATE t SET c = X'00ff' WHERE rowid = 1.";
 "Can't edit here" = "Čia redaguoti negalima";
 "Can't edit this copy" = "Šios kopijos redaguoti negalima";
 "Cannot change" = "Nepavyksta pakeisti";
@@ -878,7 +878,7 @@
 "This removes %lu backed-up files, including other files in the selected backups. Older copies may still be available." = "Pašalinama %lu atsarginėje kopijoje saugotų failų, įskaitant kitus failus pasirinktose atsarginėse kopijose. Senesnės kopijos vis dar gali būti pasiekiamos.";
 "Items not moved: %lu of %lu.\n\n%@" = "Neperkelta elementų: %lu iš %lu.\\n\\n%@";
 "Items not deleted: %lu of %lu.\n\n%@" = "Neištrinta elementų: %lu iš %lu.\\n\\n%@";
-"This text has bytes that aren't plain UTF-8 (invalid or NUL bytes), so editing it here would change bytes you didn't touch. Use SQL with a hex literal, for example UPDATE t SET c = CŠiame tekste yra ne paprasto UTF-8 baitų (netinkamų arba NUL), todėl redaguojant čia pasikeistų ir nepaliesti baitai. Naudokite SQL su šešioliktainiu literalu, pvz., UPDATE t SET c = CAST(X'610062' AS TEXT) WHERE rowid = 1.";
+"This text has bytes that aren't plain UTF-8 (invalid or NUL bytes), so editing it here would change bytes you didn't touch. Use SQL with a hex literal, for example UPDATE t SET c = CAST(X'610062' AS TEXT) WHERE rowid = 1." = "Šiame tekste yra ne įprasto UTF-8 baitų (netinkamų arba NUL), todėl redaguojant čia būtų pakeisti ir nepaliesti baitai. Naudokite SQL komandą su šešioliktainiu literalu, pvz.: UPDATE t SET c = CAST(X'610062' AS TEXT) WHERE rowid = 1.";
 "The value was changed in the copy, but the row could not be read again. Go back to see the current rows." = "Kopijoje reikšmė pakeista, tačiau eilutės nepavyko perskaityti iš naujo. Grįžkite, kad pamatytumėte dabartines eilutes.";
 "The ZIP file is ambiguous (it has more than one directory)" = "ZIP failas neaiškus (jame yra daugiau nei vienas katalogas)";
 "This ZIP has too many items (more than %lu)." = "Šiame ZIP faile per daug elementų (daugiau nei %lu).";
