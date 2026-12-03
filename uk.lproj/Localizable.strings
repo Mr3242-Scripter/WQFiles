@@ -1145,3 +1145,16 @@
 "Enter three octal digits, like 644 or 755." = "Введіть три вісімкові цифри, наприклад 644 або 755.";
 "Execute lets a folder be opened. Only an item's owner can change its permissions." = "Дозвіл на виконання дає змогу відкривати папку. Лише власник елемента може змінювати його дозволи.";
 "Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?" = "Без дозволів на читання й запис для власника (і виконання для папки) програма, якій належить елемент, і WQ Files можуть більше не мати змоги використовувати його. Усе одно змінити?";
+"Probably used by: %@" = "Ймовірно, використовується: %@";
+"Backing up App Groups…" = "Створення резервних копій App Group…";
+"App Group not found" = "App Group не знайдено";
+"WQ Files can't find the App Group %@ on this device. A group backup can only be restored into the group: install an app that uses it, open it once, then try again." = "WQ Files не може знайти App Group %@ на цьому пристрої. Резервну копію групи можна відновити лише в цю групу: установіть програму, яка її використовує, один раз відкрийте її та спробуйте знову.";
+"App Groups… (%lu)" = "Групи App Group… (%lu)";
+"Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "Замінює весь вміст App Group %@ резервною копією з %@. Спочатку створюється копія поточного вмісту, який буде повернуто в разі помилки. Зміни побачать усі програми, що використовують цю групу: спочатку закрийте їх.";
+"After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Після успішного відновлення цю резервну копію буде видалено (збереження даних перед відновленням вимкнено).";
+"The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ знову містить файли резервної копії. Попередні дані не збережено (збереження даних перед відновленням вимкнено).";
+"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ знову містить файли резервної копії. Попередні дані збережено як резервну копію %@.%@";
+"The copy doesn't match the original (%@); the Log lists every difference" = "Копія не відповідає оригіналу (%@); у журналі наведено всі відмінності";
+"Release Notes" = "Примітки до випуску";
+"Use GPS for Language" = "Використовувати GPS для вибору мови";
+"When on, WQ Files requests one location fix each time it opens, then uses the country to choose a supported language. Location is not tracked in the background." = "Коли ввімкнено, WQ Files один раз визначає місцезнаходження під час кожного запуску, а потім використовує країну для вибору підтримуваної мови. У фоновому режимі місцезнаходження не відстежується.";
