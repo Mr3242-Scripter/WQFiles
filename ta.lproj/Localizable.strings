@@ -227,7 +227,7 @@
 "Wait for the save to finish before leaving or changing these edits." = "வெளியேறுவதற்கு அல்லது இந்தத் திருத்தங்களை மாற்றுவதற்கு முன் சேமிப்பு முடியும் வரை காத்திருக்கவும்.";
 "Save unavailable" = "சேமிப்பு கிடைக்கவில்லை";
 "The file version could not be verified. Close and reopen it before saving." = "கோப்பின் பதிப்பைச் சரிபார்க்க முடியவில்லை. சேமிப்பதற்கு முன் மூடி மீண்டும் திறக்கவும்.";
-"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%@ இல் %lu பைட்டுகள் அதே இடத்தில் மேலெழுதப்படும். முதலில் தற்போதைய கோப்பிற்குக் காப்புப்பிரதி எடுக்கப்படும்.";
+"%lu bytes in %@ are overwritten in place. The current file is backed up first." = "%lu بائٹس %@ میں اسی جگہ اوور رائٹ ہوں گی۔ پہلے موجودہ فائل کا بیک اپ لیا جائے گا۔";
 "Your byte changes have not been saved." = "உங்கள் பைட் மாற்றங்கள் சேமிக்கப்படவில்லை.";
 "Go to Offset" = "Offset-க்குச் செல்";
 "Hex (0x1a2b) or decimal" = "Hex (0x1a2b) அல்லது தசமம்";
