@@ -42,6 +42,7 @@
 #import <AVKit/AVKit.h>
 #import <AVFoundation/AVFoundation.h>
 #import <CoreLocation/CoreLocation.h>
+#import <MapKit/MapKit.h>
 #import <math.h>
 #import <objc/runtime.h>
 #import <sys/mount.h>
@@ -174,7 +175,7 @@ static NSString *wq_language_for_country(NSString *country)
 
 @interface WQGPSLanguageLocator : NSObject <CLLocationManagerDelegate>
 @property (nonatomic, strong) CLLocationManager *manager;
-@property (nonatomic, strong) CLGeocoder *geocoder;
+@property (nonatomic, strong) MKReverseGeocodingRequest *reverseGeocodingRequest;
 @property (nonatomic) BOOL requestStarted;
 @end
 
@@ -187,9 +188,14 @@ static NSString *wq_language_for_country(NSString *country)
         _manager.delegate = self;
         _manager.desiredAccuracy = kCLLocationAccuracyKilometer;
         _manager.distanceFilter = kCLDistanceFilterNone;
-        _geocoder = [CLGeocoder new];
     }
     return self;
+}
+
+- (void)cancelReverseGeocodingRequest
+{
+    [_reverseGeocodingRequest cancel];
+    _reverseGeocodingRequest = nil;
 }
 
 - (void)startIfEnabled
@@ -198,7 +204,7 @@ static NSString *wq_language_for_country(NSString *country)
     // A foreground transition is a new app opening, including when a host
     // such as LiveContainer reuses the process instead of relaunching it.
     [_manager stopUpdatingLocation];
-    [_geocoder cancelGeocode];
+    [self cancelReverseGeocodingRequest];
     self.requestStarted = NO;
     [self handleAuthorization:_manager.authorizationStatus];
 }
@@ -208,7 +214,7 @@ static NSString *wq_language_for_country(NSString *country)
     [NSUserDefaults.standardUserDefaults setBool:enabled forKey:kWQGPSLanguagePref];
     if (!enabled) {
         [_manager stopUpdatingLocation];
-        [_geocoder cancelGeocode];
+        [self cancelReverseGeocodingRequest];
         self.requestStarted = NO;
         return;
     }
@@ -246,11 +252,19 @@ static NSString *wq_language_for_country(NSString *country)
         wq_log(@"GPS language: no fresh location fix");
         return;
     }
+    MKReverseGeocodingRequest *request = [[MKReverseGeocodingRequest alloc] initWithLocation:location];
+    if (!request) {
+        wq_log(@"GPS language: reverse geocoding request could not be created");
+        return;
+    }
+    self.reverseGeocodingRequest = request;
     __weak typeof(self) weakSelf = self;
-    [_geocoder reverseGeocodeLocation:location completionHandler:^(NSArray<CLPlacemark *> *placemarks, NSError *error) {
+    [request getMapItemsWithCompletionHandler:^(NSArray<MKMapItem *> *mapItems, NSError *error) {
         WQGPSLanguageLocator *strongSelf = weakSelf;
-        if (!strongSelf) return;
-        NSString *country = placemarks.firstObject.ISOcountryCode;
+        if (!strongSelf || strongSelf.reverseGeocodingRequest != request) return;
+        strongSelf.reverseGeocodingRequest = nil;
+        NSString *regionCode = mapItems.firstObject.addressRepresentations.regionCode;
+        NSString *country = [[regionCode componentsSeparatedByString:@"-"] firstObject];
         NSString *language = country.length ? wq_language_for_country(country) : nil;
         if (error || !language.length) {
             wq_log(@"GPS language: country lookup unavailable (%@)", error.localizedDescription ?: country ?: @"unknown country");
