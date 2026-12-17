@@ -7548,6 +7548,10 @@ static UIView *WQPrismSectionHeaderView(NSString *title, NSString *detail)
 
 // Set once the startup check ran (in either design), so switching designs
 // doesn't run it again or reopen the last folder.
+// Temporarily the fork's repo, so the displayed version follows its
+// releases; point this back upstream to switch.
+static NSString *const kWQUpdateRepo = @"Mr3242-Scripter/WQFiles";
+
 // Check for Updates, for both start screens: at most every 12 hours, one
 // request for the public source.json on GitHub (no data about the device is
 // sent). `show` runs on the main thread with a version newer than this one:
@@ -7570,7 +7574,7 @@ static void wq_check_for_update(void (^show)(NSString *version))
     NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
     config.timeoutIntervalForRequest = 15;
     config.HTTPCookieStorage = nil;
-    NSURL *url = [NSURL URLWithString:@"https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json"];
+    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"https://raw.githubusercontent.com/%@/main/source.json", kWQUpdateRepo]];
     config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;   // never an answer kept from before
     config.URLCache = nil;
     NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
@@ -9336,7 +9340,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     cfg.imagePadding = 8;
     cfg.cornerStyle = UIButtonConfigurationCornerStyleLarge;
     UIButton *button = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"] options:@{} completionHandler:nil];
+        [UIApplication.sharedApplication openURL:[NSURL URLWithString:[NSString stringWithFormat:@"https://github.com/%@/releases/latest", kWQUpdateRepo]] options:@{} completionHandler:nil];
     }]];
     button.translatesAutoresizingMaskIntoConstraints = NO;
     [button.heightAnchor constraintEqualToConstant:46].active = YES;
@@ -10163,7 +10167,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     config.imagePadding = 8;
     config.cornerStyle = UIButtonConfigurationCornerStyleLarge;
     UIButton *button = [UIButton buttonWithConfiguration:config primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"]
+        [UIApplication.sharedApplication openURL:[NSURL URLWithString:[NSString stringWithFormat:@"https://github.com/%@/releases/latest", kWQUpdateRepo]]
                                          options:@{} completionHandler:nil];
     }]];
     CGFloat width = self.tableView.bounds.size.width ?: self.view.bounds.size.width;
