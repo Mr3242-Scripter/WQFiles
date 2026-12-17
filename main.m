@@ -42,6 +42,7 @@
 #import "WQMediaStream.h"
 #import "WQInspector.h"
 #import "WQCrash.h"
+#import "WQUpdater.h"
 #import <AVKit/AVKit.h>
 #import <AVFoundation/AVFoundation.h>
 #import <objc/runtime.h>
@@ -9951,11 +9952,13 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     WQAppsViewController *apps = [WQAppsViewController new];
     WQCacheCleanerViewController *clean = [WQCacheCleanerViewController new];
     WQPrismVaultViewController *vault = [WQPrismVaultViewController new];
+    WQUpdaterViewController *updater = [WQUpdaterViewController new];
 
     WQNavigationController *homeNav = [[WQNavigationController alloc] initWithRootViewController:home];
     WQNavigationController *appsNav = [[WQNavigationController alloc] initWithRootViewController:apps];
     WQNavigationController *cleanNav = [[WQNavigationController alloc] initWithRootViewController:clean];
     WQNavigationController *vaultNav = [[WQNavigationController alloc] initWithRootViewController:vault];
+    WQNavigationController *updaterNav = [[WQNavigationController alloc] initWithRootViewController:updater];
 
     homeNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Home")
         image:[UIImage systemImageNamed:@"house.fill"] tag:0];
@@ -9965,8 +9968,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         image:[UIImage systemImageNamed:@"sparkles"] tag:2];
     vaultNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Backups")
         image:[UIImage systemImageNamed:@"clock.arrow.circlepath"] tag:3];
+    updaterNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"Updater"
+        image:[UIImage systemImageNamed:@"arrow.down.circle"] tag:4];
 
-    self.viewControllers = @[homeNav, appsNav, cleanNav, vaultNav];
+    self.viewControllers = @[homeNav, appsNav, cleanNav, vaultNav, updaterNav];
     self.selectedIndex = 0;
     self.delegate = self;
     self.tabBar.tintColor = wq_theme_accent();
