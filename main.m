@@ -9972,7 +9972,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         image:[UIImage systemImageNamed:@"sparkles"] tag:2];
     vaultNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Backups")
         image:[UIImage systemImageNamed:@"clock.arrow.circlepath"] tag:3];
-    updaterNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"Updater"
+    updaterNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Updater")
         image:[UIImage systemImageNamed:@"arrow.down.circle"] tag:4];
 
     self.viewControllers = @[homeNav, appsNav, cleanNav, vaultNav, updaterNav];

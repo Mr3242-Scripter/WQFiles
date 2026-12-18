@@ -28,6 +28,7 @@
 
 #import "WQUpdater.h"
 #import "WQTheme.h"
+#import "WQLocalization.h"
 #include <stdlib.h>
 
 static NSString *const kWQUpdaterRepo = @"Mr3242-Scripter/WQFiles";
@@ -111,19 +112,20 @@ static NSString *WQUpdaterString(id value)
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.title = @"Updater";
+    self.title = WQLocalized(@"Updater");
     self.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
     self.navigationController.navigationBar.prefersLargeTitles = YES;
 
     UILabel *title = [UILabel new];
-    title.text = @"WQ Files";
+    title.text = WQLocalized(@"WQ Files");
     title.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
     title.adjustsFontForContentSizeCategory = YES;
 
     UILabel *installed = [UILabel new];
-    installed.text = [NSString stringWithFormat:@"Installed: %@ (%@)%@",
+    installed.text = WQLocalizedFormat(@"Installed: %@ (%@)%@",
                       [self currentVersion], [self currentBuild],
-                      [self inLiveContainer] ? @" — running in LiveContainer" : @""];
+                      [self inLiveContainer]
+                          ? WQLocalized(@" — running in LiveContainer") : @"");
     installed.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
     installed.textColor = UIColor.secondaryLabelColor;
     installed.numberOfLines = 0;
@@ -162,7 +164,7 @@ static NSString *WQUpdaterString(id value)
 
     UIButtonConfiguration *checkCfg = [UIButtonConfiguration tintedButtonConfiguration];
     checkCfg.cornerStyle = UIButtonConfigurationCornerStyleLarge;
-    checkCfg.title = @"Check Again";
+    checkCfg.title = WQLocalized(@"Check Again");
     checkCfg.image = [UIImage systemImageNamed:@"arrow.clockwise"];
     checkCfg.imagePadding = 8;
     _checkButton = [UIButton buttonWithConfiguration:checkCfg primaryAction:nil];
@@ -172,7 +174,7 @@ static NSString *WQUpdaterString(id value)
     [_checkButton.heightAnchor constraintEqualToConstant:50].active = YES;
 
     UIButtonConfiguration *pageCfg = [UIButtonConfiguration plainButtonConfiguration];
-    pageCfg.title = @"View Release on GitHub";
+    pageCfg.title = WQLocalized(@"View Release on GitHub");
     UIButton *pageButton = [UIButton buttonWithConfiguration:pageCfg primaryAction:nil];
     pageButton.tintColor = wq_theme_accent();
     [pageButton addTarget:self action:@selector(releasePageTapped)
@@ -217,12 +219,12 @@ static NSString *WQUpdaterString(id value)
 
 - (void)showChecking
 {
-    _statusLabel.text = @"Checking for updates…";
-    _detailLabel.text = [NSString stringWithFormat:
-        @"Asking GitHub for the newest %@ release.", kWQUpdaterRepo];
+    _statusLabel.text = WQLocalized(@"Checking for updates…");
+    _detailLabel.text = WQLocalizedFormat(
+        @"Asking GitHub for the newest %@ release.", kWQUpdaterRepo);
     _notesLabel.text = nil;
     [self setUpdateButtonTitle:
-        [NSString stringWithFormat:@"Update via %@", [self installerName]] enabled:NO];
+        WQLocalizedFormat(@"Update via %@", [self installerName]) enabled:NO];
     _checkButton.enabled = NO;
     [_spinner startAnimating];
 }
@@ -236,40 +238,37 @@ static NSString *WQUpdaterString(id value)
     _latestVersion = version;
     BOOL newer = WQUpdaterVersionIsNewer(version, [self currentVersion]);
     if (newer) {
-        _statusLabel.text = [NSString stringWithFormat:
-            @"New release available: %@", version];
+        _statusLabel.text = WQLocalizedFormat(
+            @"New release available: %@", version);
         self.tabBarItem.badgeValue = @"1";
     } else if (version.length) {
-        _statusLabel.text = [NSString stringWithFormat:
-            @"You're up to date (%@).", [self currentVersion]];
+        _statusLabel.text = WQLocalizedFormat(
+            @"You're up to date (%@).", [self currentVersion]);
         self.tabBarItem.badgeValue = nil;
     } else {
         // A release exists but nothing names its version, so no honest
         // comparison; the button still installs that release's IPA.
-        _statusLabel.text = @"A release is available on GitHub.";
+        _statusLabel.text = WQLocalized(@"A release is available on GitHub.");
         self.tabBarItem.badgeValue = nil;
     }
     NSMutableArray<NSString *> *lines = [NSMutableArray new];
     if (version.length)
-        [lines addObject:[NSString stringWithFormat:@"Latest: %@", version]];
+        [lines addObject:WQLocalizedFormat(@"Latest: %@", version)];
     if (date.length)
-        [lines addObject:[NSString stringWithFormat:@"Released: %@", date]];
+        [lines addObject:WQLocalizedFormat(@"Released: %@", date)];
     if ([self inLiveContainer]) {
-        [lines addObject:
-            @"LiveContainer can't install from inside a guest app. The "
-             "button copies the IPA link and opens LiveContainer: tap "
-             "+, then Install from URL, paste the link, and it installs "
-             "over this app. Your data stays."];
+        [lines addObject:WQLocalized(
+            @"LiveContainer can't install from inside a guest app. The button copies the IPA link and opens LiveContainer: tap +, then Install from URL, paste the link, and it installs over this app. Your data stays.")];
     } else {
-        [lines addObject:[NSString stringWithFormat:
-            @"The button hands the update to %@, which downloads, signs and "
-             "installs it over this app. Your data stays.", [self installerName]]];
+        [lines addObject:WQLocalizedFormat(
+            @"The button hands the update to %@, which downloads, signs and installs it over this app. Your data stays.",
+            [self installerName])];
     }
     _detailLabel.text = [lines componentsJoinedByString:@"\n"];
     _notesLabel.text = notes.length ? notes : nil;
     [self setUpdateButtonTitle:
-        [NSString stringWithFormat:@"%@ via %@",
-            newer ? @"Update" : @"Reinstall", [self installerName]]
+        newer ? WQLocalizedFormat(@"Update via %@", [self installerName])
+              : WQLocalizedFormat(@"Reinstall via %@", [self installerName])
                        enabled:_downloadURL.length > 0];
 }
 
@@ -277,11 +276,11 @@ static NSString *WQUpdaterString(id value)
 {
     [_spinner stopAnimating];
     _checkButton.enabled = YES;
-    _statusLabel.text = @"Couldn't check for updates.";
+    _statusLabel.text = WQLocalized(@"Couldn't check for updates.");
     _detailLabel.text = message;
     _notesLabel.text = nil;
     [self setUpdateButtonTitle:
-        [NSString stringWithFormat:@"Update via %@", [self installerName]] enabled:NO];
+        WQLocalizedFormat(@"Update via %@", [self installerName]) enabled:NO];
 }
 
 - (void)checkTapped
@@ -316,13 +315,13 @@ static NSString *WQUpdaterString(id value)
         if (error) {
             problem = error.localizedDescription;
         } else if (status != 200) {
-            problem = [NSString stringWithFormat:@"GitHub answered HTTP %ld.",
+            problem = WQLocalizedFormat(@"GitHub answered HTTP %ld.",
                        (long)status];
         } else if (data.length > 2 * 1024 * 1024) {
-            problem = @"GitHub's answer was unexpectedly large.";
+            problem = WQLocalized(@"GitHub's answer was unexpectedly large.");
         } else {
             json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
-            if (!json) problem = @"GitHub's answer couldn't be read.";
+            if (!json) problem = WQLocalized(@"GitHub's answer couldn't be read.");
         }
         dispatch_async(dispatch_get_main_queue(), ^{ done(json, problem); });
     }] resume];
@@ -339,7 +338,7 @@ static NSString *WQUpdaterString(id value)
         if (!self) return;
         if (![json isKindOfClass:NSDictionary.class]) {
             self->_checking = NO;
-            [self showError:error ?: @"No release was found on GitHub."];
+            [self showError:error ?: WQLocalized(@"No release was found on GitHub.")];
             return;
         }
         NSDictionary *release = json;
@@ -386,7 +385,7 @@ static NSString *WQUpdaterString(id value)
             }
             if (!sourceVersion && !strongSelf->_downloadURL) {
                 [strongSelf showError:sourceError
-                    ?: @"No release was found on GitHub."];
+                    ?: WQLocalized(@"No release was found on GitHub.")];
                 return;
             }
             [strongSelf showResultWithVersion:sourceVersion
@@ -420,10 +419,9 @@ static NSString *WQUpdaterString(id value)
         if (!self) return;
         // The installer isn't there (or refused the link): fall back to
         // the release page so the IPA can still be fetched by hand.
-        self->_detailLabel.text = [NSString stringWithFormat:
-            @"%@ didn't open. Opening the release page instead — download "
-             "WQFiles.ipa there and install it with %@.",
-            [self installerName], [self installerName]];
+        self->_detailLabel.text = WQLocalizedFormat(
+            @"%@ didn't open. Opening the release page instead — download WQFiles.ipa there and install it with %@.",
+            [self installerName], [self installerName]);
         [UIApplication.sharedApplication
             openURL:[NSURL URLWithString:self->_releasePageURL ?: kWQUpdaterReleasePage]
             options:@{} completionHandler:nil];
@@ -439,15 +437,11 @@ static NSString *WQUpdaterString(id value)
 {
     UIPasteboard.generalPasteboard.string = _downloadURL;
     UIAlertController *alert = [UIAlertController
-        alertControllerWithTitle:@"Update via LiveContainer"
-        message:@"The IPA link is copied.\n\n"
-                 "1. Tap Open LiveContainer (confirm the switch).\n"
-                 "2. In LiveContainer, tap + at the top left.\n"
-                 "3. Tap Install from URL and paste the link.\n\n"
-                 "It installs over this app and your data stays."
+        alertControllerWithTitle:WQLocalizedFormat(@"Update via %@", @"LiveContainer")
+        message:WQLocalized(@"The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays.")
         preferredStyle:UIAlertControllerStyleAlert];
     __weak typeof(self) weakSelf = self;
-    [alert addAction:[UIAlertAction actionWithTitle:@"Open LiveContainer"
+    [alert addAction:[UIAlertAction actionWithTitle:WQLocalized(@"Open LiveContainer")
         style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action) {
         NSURL *ui = [NSURL URLWithString:
             @"livecontainer://livecontainer-launch?bundle-name=ui"];
@@ -456,13 +450,11 @@ static NSString *WQUpdaterString(id value)
             if (opened) return;
             typeof(self) self = weakSelf;
             if (!self) return;
-            self->_detailLabel.text =
-                @"LiveContainer didn't open. The IPA link is copied: "
-                 "open LiveContainer yourself, tap +, Install from URL, "
-                 "and paste it.";
+            self->_detailLabel.text = WQLocalized(
+                @"LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it.");
         }];
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel"
+    [alert addAction:[UIAlertAction actionWithTitle:WQLocalized(@"Cancel")
         style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
