@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "เปิด LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "เปิด LiveContainer ไม่ได้ คัดลอกลิงก์ IPA แล้ว: เปิด LiveContainer ด้วยตนเอง แตะ + แตะ Install from URL แล้ววางลิงก์";
 "Updater tab by Mr3242-Scripter" = "แท็บตัวอัปเดตโดย Mr3242-Scripter";
+"Credits" = "เครดิต";
+"WQ Files author" = "ผู้เขียน WQ Files";
+"worse_query sandbox escape" = "การหลบหนี sandbox ของ worse_query";
+"hotd0g sandbox escape" = "การหลบหนี sandbox ของ hotd0g";
+"Container enumeration with fsgetpath" = "การแจงนับคอนเทนเนอร์ด้วย fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "แท็บตัวอัปเดต, ขั้นตอนการอัปเดต SideStore/LiveContainer, เวิร์กโฟลว์การบิลด์และเผยแพร่ และการแปลภาษาของมัน";

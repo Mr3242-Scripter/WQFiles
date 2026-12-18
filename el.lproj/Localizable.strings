@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Άνοιγμα LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "Το LiveContainer δεν άνοιξε. Ο σύνδεσμος IPA αντιγράφηκε: ανοίξτε μόνοι σας το LiveContainer, πατήστε +, Install from URL και επικολλήστε τον.";
 "Updater tab by Mr3242-Scripter" = "Καρτέλα Ενημέρωση από Mr3242-Scripter";
+"Credits" = "Ευχαριστίες";
+"WQ Files author" = "Συγγραφέας του WQ Files";
+"worse_query sandbox escape" = "Διαφυγή sandbox worse_query";
+"hotd0g sandbox escape" = "Διαφυγή sandbox hotd0g";
+"Container enumeration with fsgetpath" = "Απαρίθμηση κοντέινερ με fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Καρτέλα ενημέρωσης, ροή ενημέρωσης SideStore/LiveContainer, ροή εργασίας δημιουργίας και κυκλοφορίας και η τοπικοποίησή της";

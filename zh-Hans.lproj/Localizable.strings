@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "打开 LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer 未能打开。IPA 链接已复制：请自行打开 LiveContainer，点按 +、Install from URL，然后粘贴链接。";
 "Updater tab by Mr3242-Scripter" = "更新标签页：Mr3242-Scripter";
+"Credits" = "致谢";
+"WQ Files author" = "WQ Files 作者";
+"worse_query sandbox escape" = "worse_query 沙盒逃逸";
+"hotd0g sandbox escape" = "hotd0g 沙盒逃逸";
+"Container enumeration with fsgetpath" = "使用 fsgetpath 枚举容器";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "更新器标签页、SideStore/LiveContainer 更新流程、构建与发布工作流及其本地化";

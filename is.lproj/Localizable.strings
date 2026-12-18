@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Opna LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer opnaðist ekki. IPA-tengillinn hefur verið afritaður: opnaðu LiveContainer, ýttu á +, Install from URL, og límdu hann inn.";
 "Updater tab by Mr3242-Scripter" = "Flipinn Uppfærsla eftir Mr3242-Scripter";
+"Credits" = "Þakkir";
+"WQ Files author" = "Höfundur WQ Files";
+"worse_query sandbox escape" = "worse_query sandkassaflótti";
+"hotd0g sandbox escape" = "hotd0g sandkassaflótti";
+"Container enumeration with fsgetpath" = "Talning gáma með fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Uppfærsluflipi, SideStore/LiveContainer uppfærsluflæði, byggingar- og útgáfuferli og staðfærsla þess";

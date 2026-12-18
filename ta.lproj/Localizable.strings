@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "LiveContainer-ஐத் திறக்கவும்";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer திறக்கவில்லை. IPA இணைப்பு நகலெடுக்கப்பட்டது: நீங்களே LiveContainer-ஐத் திறந்து, +-ஐத் தட்டி, Install from URL-ஐத் தட்டி, அதை ஒட்டவும்.";
 "Updater tab by Mr3242-Scripter" = "புதுப்பிப்பான் தாவல்: Mr3242-Scripter";
+"Credits" = "பாராட்டுகள்";
+"WQ Files author" = "WQ Files ஆசிரியர்";
+"worse_query sandbox escape" = "worse_query sandbox தப்பித்தல்";
+"hotd0g sandbox escape" = "hotd0g sandbox தப்பித்தல்";
+"Container enumeration with fsgetpath" = "fsgetpath உடன் கொள்கலன் பட்டியலிடல்";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "புதுப்பிப்பான் தாவல், SideStore/LiveContainer புதுப்பிப்பு ஓட்டம், கட்டமைப்பு & வெளியீட்டு பணிப்பாய்வு மற்றும் அதன் மொழியாக்கம்";

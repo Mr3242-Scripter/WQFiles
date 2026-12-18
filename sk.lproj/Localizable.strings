@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Otvoriť LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer sa nepodarilo otvoriť. Odkaz na IPA bol skopírovaný: otvorte LiveContainer sami, klepnite na +, Install from URL a vložte ho.";
 "Updater tab by Mr3242-Scripter" = "Záložka Aktualizácie od Mr3242-Scripter";
+"Credits" = "Poďakovania";
+"WQ Files author" = "Autor WQ Files";
+"worse_query sandbox escape" = "Únik zo sandboxu worse_query";
+"hotd0g sandbox escape" = "Únik zo sandboxu hotd0g";
+"Container enumeration with fsgetpath" = "Vymenovanie kontajnerov pomocou fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Karta aktualizátora, tok aktualizácie SideStore/LiveContainer, pracovný tok zostavenia a vydania a jeho lokalizácia";

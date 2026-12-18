@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Atvērt LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer neatvērās. IPA saite ir nokopēta: atver LiveContainer, pieskaries +, Install from URL, un ielīmē to.";
 "Updater tab by Mr3242-Scripter" = "Cilne Atjauninātājs: Mr3242-Scripter";
+"Credits" = "Pateicības";
+"WQ Files author" = "WQ Files autors";
+"worse_query sandbox escape" = "worse_query sandbox apiešana";
+"hotd0g sandbox escape" = "hotd0g sandbox apiešana";
+"Container enumeration with fsgetpath" = "Konteineru uzskaitīšana ar fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Atjaunināšanas cilne, SideStore/LiveContainer atjaunināšanas plūsma, būvēšanas un izlaišanas darbplūsma un tās lokalizācija";

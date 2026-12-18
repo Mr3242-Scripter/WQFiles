@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Öppna LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer öppnades inte. IPA-länken är kopierad: öppna LiveContainer själv, tryck på +, Install from URL, och klistra in den.";
 "Updater tab by Mr3242-Scripter" = "Fliken Uppdaterare av Mr3242-Scripter";
+"Credits" = "Medverkande";
+"WQ Files author" = "WQ Files-författare";
+"worse_query sandbox escape" = "worse_query sandbox-flykt";
+"hotd0g sandbox escape" = "hotd0g sandbox-flykt";
+"Container enumeration with fsgetpath" = "Uppräkning av containrar med fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Uppdateringsflik, SideStore/LiveContainer-uppdateringsflöde, bygg- och releasearbetsflöde och dess lokalisering";

@@ -1426,3 +1426,9 @@
 "Open LiveContainer" = "Atidaryti LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer neatsidarė. IPA nuoroda nukopijuota: atidaryk LiveContainer, bakstelėk +, Install from URL, ir įklijuok ją.";
 "Updater tab by Mr3242-Scripter" = "Skirtukas Atnaujinimas: Mr3242-Scripter";
+"Credits" = "Padėkos";
+"WQ Files author" = "WQ Files autorius";
+"worse_query sandbox escape" = "worse_query sandbox pabėgimas";
+"hotd0g sandbox escape" = "hotd0g sandbox pabėgimas";
+"Container enumeration with fsgetpath" = "Konteinerių išvardijimas naudojant fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Atnaujinimo skirtukas, SideStore/LiveContainer atnaujinimo eiga, kūrimo ir išleidimo darbo eiga bei jos lokalizacija";

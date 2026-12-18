@@ -7529,6 +7529,38 @@ static UIButton *wq_credit_button(UIButtonConfiguration *configuration)
     return button;
 }
 
+
+// Credits, shown as the last section of Settings in both designs: name,
+// what they did, and a link, like a special-thanks list.
+static NSArray<NSArray<NSString *> *> *wq_credits(void)
+{
+    return @[@[@"kolbicz", @"WQ Files author", @"hammer", @"https://github.com/kolbicz"],
+             @[@"forcequitOS", @"worse_query sandbox escape", @"lock.open", @"https://x.com/forcequitOS"],
+             @[@"lost_fnm", @"hotd0g sandbox escape", @"lock.open", @"https://x.com/lost_fnm"],
+             @[@"murk-sus", @"Container enumeration with fsgetpath", @"folder", @"https://github.com/murk-sus/kamui-escape"],
+             @[@"Mr3242-Scripter",
+               @"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization",
+               @"arrow.down.circle", @"https://github.com/Mr3242-Scripter"]];
+}
+
+static void wq_configure_credit_row(UITableViewCell *cell, NSInteger row)
+{
+    NSArray<NSString *> *credit = wq_credits()[(NSUInteger)row];
+    UIListContentConfiguration *c = [UIListContentConfiguration subtitleCellConfiguration];
+    c.text = credit[0];
+    c.secondaryText = WQLocalized(credit[1]);
+    c.image = [UIImage systemImageNamed:credit[2]];
+    cell.contentConfiguration = c;
+    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    cell.selectionStyle = UITableViewCellSelectionStyleDefault;
+}
+
+static void wq_open_credit(NSInteger row)
+{
+    NSURL *url = [NSURL URLWithString:wq_credits()[(NSUInteger)row][3]];
+    [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
+}
+
 static UIView *WQPrismSectionHeaderView(NSString *title, NSString *detail)
 {
     UILabel *label = [UILabel new];
@@ -9658,18 +9690,20 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     });
 }
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 3; }
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 4; }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     // section 2: Access Route, hotd0g Local Setup, Reset Access Cache (last, and
     // only where worse_query can run: it repairs worse_query's App Group cache)
-    return section == 0 ? 11 : section == 1 ? 7 : (wq_worse_query_supported_os() ? 3 : 2);
+    // section 3: Credits, at the very bottom of Settings
+    return section == 0 ? 11 : section == 1 ? 7 : section == 3 ? (NSInteger)wq_credits().count
+        : (wq_worse_query_supported_os() ? 3 : 2);
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
-    return section == 2 ? WQLocalized(@"Troubleshooting") : nil;
+    return section == 2 ? WQLocalized(@"Troubleshooting") : section == 3 ? WQLocalized(@"Credits") : nil;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
@@ -9761,6 +9795,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         return cell;
     }
+    if (indexPath.section == 3) {
+        wq_configure_credit_row(cell, indexPath.row);
+        return cell;
+    }
     if (indexPath.section == 2 && indexPath.row == 0) {
         UIListContentConfiguration *v = [UIListContentConfiguration valueCellConfiguration];
         v.text = WQLocalized(@"Access Route");
@@ -9806,6 +9844,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         return;
     }
     if (indexPath.section == 0) return;
+    if (indexPath.section == 3) {
+        wq_open_credit(indexPath.row);
+        return;
+    }
     if (indexPath.section == 2) {
         __weak typeof(self) weakSelf = self;
         if (indexPath.row == 0) {
@@ -10284,10 +10326,12 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     return footer;
 }
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 4; }
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 5; }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
+    // Credits, at the very bottom.
+    if (section == 4) return (NSInteger)wq_credits().count;
     // System Groups is the extra last row, on iOS 27 only.
     if (section == 3) return wq_worse_query_supported_os() ? 3 : 2;   // Access Route, hotd0g Local Setup, Reset Access Cache (worse_query only)
     if (section == 2) return 12;   // row 7: Sharing Password, row 8: Show Folder Sizes, row 9: App Store Icons, rows 10 and 11: Shortcuts read and change
@@ -10297,6 +10341,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
     if (section == 3) return WQLocalized(@"Troubleshooting");
+    if (section == 4) return WQLocalized(@"Credits");
     return section == 0 ? WQLocalized(@"Containers") : section == 1 ? WQLocalized(@"Tools") : WQLocalized(@"Settings");
 }
 
@@ -10324,6 +10369,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     UIListContentConfiguration *c = cell.defaultContentConfiguration;
     cell.accessoryView = nil;
     cell.selectionStyle = UITableViewCellSelectionStyleDefault;
+    if (indexPath.section == 4) {
+        wq_configure_credit_row(cell, indexPath.row);
+        return cell;
+    }
     if (indexPath.section == 3 && indexPath.row == 0) {
         UIListContentConfiguration *v = [UIListContentConfiguration valueCellConfiguration];
         v.text = WQLocalized(@"Access Route");
@@ -10446,6 +10495,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     if (indexPath.section == 2 && indexPath.row == 7) {
         __weak UITableView *table = tableView;
         wq_edit_sharing_password(self, ^{ [table reloadRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone]; });
+        return;
+    }
+    if (indexPath.section == 4) {
+        wq_open_credit(indexPath.row);
         return;
     }
     if (indexPath.section == 3) {
