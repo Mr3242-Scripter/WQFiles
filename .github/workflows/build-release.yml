@@ -19,6 +19,16 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
+      - name: Select newest Xcode
+        run: |
+          set -euo pipefail
+          XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$XCODE" ]; then
+            echo "Selecting $XCODE"
+            sudo xcode-select -s "$XCODE/Contents/Developer"
+          fi
+          xcodebuild -version
+
       - name: Read version from Info.plist
         id: version
         run: |
