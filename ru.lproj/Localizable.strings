@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "Побег из песочницы hotd0g";
 "Container enumeration with fsgetpath" = "Перечисление контейнеров с помощью fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Вкладка обновлений, процесс обновления SideStore/LiveContainer, рабочий процесс сборки и выпуска и его локализация";
+"Simplified Chinese localization and shared localization helper" = "Локализация на упрощённый китайский и общий помощник локализации";
+"Korean localization" = "Корейская локализация";
+"Russian localization" = "Русская локализация";
+"Turkish translation fixes and terminology" = "Исправления турецкого перевода и терминологии";
+"Preserve and resume scans across navigation and restarts" = "Сохранение и возобновление сканирований при навигации и перезапусках";
+"Simplified Chinese translation fix" = "Исправление перевода на упрощённый китайский";
+"Japanese localization" = "Японская локализация";

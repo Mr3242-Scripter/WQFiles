@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "hotd0g sandbox-kitörés";
 "Container enumeration with fsgetpath" = "Konténerek felsorolása fsgetpath segítségével";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Frissítő lap, SideStore/LiveContainer frissítési folyamat, build- és kiadási munkafolyamat és annak honosítása";
+"Simplified Chinese localization and shared localization helper" = "Egyszerűsített kínai lokalizáció és megosztott lokalizációs segítő";
+"Korean localization" = "Koreai lokalizáció";
+"Russian localization" = "Orosz lokalizáció";
+"Turkish translation fixes and terminology" = "Török fordítási javítások és terminológia";
+"Preserve and resume scans across navigation and restarts" = "Beolvasások megőrzése és folytatása navigáció és újraindítás után";
+"Simplified Chinese translation fix" = "Egyszerűsített kínai fordítási javítás";
+"Japanese localization" = "Japán lokalizáció";

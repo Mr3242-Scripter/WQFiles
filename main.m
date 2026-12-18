@@ -7538,6 +7538,13 @@ static NSArray<NSArray<NSString *> *> *wq_credits(void)
              @[@"forcequitOS", @"worse_query sandbox escape", @"lock.open", @"https://x.com/forcequitOS"],
              @[@"lost_fnm", @"hotd0g sandbox escape", @"lock.open", @"https://x.com/lost_fnm"],
              @[@"murk-sus", @"Container enumeration with fsgetpath", @"folder", @"https://github.com/murk-sus/kamui-escape"],
+             @[@"iosrxwy", @"Simplified Chinese localization and shared localization helper", @"character.book.closed", @"https://github.com/iosrxwy"],
+             @[@"hooray804", @"Korean localization", @"character.book.closed", @"https://github.com/hooray804"],
+             @[@"Reinascape", @"Russian localization", @"character.book.closed", @"https://github.com/Reinascape"],
+             @[@"buraakkcayir", @"Turkish translation fixes and terminology", @"character.book.closed", @"https://github.com/buraakkcayir"],
+             @[@"hhh2210", @"Preserve and resume scans across navigation and restarts", @"arrow.clockwise", @"https://github.com/hhh2210"],
+             @[@"FrogTool", @"Simplified Chinese translation fix", @"character.book.closed", @"https://github.com/FrogTool"],
+             @[@"kinboy56", @"Japanese localization", @"character.book.closed", @"https://github.com/kinboy56"],
              @[@"Mr3242-Scripter",
                @"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization",
                @"arrow.down.circle", @"https://github.com/Mr3242-Scripter"]];

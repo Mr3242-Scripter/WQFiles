@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "Pobeg iz peskovnika hotd0g";
 "Container enumeration with fsgetpath" = "Naštevanje vsebnikov s fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Zavihek Posodabljalnik, potek posodobitve SideStore/LiveContainer, potek dela za gradnjo in izdajo ter njegova lokalizacija";
+"Simplified Chinese localization and shared localization helper" = "Lokalizacija v poenostavljeno kitajščino in skupni pomočnik za lokalizacijo";
+"Korean localization" = "Korejska lokalizacija";
+"Russian localization" = "Ruska lokalizacija";
+"Turkish translation fixes and terminology" = "Popravki turškega prevoda in terminologija";
+"Preserve and resume scans across navigation and restarts" = "Ohranitev in nadaljevanje pregledov med navigacijo in ponovnimi zagoni";
+"Simplified Chinese translation fix" = "Popravek prevoda v poenostavljeno kitajščino";
+"Japanese localization" = "Japonska lokalizacija";

@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "Thoát sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Liệt kê container bằng fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Tab Trình cập nhật, quy trình cập nhật SideStore/LiveContainer, quy trình build & phát hành và bản địa hóa của nó";
+"Simplified Chinese localization and shared localization helper" = "Bản địa hóa tiếng Trung giản thể và trình hỗ trợ bản địa hóa dùng chung";
+"Korean localization" = "Bản địa hóa tiếng Hàn";
+"Russian localization" = "Bản địa hóa tiếng Nga";
+"Turkish translation fixes and terminology" = "Sửa bản dịch tiếng Thổ Nhĩ Kỳ và thuật ngữ";
+"Preserve and resume scans across navigation and restarts" = "Lưu giữ và tiếp tục quét khi điều hướng và khởi động lại";
+"Simplified Chinese translation fix" = "Sửa bản dịch tiếng Trung giản thể";
+"Japanese localization" = "Bản địa hóa tiếng Nhật";

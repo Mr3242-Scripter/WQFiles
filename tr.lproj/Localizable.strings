@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "hotd0g sandbox kaçışı";
 "Container enumeration with fsgetpath" = "fsgetpath ile kapsayıcı listeleme";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Güncelleyici sekmesi, SideStore/LiveContainer güncelleme akışı, derleme ve yayın iş akışı ve yerelleştirmesi";
+"Simplified Chinese localization and shared localization helper" = "Basitleştirilmiş Çince yerelleştirme ve paylaşılan yerelleştirme yardımcısı";
+"Korean localization" = "Korece yerelleştirme";
+"Russian localization" = "Rusça yerelleştirme";
+"Turkish translation fixes and terminology" = "Türkçe çeviri düzeltmeleri ve terminoloji";
+"Preserve and resume scans across navigation and restarts" = "Gezinme ve yeniden başlatmalarda taramaları koruma ve sürdürme";
+"Simplified Chinese translation fix" = "Basitleştirilmiş Çince çeviri düzeltmesi";
+"Japanese localization" = "Japonca yerelleştirme";

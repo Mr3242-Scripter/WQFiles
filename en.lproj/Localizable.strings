@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "hotd0g sandbox escape";
 "Container enumeration with fsgetpath" = "Container enumeration with fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization";
+"Simplified Chinese localization and shared localization helper" = "Simplified Chinese localization and shared localization helper";
+"Korean localization" = "Korean localization";
+"Russian localization" = "Russian localization";
+"Turkish translation fixes and terminology" = "Turkish translation fixes and terminology";
+"Preserve and resume scans across navigation and restarts" = "Preserve and resume scans across navigation and restarts";
+"Simplified Chinese translation fix" = "Simplified Chinese translation fix";
+"Japanese localization" = "Japanese localization";

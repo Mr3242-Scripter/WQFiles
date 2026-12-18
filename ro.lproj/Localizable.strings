@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "Evadare din sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Enumerarea containerelor cu fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Fila Actualizator, fluxul de actualizare SideStore/LiveContainer, fluxul de lucru de build și lansare și localizarea acestuia";
+"Simplified Chinese localization and shared localization helper" = "Localizare în chineză simplificată și ajutor comun de localizare";
+"Korean localization" = "Localizare în coreeană";
+"Russian localization" = "Localizare în rusă";
+"Turkish translation fixes and terminology" = "Corecții de traducere și terminologie în turcă";
+"Preserve and resume scans across navigation and restarts" = "Păstrarea și reluarea scanărilor la navigare și reporniri";
+"Simplified Chinese translation fix" = "Corecție de traducere în chineză simplificată";
+"Japanese localization" = "Localizare în japoneză";

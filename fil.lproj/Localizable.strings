@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "Pag-alpas sa sandbox na hotd0g";
 "Container enumeration with fsgetpath" = "Paglilista ng container gamit ang fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Tab na Pang-update, daloy ng pag-update ng SideStore/LiveContainer, workflow ng build at release at ang localization nito";
+"Simplified Chinese localization and shared localization helper" = "Lokalisasyon sa Pinasimpleng Tsino at ibinahaging katulong sa lokalisasyon";
+"Korean localization" = "Lokalisasyon sa Koreano";
+"Russian localization" = "Lokalisasyon sa Ruso";
+"Turkish translation fixes and terminology" = "Mga pag-aayos ng salin at terminolohiya sa Turko";
+"Preserve and resume scans across navigation and restarts" = "Pagpapanatili at pagpapatuloy ng mga scan sa pag-navigate at pag-restart";
+"Simplified Chinese translation fix" = "Pag-aayos ng salin sa Pinasimpleng Tsino";
+"Japanese localization" = "Lokalisasyon sa Hapones";

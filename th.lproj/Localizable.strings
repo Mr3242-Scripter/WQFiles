@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "การหลบหนี sandbox ของ hotd0g";
 "Container enumeration with fsgetpath" = "การแจงนับคอนเทนเนอร์ด้วย fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "แท็บตัวอัปเดต, ขั้นตอนการอัปเดต SideStore/LiveContainer, เวิร์กโฟลว์การบิลด์และเผยแพร่ และการแปลภาษาของมัน";
+"Simplified Chinese localization and shared localization helper" = "การแปลภาษาจีนตัวย่อและตัวช่วยแปลภาษาร่วม";
+"Korean localization" = "การแปลภาษาเกาหลี";
+"Russian localization" = "การแปลภาษารัสเซีย";
+"Turkish translation fixes and terminology" = "การแก้ไขคำแปลภาษาตุรกีและคำศัพท์";
+"Preserve and resume scans across navigation and restarts" = "เก็บรักษาและดำเนินการสแกนต่อระหว่างการนำทางและการเริ่มใหม่";
+"Simplified Chinese translation fix" = "การแก้ไขคำแปลภาษาจีนตัวย่อ";
+"Japanese localization" = "การแปลภาษาญี่ปุ่น";

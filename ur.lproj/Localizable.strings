@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "hotd0g سینڈ باکس سے فرار";
 "Container enumeration with fsgetpath" = "fsgetpath کے ساتھ کنٹینر کی فہرست سازی";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "اپ ڈیٹر ٹیب، SideStore/LiveContainer اپ ڈیٹ کا بہاؤ، بلڈ اور ریلیز ورک فلو اور اس کی مقامی کاری";
+"Simplified Chinese localization and shared localization helper" = "آسان چینی لوکلائزیشن اور مشترکہ لوکلائزیشن مددگار";
+"Korean localization" = "کوریائی لوکلائزیشن";
+"Russian localization" = "روسی لوکلائزیشن";
+"Turkish translation fixes and terminology" = "ترکی ترجمے کی اصلاحات اور اصطلاحات";
+"Preserve and resume scans across navigation and restarts" = "نیویگیشن اور دوبارہ شروع کرنے پر اسکینز کو محفوظ رکھنا اور جاری رکھنا";
+"Simplified Chinese translation fix" = "آسان چینی ترجمے کی اصلاح";
+"Japanese localization" = "جاپانی لوکلائزیشن";
