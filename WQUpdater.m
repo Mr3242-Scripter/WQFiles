@@ -316,7 +316,7 @@ static NSString *WQUpdaterString(id value)
             problem = error.localizedDescription;
         } else if (status != 200) {
             problem = WQLocalizedFormat(@"GitHub answered HTTP %ld.",
-                       (long)status];
+                       (long)status);
         } else if (data.length > 2 * 1024 * 1024) {
             problem = WQLocalized(@"GitHub's answer was unexpectedly large.");
         } else {
