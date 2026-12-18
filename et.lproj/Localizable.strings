@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "worse_query liivakastist põgenemine";
 "hotd0g sandbox escape" = "hotd0g liivakastist põgenemine";
 "Container enumeration with fsgetpath" = "Konteinerite loendamine fsgetpath abil";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Uuendaja vahekaart, SideStore/LiveContainer uuendusvoog, ehitus- ja väljalaske töövoog ning selle lokaliseerimine";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokaliseerimine 30 keelde, uuendaja vahekaart, SideStore/LiveContainer uuendusvoog, ehitus- ja väljalaske töövoog ning selle lokaliseerimine";
 "Simplified Chinese localization and shared localization helper" = "Lihtsustatud hiina lokaliseerimine ja jagatud lokaliseerimisabiline";
 "Korean localization" = "Korea lokaliseerimine";
 "Russian localization" = "Vene lokaliseerimine";

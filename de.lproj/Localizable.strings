@@ -1431,7 +1431,7 @@
 "worse_query sandbox escape" = "worse_query Sandbox-Ausbruch";
 "hotd0g sandbox escape" = "hotd0g Sandbox-Ausbruch";
 "Container enumeration with fsgetpath" = "Container-Aufzählung mit fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Updates-Tab, SideStore/LiveContainer-Update-Ablauf, Build- und Release-Workflow und dessen Lokalisierung";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalisierung in 30 Sprachen, Updates-Tab, SideStore/LiveContainer-Update-Ablauf, Build- und Release-Workflow und dessen Lokalisierung";
 "Simplified Chinese localization and shared localization helper" = "Lokalisierung für vereinfachtes Chinesisch und gemeinsamer Lokalisierungshelfer";
 "Korean localization" = "Koreanische Lokalisierung";
 "Russian localization" = "Russische Lokalisierung";

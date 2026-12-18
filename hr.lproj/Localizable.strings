@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "Bijeg iz sandboxa worse_query";
 "hotd0g sandbox escape" = "Bijeg iz sandboxa hotd0g";
 "Container enumeration with fsgetpath" = "Nabrajanje kontejnera pomoću fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Kartica Ažuriranja, tok ažuriranja SideStore/LiveContainer, radni tok izrade i izdavanja i njegova lokalizacija";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalizacija na 30 jezika, kartica Ažuriranja, tok ažuriranja SideStore/LiveContainer, radni tok izrade i izdavanja i njegova lokalizacija";
 "Simplified Chinese localization and shared localization helper" = "Lokalizacija na pojednostavljeni kineski i zajednički pomoćnik za lokalizaciju";
 "Korean localization" = "Korejska lokalizacija";
 "Russian localization" = "Ruska lokalizacija";

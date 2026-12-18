@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "Escapada del sandbox worse_query";
 "hotd0g sandbox escape" = "Escapada del sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Enumeració de contenidors amb fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Pestanya d'actualitzacions, flux d'actualització de SideStore/LiveContainer, flux de treball de compilació i publicació i la seva localització";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Localització en 30 idiomes, pestanya d'actualitzacions, flux d'actualització de SideStore/LiveContainer, flux de treball de compilació i publicació i la seva localització";
 "Simplified Chinese localization and shared localization helper" = "Localització al xinès simplificat i assistent de localització compartit";
 "Korean localization" = "Localització al coreà";
 "Russian localization" = "Localització al rus";

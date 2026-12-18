@@ -1431,7 +1431,7 @@
 "worse_query sandbox escape" = "worse_query サンドボックス脱出";
 "hotd0g sandbox escape" = "hotd0g サンドボックス脱出";
 "Container enumeration with fsgetpath" = "fsgetpath によるコンテナ列挙";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "アップデートタブ、SideStore/LiveContainer 更新フロー、ビルド＆リリースワークフローとそのローカライズ";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "30言語へのローカライズ、アップデートタブ、SideStore/LiveContainer 更新フロー、ビルド＆リリースワークフローとそのローカライズ";
 "Simplified Chinese localization and shared localization helper" = "簡体字中国語ローカライズと共通ローカライズヘルパー";
 "Korean localization" = "韓国語ローカライズ";
 "Russian localization" = "ロシア語ローカライズ";

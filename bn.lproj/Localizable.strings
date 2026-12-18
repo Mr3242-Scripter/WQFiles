@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "worse_query স্যান্ডবক্স থেকে পালানো";
 "hotd0g sandbox escape" = "hotd0g স্যান্ডবক্স থেকে পালানো";
 "Container enumeration with fsgetpath" = "fsgetpath দিয়ে কন্টেইনার তালিকাভুক্ত করা";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "আপডেটার ট্যাব, SideStore/LiveContainer আপডেট প্রবাহ, বিল্ড ও রিলিজ ওয়ার্কফ্লো এবং এর স্থানীয়করণ";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "৩০টি ভাষায় স্থানীয়করণ, আপডেটার ট্যাব, SideStore/LiveContainer আপডেট প্রবাহ, বিল্ড ও রিলিজ ওয়ার্কফ্লো এবং এর স্থানীয়করণ";
 "Simplified Chinese localization and shared localization helper" = "সরলীকৃত চীনা স্থানীয়করণ এবং ভাগ করা স্থানীয়করণ সহায়ক";
 "Korean localization" = "কোরীয় স্থানীয়করণ";
 "Russian localization" = "রুশ স্থানীয়করণ";

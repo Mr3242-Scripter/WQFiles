@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "Thoát sandbox worse_query";
 "hotd0g sandbox escape" = "Thoát sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Liệt kê container bằng fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Tab Trình cập nhật, quy trình cập nhật SideStore/LiveContainer, quy trình build & phát hành và bản địa hóa của nó";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Bản địa hóa 30 ngôn ngữ, tab Trình cập nhật, quy trình cập nhật SideStore/LiveContainer, quy trình build & phát hành và bản địa hóa của nó";
 "Simplified Chinese localization and shared localization helper" = "Bản địa hóa tiếng Trung giản thể và trình hỗ trợ bản địa hóa dùng chung";
 "Korean localization" = "Bản địa hóa tiếng Hàn";
 "Russian localization" = "Bản địa hóa tiếng Nga";

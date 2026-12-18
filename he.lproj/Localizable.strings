@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "בריחה מארגז החול worse_query";
 "hotd0g sandbox escape" = "בריחה מארגז החול hotd0g";
 "Container enumeration with fsgetpath" = "מניית מכולות עם fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "לשונית מעדכן, זרימת עדכון SideStore/LiveContainer, זרימת עבודה של בנייה ושחרור והלוקליזציה שלה";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "לוקליזציה ל-30 שפות, לשונית מעדכן, זרימת עדכון SideStore/LiveContainer, זרימת עבודה של בנייה ושחרור והלוקליזציה שלה";
 "Simplified Chinese localization and shared localization helper" = "לוקליזציה לסינית מפושטת ועוזר לוקליזציה משותף";
 "Korean localization" = "לוקליזציה לקוריאנית";
 "Russian localization" = "לוקליזציה לרוסית";

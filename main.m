@@ -7546,7 +7546,7 @@ static NSArray<NSArray<NSString *> *> *wq_credits(void)
              @[@"FrogTool", @"Simplified Chinese translation fix", @"character.book.closed", @"https://github.com/FrogTool"],
              @[@"kinboy56", @"Japanese localization", @"character.book.closed", @"https://github.com/kinboy56"],
              @[@"Mr3242-Scripter",
-               @"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization",
+               @"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization",
                @"arrow.down.circle", @"https://github.com/Mr3242-Scripter"]];
 }
 

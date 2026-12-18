@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "worse_query 샌드박스 탈출";
 "hotd0g sandbox escape" = "hotd0g 샌드박스 탈출";
 "Container enumeration with fsgetpath" = "fsgetpath를 이용한 컨테이너 열거";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "업데이트 탭, SideStore/LiveContainer 업데이트 흐름, 빌드 및 릴리스 워크플로와 그 현지화";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "30개 언어 현지화, 업데이트 탭, SideStore/LiveContainer 업데이트 흐름, 빌드 및 릴리스 워크플로와 그 현지화";
 "Simplified Chinese localization and shared localization helper" = "간체 중국어 현지화 및 공통 현지화 도우미";
 "Korean localization" = "한국어 현지화";
 "Russian localization" = "러시아어 현지화";

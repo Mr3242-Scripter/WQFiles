@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "Διαφυγή sandbox worse_query";
 "hotd0g sandbox escape" = "Διαφυγή sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Απαρίθμηση κοντέινερ με fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Καρτέλα ενημέρωσης, ροή ενημέρωσης SideStore/LiveContainer, ροή εργασίας δημιουργίας και κυκλοφορίας και η τοπικοποίησή της";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Τοπικοποίηση σε 30 γλώσσες, καρτέλα ενημέρωσης, ροή ενημέρωσης SideStore/LiveContainer, ροή εργασίας δημιουργίας και κυκλοφορίας και η τοπικοποίησή της";
 "Simplified Chinese localization and shared localization helper" = "Τοπική προσαρμογή στα απλοποιημένα κινεζικά και κοινός βοηθός τοπικής προσαρμογής";
 "Korean localization" = "Τοπική προσαρμογή στα κορεατικά";
 "Russian localization" = "Τοπική προσαρμογή στα ρωσικά";

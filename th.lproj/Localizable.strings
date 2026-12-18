@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "การหลบหนี sandbox ของ worse_query";
 "hotd0g sandbox escape" = "การหลบหนี sandbox ของ hotd0g";
 "Container enumeration with fsgetpath" = "การแจงนับคอนเทนเนอร์ด้วย fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "แท็บตัวอัปเดต, ขั้นตอนการอัปเดต SideStore/LiveContainer, เวิร์กโฟลว์การบิลด์และเผยแพร่ และการแปลภาษาของมัน";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "การแปลเป็น 30 ภาษา, แท็บตัวอัปเดต, ขั้นตอนการอัปเดต SideStore/LiveContainer, เวิร์กโฟลว์การบิลด์และเผยแพร่ และการแปลภาษาของมัน";
 "Simplified Chinese localization and shared localization helper" = "การแปลภาษาจีนตัวย่อและตัวช่วยแปลภาษาร่วม";
 "Korean localization" = "การแปลภาษาเกาหลี";
 "Russian localization" = "การแปลภาษารัสเซีย";

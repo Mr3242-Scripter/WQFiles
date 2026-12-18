@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "worse_query sandkassaflótti";
 "hotd0g sandbox escape" = "hotd0g sandkassaflótti";
 "Container enumeration with fsgetpath" = "Talning gáma með fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Uppfærsluflipi, SideStore/LiveContainer uppfærsluflæði, byggingar- og útgáfuferli og staðfærsla þess";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Staðfærsla á 30 tungumál, uppfærsluflipi, SideStore/LiveContainer uppfærsluflæði, byggingar- og útgáfuferli og staðfærsla þess";
 "Simplified Chinese localization and shared localization helper" = "Staðfærsla á einfaldaðri kínversku og sameiginlegur staðfærsluaðstoðarmaður";
 "Korean localization" = "Kóresk staðfærsla";
 "Russian localization" = "Rússnesk staðfærsla";

@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "Únik zo sandboxu worse_query";
 "hotd0g sandbox escape" = "Únik zo sandboxu hotd0g";
 "Container enumeration with fsgetpath" = "Vymenovanie kontajnerov pomocou fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Karta aktualizátora, tok aktualizácie SideStore/LiveContainer, pracovný tok zostavenia a vydania a jeho lokalizácia";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalizácia do 30 jazykov, karta aktualizátora, tok aktualizácie SideStore/LiveContainer, pracovný tok zostavenia a vydania a jeho lokalizácia";
 "Simplified Chinese localization and shared localization helper" = "Lokalizácia do zjednodušenej čínštiny a zdieľaný pomocník lokalizácie";
 "Korean localization" = "Kórejská lokalizácia";
 "Russian localization" = "Ruská lokalizácia";

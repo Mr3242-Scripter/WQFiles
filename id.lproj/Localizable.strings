@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "Pelarian sandbox worse_query";
 "hotd0g sandbox escape" = "Pelarian sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Pencacahan kontainer dengan fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Tab Pembaruan, alur pembaruan SideStore/LiveContainer, alur kerja build & rilis dan lokalisasinya";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalisasi 30 bahasa, tab Pembaruan, alur pembaruan SideStore/LiveContainer, alur kerja build & rilis dan lokalisasinya";
 "Simplified Chinese localization and shared localization helper" = "Lokalisasi Bahasa Tionghoa Sederhana dan pembantu lokalisasi bersama";
 "Korean localization" = "Lokalisasi Bahasa Korea";
 "Russian localization" = "Lokalisasi Bahasa Rusia";
