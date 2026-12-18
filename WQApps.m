@@ -537,6 +537,11 @@ static const NSUInteger kWQCompareShown = 300;
     WQAppItem *_importApp;
 }
 
+// Grouped, like the Cache Cleaner: a plain table pins the count header and,
+// on iOS 26 and 27, draws it as a band that reached up over the device line
+// and left a gap above the first app.
+- (instancetype)init { return [super initWithStyle:UITableViewStyleGrouped]; }
+
 - (instancetype)initRestoringBundleID:(NSString *)bundleID
 {
     if ((self = [self init])) _restoreBundleID = [bundleID copy];
@@ -1627,7 +1632,7 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
     _fraction = _scanning && !_scanTask.paused ? _scanTask.fraction : -1;
     if (!_mutating) _status = _scanning ? (_scanTask.paused ? WQLocalized(@"Scan paused") :
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : WQLocalized(@"Scan queued; previous results kept"))) :
-        (_scanTask.status.length ? WQLocalized(_scanTask.status) : ([result[@"note"] isKindOfClass:NSString.class] ? result[@"note"] : nil));
+        (_scanTask.status.length ? WQLocalized(_scanTask.status) : ([result[@"note"] isKindOfClass:NSString.class] && [result[@"note"] length] ? result[@"note"] : nil));
     NSString *prompt = nil;
     // While a scan runs, the date of the last one reads like this scan's:
     // the status row shows the scan instead. Paused, the old results (and
@@ -2253,6 +2258,25 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
     return cell;
 }
 
+// An app's menu points at where its row was when tapped, not at the row
+// itself: a running scan redraws and re-sorts the list for every app it
+// measures, and a menu anchored to the row's cell jumped with each redraw
+// (#114).
+- (void)anchorAppSheet:(UIAlertController *)sheet atRow:(NSIndexPath *)indexPath
+{
+    UIPopoverPresentationController *popover = sheet.popoverPresentationController;
+    if (!popover) return;
+    UITableView *table = self.tableView;
+    CGRect rect = indexPath.row < [table numberOfRowsInSection:indexPath.section] ? [table rectForRowAtIndexPath:indexPath] : CGRectNull;
+    if (CGRectIsNull(rect) || CGRectIsEmpty(rect)) {
+        popover.sourceView = self.view;
+        popover.sourceRect = self.view.bounds;
+        return;
+    }
+    popover.sourceView = table;
+    popover.sourceRect = rect;
+}
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
@@ -2300,9 +2324,7 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
             UIPasteboard.generalPasteboard.string = app.container;
         })];
         [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
-        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-        sheet.popoverPresentationController.sourceView = cell ?: self.view;
-        sheet.popoverPresentationController.sourceRect = (cell ?: self.view).bounds;
+        [self anchorAppSheet:sheet atRow:indexPath];
         [self presentViewController:sheet animated:YES completion:nil];
         return;
     }
@@ -2318,9 +2340,7 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
             UIPasteboard.generalPasteboard.string = app.bundleID;
         })];
         [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
-        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-        sheet.popoverPresentationController.sourceView = cell ?: self.view;
-        sheet.popoverPresentationController.sourceRect = (cell ?: self.view).bounds;
+        [self anchorAppSheet:sheet atRow:indexPath];
         [self presentViewController:sheet animated:YES completion:nil];
         return;
     }
@@ -2362,9 +2382,7 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
         UIPasteboard.generalPasteboard.string = app.bundleID;
     })];
     [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
-    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    sheet.popoverPresentationController.sourceView = cell ?: self.view;
-    sheet.popoverPresentationController.sourceRect = (cell ?: self.view).bounds;
+    [self anchorAppSheet:sheet atRow:indexPath];
     [self presentViewController:sheet animated:YES completion:nil];
 }
 

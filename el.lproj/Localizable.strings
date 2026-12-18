@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Αναζήτηση μέσα σε φακέλους…";
 "Search" = "Αναζήτηση";
 "Search stopped. Results may be incomplete." = "Η αναζήτηση διακόπηκε. Τα αποτελέσματα μπορεί να είναι ελλιπή.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Επιτεύχθηκε το όριο αναζήτησης. Δοκιμάστε μικρότερο φάκελο ή πιο συγκεκριμένο όνομα.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Συμπληρώθηκε το όριο αναζήτησης. Επιλέξτε μεγαλύτερο όριο αναζήτησης στο μενού ⋯ ή δοκιμάστε πιο συγκεκριμένο όνομα.";
 "Some items could not be searched." = "Δεν ήταν δυνατή η αναζήτηση ορισμένων στοιχείων.";
 "No matching names." = "Δεν βρέθηκαν ονόματα που να ταιριάζουν.";
 "Searching… %lu items checked, %lu found" = "Αναζήτηση… ελέγχθηκαν %lu στοιχεία, βρέθηκαν %lu";
 "Largest Files" = "Μεγαλύτερα αρχεία";
 "Measuring… %lu items checked" = "Μέτρηση… ελέγχθηκαν %lu στοιχεία";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Επιτεύχθηκε το όριο στοιχείων: μετρήθηκε μόνο ένα μέρος του φακέλου. Δοκιμάστε μικρότερο φάκελο.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Συμπληρώθηκε το όριο στοιχείων: μετρήθηκε μόνο μέρος του φακέλου. Επιλέξτε μεγαλύτερο όριο αναζήτησης στο μενού ⋯ ή δοκιμάστε μικρότερο φάκελο.";
+"Search Limit" = "Όριο αναζήτησης";
+"No Limit" = "Χωρίς όριο";
+"Large folders can take a long time and a lot of memory." = "Οι μεγάλοι φάκελοι μπορεί να χρειαστούν πολύ χρόνο και πολλή μνήμη.";
 "The %lu largest of %lu items checked." = "Τα %lu μεγαλύτερα από τα %lu στοιχεία που ελέγχθηκαν.";
 "No files." = "Δεν υπάρχουν αρχεία.";
 "Get Info" = "Λήψη πληροφοριών";
@@ -1443,3 +1446,8 @@
 "Preserve and resume scans across navigation and restarts" = "Διατήρηση και συνέχιση σαρώσεων κατά την πλοήγηση και τις επανεκκινήσεις";
 "Simplified Chinese translation fix" = "Διόρθωση μετάφρασης στα απλοποιημένα κινεζικά";
 "Japanese localization" = "Τοπική προσαρμογή στα ιαπωνικά";
+"Show in Folder" = "Εμφάνιση στον φάκελο";
+"Update to WQ Files %@" = "Ενημέρωση σε WQ Files %@";
+"Install with TrollStore" = "Εγκατάσταση με TrollStore";
+"Download in Browser" = "Λήψη στο πρόγραμμα περιήγησης";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Η «Εγκατάσταση με TrollStore» απαιτεί ενεργό σχήμα URL στις ρυθμίσεις του TrollStore· αλλιώς το iOS ανοίγει την εφαρμογή Μεγεθυντικός φακός. Η «Λήψη στο πρόγραμμα περιήγησης» αποθηκεύει το .tipa για άνοιγμα στο TrollStore.";

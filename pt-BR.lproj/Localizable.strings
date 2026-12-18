@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Buscar nas subpastas…";
 "Search" = "Buscar";
 "Search stopped. Results may be incomplete." = "Busca interrompida. Os resultados podem estar incompletos.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Limite de busca atingido. Tente uma pasta menor ou um nome mais específico.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Limite de busca atingido. Escolha um limite de busca maior no menu ⋯ ou tente um nome mais específico.";
 "Some items could not be searched." = "Não foi possível buscar em alguns itens.";
 "No matching names." = "Nenhum nome correspondente.";
 "Searching… %lu items checked, %lu found" = "Buscando… %lu itens verificados, %lu encontrados";
 "Largest Files" = "Maiores arquivos";
 "Measuring… %lu items checked" = "Medindo… %lu itens verificados";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Limite de itens atingido: apenas parte da pasta foi medida. Tente uma pasta menor.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Limite de itens atingido: apenas parte da pasta foi medida. Escolha um limite de busca maior no menu ⋯ ou tente uma pasta menor.";
+"Search Limit" = "Limite de busca";
+"No Limit" = "Sem limite";
+"Large folders can take a long time and a lot of memory." = "Pastas grandes podem levar muito tempo e usar muita memória.";
 "The %lu largest of %lu items checked." = "Os %lu maiores de %lu itens verificados.";
 "No files." = "Nenhum arquivo.";
 "Get Info" = "Obter informações";
@@ -1443,3 +1446,8 @@
 "Preserve and resume scans across navigation and restarts" = "Preservar e retomar digitalizações entre navegação e reinicializações";
 "Simplified Chinese translation fix" = "Correção de tradução em chinês simplificado";
 "Japanese localization" = "Localização em japonês";
+"Show in Folder" = "Mostrar na pasta";
+"Update to WQ Files %@" = "Atualizar para WQ Files %@";
+"Install with TrollStore" = "Instalar com TrollStore";
+"Download in Browser" = "Baixar no navegador";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instalar com TrollStore” exige o esquema de URL ativado nos ajustes do TrollStore; caso contrário, o iOS abre o app Lupa. “Baixar no navegador” salva o .tipa para abrir no TrollStore.";

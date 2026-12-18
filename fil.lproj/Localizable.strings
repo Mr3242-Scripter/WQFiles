@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Maghanap sa Loob ng mga Folder…";
 "Search" = "Maghanap";
 "Search stopped. Results may be incomplete." = "Huminto ang paghahanap. Maaaring hindi kumpleto ang mga resulta.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Naabot ang limitasyon ng paghahanap. Subukan ang mas maliit na folder o mas tiyak na pangalan.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Naabot ang limitasyon sa paghahanap. Pumili ng mas mataas na limitasyon sa menu na ⋯, o subukan ang mas tiyak na pangalan.";
 "Some items could not be searched." = "Hindi mahahanap ang ilang item.";
 "No matching names." = "Walang katugmang pangalan.";
 "Searching… %lu items checked, %lu found" = "Naghahanap… %lu item ang nasuri, %lu ang nahanap";
 "Largest Files" = "Pinakamalalaking File";
 "Measuring… %lu items checked" = "Sinusukat… %lu item ang nasuri";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Naabot ang limitasyon ng item: bahagi lang ng folder ang nasukat. Subukan ang mas maliit na folder.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Naabot ang limitasyon ng item: bahagi lang ng folder ang nasukat. Pumili ng mas mataas na limitasyon sa menu na ⋯, o subukan ang mas maliit na folder.";
+"Search Limit" = "Limitasyon sa Paghahanap";
+"No Limit" = "Walang Limitasyon";
+"Large folders can take a long time and a lot of memory." = "Maaaring matagal at gumamit ng maraming memory ang malalaking folder.";
 "The %lu largest of %lu items checked." = "Ang %lu pinakamalaki sa %lu nasuring item.";
 "No files." = "Walang mga file.";
 "Get Info" = "Kumuha ng Impormasyon";
@@ -1443,3 +1446,8 @@
 "Preserve and resume scans across navigation and restarts" = "Pagpapanatili at pagpapatuloy ng mga scan sa pag-navigate at pag-restart";
 "Simplified Chinese translation fix" = "Pag-aayos ng salin sa Pinasimpleng Tsino";
 "Japanese localization" = "Lokalisasyon sa Hapones";
+"Show in Folder" = "Ipakita sa Folder";
+"Update to WQ Files %@" = "Mag-update sa WQ Files %@";
+"Install with TrollStore" = "I-install gamit ang TrollStore";
+"Download in Browser" = "I-download sa Browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Kailangang naka-on ang URL Scheme sa settings ng TrollStore para sa “I-install gamit ang TrollStore”; kung hindi, bubuksan ng iOS ang Magnifier app. Sine-save ng “I-download sa Browser” ang .tipa para buksan sa TrollStore.";

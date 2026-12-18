@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Search Inside Folders…";
 "Search" = "Search";
 "Search stopped. Results may be incomplete." = "Search stopped. Results may be incomplete.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Search limit reached. Try a smaller folder or a more specific name.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name.";
 "Some items could not be searched." = "Some items could not be searched.";
 "No matching names." = "No matching names.";
 "Searching… %lu items checked, %lu found" = "Searching… %lu items checked, %lu found";
 "Largest Files" = "Largest Files";
 "Measuring… %lu items checked" = "Measuring… %lu items checked";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Item limit reached: only part of the folder was measured. Try a smaller folder.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder.";
+"Search Limit" = "Search Limit";
+"No Limit" = "No Limit";
+"Large folders can take a long time and a lot of memory." = "Large folders can take a long time and a lot of memory.";
 "The %lu largest of %lu items checked." = "The %lu largest of %lu items checked.";
 "No files." = "No files.";
 "Get Info" = "Get Info";
@@ -1443,3 +1446,8 @@
 "Preserve and resume scans across navigation and restarts" = "Preserve and resume scans across navigation and restarts";
 "Simplified Chinese translation fix" = "Simplified Chinese translation fix";
 "Japanese localization" = "Japanese localization";
+"Show in Folder" = "Show in Folder";
+"Update to WQ Files %@" = "Update to WQ Files %@";
+"Install with TrollStore" = "Install with TrollStore";
+"Download in Browser" = "Download in Browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore.";
