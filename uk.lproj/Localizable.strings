@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "Посилання на IPA скопійовано.\n\n1. Торкніться «Відкрити LiveContainer» (підтвердьте перехід).\n2. У LiveContainer торкніться + у верхньому лівому куті.\n3. Торкніться Install from URL і вставте посилання.\n\nЗастосунок встановиться поверх цього, а ваші дані збережуться.";
 "Open LiveContainer" = "Відкрити LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "Не вдалося відкрити LiveContainer. Посилання на IPA скопійовано: відкрийте LiveContainer самостійно, торкніться +, Install from URL і вставте його.";
+"Updater tab by Mr3242-Scripter" = "Вкладка Оновлення: Mr3242-Scripter";

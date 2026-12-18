@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "IPA 链接已复制。\n\n1. 点按打开 LiveContainer（确认切换）。\n2. 在 LiveContainer 中，点按左上角的 +。\n3. 点按 Install from URL 并粘贴链接。\n\n它将覆盖安装此应用，您的数据将保留。";
 "Open LiveContainer" = "打开 LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer 未能打开。IPA 链接已复制：请自行打开 LiveContainer，点按 +、Install from URL，然后粘贴链接。";
+"Updater tab by Mr3242-Scripter" = "更新标签页：Mr3242-Scripter";

@@ -1425,3 +1425,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "IPA nuoroda nukopijuota.\n\n1. Bakstelėk Atidaryti LiveContainer (patvirtink perjungimą).\n2. Programoje LiveContainer bakstelėk + viršuje kairėje.\n3. Bakstelėk Install from URL ir įklijuok nuorodą.\n\nJi bus įdiegta ant šios programos, o tavo duomenys išliks.";
 "Open LiveContainer" = "Atidaryti LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer neatsidarė. IPA nuoroda nukopijuota: atidaryk LiveContainer, bakstelėk +, Install from URL, ir įklijuok ją.";
+"Updater tab by Mr3242-Scripter" = "Skirtukas Atnaujinimas: Mr3242-Scripter";

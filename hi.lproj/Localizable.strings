@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "IPA लिंक कॉपी हो गया है।\n\n1. LiveContainer खोलें पर टैप करें (बदलाव की पुष्टि करें)।\n2. LiveContainer में, ऊपर बाईं ओर + पर टैप करें।\n3. Install from URL पर टैप करें और लिंक पेस्ट करें।\n\nयह इस ऐप के ऊपर इंस्टॉल हो जाएगा और आपका डेटा बना रहेगा।";
 "Open LiveContainer" = "LiveContainer खोलें";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer नहीं खुला। IPA लिंक कॉपी हो गया है: खुद LiveContainer खोलें, + पर टैप करें, Install from URL पर टैप करें, और उसे पेस्ट करें।";
+"Updater tab by Mr3242-Scripter" = "अपडेटर टैब: Mr3242-Scripter";

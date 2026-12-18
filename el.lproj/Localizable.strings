@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "Ο σύνδεσμος IPA αντιγράφηκε.\n\n1. Πατήστε Άνοιγμα LiveContainer (επιβεβαιώστε την εναλλαγή).\n2. Στο LiveContainer, πατήστε + επάνω αριστερά.\n3. Πατήστε Install from URL και επικολλήστε τον σύνδεσμο.\n\nΕγκαθίσταται πάνω από αυτή την εφαρμογή και τα δεδομένα σας παραμένουν.";
 "Open LiveContainer" = "Άνοιγμα LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "Το LiveContainer δεν άνοιξε. Ο σύνδεσμος IPA αντιγράφηκε: ανοίξτε μόνοι σας το LiveContainer, πατήστε +, Install from URL και επικολλήστε τον.";
+"Updater tab by Mr3242-Scripter" = "Καρτέλα Ενημέρωση από Mr3242-Scripter";

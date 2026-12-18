@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "Linkul IPA este copiat.\n\n1. Atinge Deschide LiveContainer (confirmă comutarea).\n2. În LiveContainer, atinge + în stânga sus.\n3. Atinge Install from URL și lipește linkul.\n\nSe va instala peste această aplicație, iar datele tale rămân.";
 "Open LiveContainer" = "Deschide LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer nu s-a deschis. Linkul IPA este copiat: deschide tu LiveContainer, atinge +, Install from URL, și lipește-l.";
+"Updater tab by Mr3242-Scripter" = "Fila Actualizare de Mr3242-Scripter";
