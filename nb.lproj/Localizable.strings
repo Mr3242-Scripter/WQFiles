@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Søk i mapper…";
 "Search" = "Søk";
 "Search stopped. Results may be incomplete." = "Søket ble stoppet. Resultatene kan være ufullstendige.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Søkegrensen er nådd. Prøv en mindre mappe eller et mer spesifikt navn.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Søkegrensen er nådd. Velg en høyere søkegrense i ⋯-menyen, eller prøv et mer presist navn.";
 "Some items could not be searched." = "Noen elementer kunne ikke søkes gjennom.";
 "No matching names." = "Ingen samsvarende navn.";
 "Searching… %lu items checked, %lu found" = "Søker… %lu elementer kontrollert, %lu funnet";
 "Largest Files" = "Største filer";
 "Measuring… %lu items checked" = "Måler… %lu elementer kontrollert";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Elementgrensen er nådd: Bare deler av mappen ble målt. Prøv en mindre mappe.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Grensen for objekter er nådd: bare en del av mappen ble målt. Velg en høyere søkegrense i ⋯-menyen, eller prøv en mindre mappe.";
+"Search Limit" = "Søkegrense";
+"No Limit" = "Ingen grense";
+"Large folders can take a long time and a lot of memory." = "Store mapper kan ta lang tid og bruke mye minne.";
 "The %lu largest of %lu items checked." = "De %lu største av %lu kontrollerte elementer.";
 "No files." = "Ingen filer.";
 "Get Info" = "Vis info";
@@ -1417,3 +1420,8 @@
 "Preserve and resume scans across navigation and restarts" = "Bevar og gjenoppta skanninger på tvers av navigasjon og omstarter";
 "Simplified Chinese translation fix" = "Retting av oversettelse til forenklet kinesisk";
 "Japanese localization" = "Japansk lokalisering";
+"Show in Folder" = "Vis i mappe";
+"Update to WQ Files %@" = "Oppdater til WQ Files %@";
+"Install with TrollStore" = "Installer med TrollStore";
+"Download in Browser" = "Last ned i nettleser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«Installer med TrollStore» krever at URL-skjema er slått på i TrollStores innstillinger; ellers åpner iOS Lupe-appen. «Last ned i nettleser» lagrer .tipa-filen for åpning i TrollStore.";

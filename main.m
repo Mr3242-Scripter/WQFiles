@@ -2217,6 +2217,25 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
     [host presentViewController:share animated:YES completion:nil];
 }
 
+// How many names a search collects before it stops (#114); 0 is no limit.
+// The folders walked scale with it, so a higher limit also looks further.
+static NSString *const kWQSearchLimitPref = @"WQSearchResultLimit";
+static const NSUInteger kWQSearchLimitDefault = 1000;
+
+static NSUInteger wq_search_limit(void)
+{
+    id value = [NSUserDefaults.standardUserDefaults objectForKey:kWQSearchLimitPref];
+    if (![value isKindOfClass:NSNumber.class]) return kWQSearchLimitDefault;
+    NSInteger limit = [value integerValue];
+    return limit <= 0 ? 0 : (NSUInteger)limit;
+}
+
+static NSString *wq_search_limit_text(NSUInteger limit)
+{
+    if (!limit) return WQLocalized(@"No Limit");
+    return [NSNumberFormatter localizedStringFromNumber:@(limit) numberStyle:NSNumberFormatterDecimalStyle];
+}
+
 @implementation WQFolderSearchViewController {
     NSString *_root, *_query, *_status;
     BOOL _readOnly;
@@ -2227,6 +2246,7 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
     BOOL _changedSince;          // a Move or Delete started here; results may be gone
     NSMutableOrderedSet<NSString *> *_selected;
     NSUInteger _gridColumns;     // Icons (#112): tiles per row, worked out with every reload
+    BOOL _limited;               // the last search stopped at the Search Limit
 }
 
 - (instancetype)initWithPath:(NSString *)path query:(NSString *)query readOnly:(BOOL)readOnly
@@ -2247,7 +2267,17 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
     // List or Icons and Thumbnails follow the folders' setting (#112).
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(folderViewChanged) name:kWQFolderViewChanged object:nil];
     self.tableView.separatorStyle = [self grid] ? UITableViewCellSeparatorStyleNone : UITableViewCellSeparatorStyleSingleLine;
+    [self startSearch];
+}
+
+// Also run again when the Search Limit changes (#114).
+- (void)startSearch
+{
+    if (_selecting) [self exitSelection];
+    _matches = nil;
+    _limited = NO;
     _status = WQLocalized(@"Searching…");
+    self.navigationItem.rightBarButtonItems = nil;
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalized(@"Stop")
         style:UIBarButtonItemStylePlain target:self action:@selector(stopSearch)];
     WQScanCancellation *cancellation = [WQScanCancellation new];
@@ -2266,7 +2296,11 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
         BOOL unreadable = NO, limited = NO;
         // Largest files: every regular file is a candidate; the top 100 are kept.
         BOOL largest = query == nil;
-        const NSUInteger entryLimit = largest ? 300000 : 100000, matchLimit = largest ? NSUIntegerMax : 1000, largestShown = 100;
+        // Largest Files keeps its top 100 whatever the limit; the limit only
+        // sets how far it looks.
+        const NSUInteger limit = wq_search_limit(), largestShown = 100;
+        const NSUInteger entryLimit = !limit ? NSUIntegerMax : (largest ? MAX((NSUInteger)300000, limit * 300) : MAX((NSUInteger)100000, limit * 100));
+        const NSUInteger matchLimit = largest || !limit ? NSUIntegerMax : limit;
         while (pending.count && !cancellation.isCancelled && !limited) {
             @autoreleasepool {
                 NSString *folder = pending.lastObject;
@@ -2339,9 +2373,10 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
             // largest first, which is what it is for.
             screen->_matches = largest ? matches : wq_sorted_items(matches, NO);
             screen.navigationItem.rightBarButtonItem = nil;
+            screen->_limited = limited && !cancellation.isCancelled;
             if (cancellation.isCancelled) screen->_status = WQLocalized(@"Search stopped. Results may be incomplete.");
-            else if (limited) screen->_status = largest ? WQLocalized(@"Item limit reached: only part of the folder was measured. Try a smaller folder.")
-                                                        : WQLocalized(@"Search limit reached. Try a smaller folder or a more specific name.");
+            else if (limited) screen->_status = largest ? WQLocalized(@"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder.")
+                                                        : WQLocalized(@"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name.");
             else if (unreadable) screen->_status = WQLocalized(@"Some items could not be searched.");
             else if (largest) screen->_status = matches.count ? WQLocalizedFormat(@"The %lu largest of %lu items checked.", (unsigned long)matches.count, (unsigned long)visited)
                                                               : WQLocalized(@"No files.");
@@ -2436,6 +2471,9 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
     if (_query) [children addObject:[UIDeferredMenuElement elementWithUncachedProvider:^(void (^completion)(NSArray<UIMenuElement *> *)) {
         completion(@[wq_sort_menu(^{ [weakSelf resort]; })]);
     }]];
+    [children addObject:[UIDeferredMenuElement elementWithUncachedProvider:^(void (^completion)(NSArray<UIMenuElement *> *)) {
+        completion(@[[weakSelf limitMenu]]);
+    }]];
     UIBarButtonItem *item = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"ellipsis.circle"]
                                                               menu:[UIMenu menuWithChildren:children]];
     item.accessibilityLabel = WQLocalizedNullable(@"More");
@@ -2446,6 +2484,29 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
 {
     [super viewWillDisappear:animated];
     if (_selecting) [self exitSelection];
+}
+
+// Search Limit (#114): how many names to collect, and with it how far to
+// look; a new choice runs the search again.
+- (UIMenu *)limitMenu
+{
+    __weak typeof(self) weakSelf = self;
+    NSUInteger current = wq_search_limit();
+    NSMutableArray<UIMenuElement *> *choices = [NSMutableArray new];
+    for (NSNumber *value in @[@1000, @10000, @100000, @0]) {
+        NSUInteger limit = value.unsignedIntegerValue;
+        UIAction *choice = [UIAction actionWithTitle:wq_search_limit_text(limit) image:nil identifier:nil handler:^(UIAction *__unused a) {
+            if (limit == wq_search_limit()) return;
+            [NSUserDefaults.standardUserDefaults setInteger:(NSInteger)limit forKey:kWQSearchLimitPref];
+            [weakSelf startSearch];
+        }];
+        if (!limit) choice.subtitle = WQLocalized(@"Large folders can take a long time and a lot of memory.");
+        choice.state = limit == current ? UIMenuElementStateOn : UIMenuElementStateOff;
+        [choices addObject:choice];
+    }
+    UIMenu *menu = [UIMenu menuWithTitle:WQLocalized(@"Search Limit") image:[UIImage systemImageNamed:@"gauge.with.needle"] identifier:nil options:0 children:choices];
+    menu.subtitle = wq_search_limit_text(current);
+    return menu;
 }
 
 - (void)viewDidDisappear:(BOOL)animated
@@ -2478,7 +2539,8 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
         self.navigationItem.rightBarButtonItems = @[[self viewMenuItem], [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Select")
             style:UIBarButtonItemStylePlain target:self action:@selector(enterSelection)]];
     } else {
-        self.navigationItem.rightBarButtonItems = _matches.count ? @[[self viewMenuItem]] : nil;
+        // Also with nothing found when the limit stopped it, to raise it.
+        self.navigationItem.rightBarButtonItems = _matches.count || _limited ? @[[self viewMenuItem]] : nil;
     }
 }
 
@@ -2783,7 +2845,49 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
 
 - (UIContextMenuConfiguration *)gridTileMenu:(WQGridTile *)tile
 {
-    return nil;
+    if (![self grid] || tile.index >= _matches.count) return nil;
+    return [self menuForMatch:_matches[tile.index] source:tile];
+}
+
+- (UIContextMenuConfiguration *)tableView:(UITableView *)tableView
+    contextMenuConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath point:(CGPoint __unused)point
+{
+    if ([self grid] || (NSUInteger)indexPath.row >= _matches.count) return nil;   // tiles have their own menus
+    return [self menuForMatch:_matches[(NSUInteger)indexPath.row] source:[tableView cellForRowAtIndexPath:indexPath]];
+}
+
+// Long-press on a result (#114): Show in Folder opens the folder it is in,
+// scrolled to it; Share and Copy Path as in a folder.
+- (UIContextMenuConfiguration *)menuForMatch:(WQItem *)item source:(UIView *)source
+{
+    if (_selecting) return nil;
+    __weak typeof(self) weakSelf = self;
+    __weak UIView *weakSource = source;
+    BOOL readOnly = _readOnly;
+    return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil
+                                                    actionProvider:^UIMenu *(NSArray<UIMenuElement *> *__unused suggested) {
+        NSMutableArray<UIMenuElement *> *actions = [NSMutableArray new];
+        [actions addObject:[UIAction actionWithTitle:WQLocalized(@"Show in Folder") image:[UIImage systemImageNamed:@"folder"]
+                                          identifier:nil handler:^(UIAction *__unused a) {
+            NSString *parent = item.path.stringByDeletingLastPathComponent;
+            WQDirViewController *folder = [[WQDirViewController alloc] initWithPath:parent
+                                                                               title:parent.lastPathComponent.length ? parent.lastPathComponent : @"/"];
+            folder.readOnly = readOnly;
+            folder.revealName = item.name;
+            [weakSelf.navigationController pushViewController:folder animated:YES];
+        }]];
+        if (!item.isDir && item.isRegular && !item.isLink) {
+            [actions addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"Share") image:[UIImage systemImageNamed:@"square.and.arrow.up"]
+                                              identifier:nil handler:^(UIAction *__unused a) {
+                if (weakSelf) wq_share(weakSelf, item.path, weakSource);
+            }]];
+        }
+        [actions addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"Copy Path") image:[UIImage systemImageNamed:@"doc.on.doc"]
+                                          identifier:nil handler:^(UIAction *__unused a) {
+            UIPasteboard.generalPasteboard.string = item.path;
+        }]];
+        return [UIMenu menuWithTitle:WQVerbatim(item.name) children:actions];
+    }];
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -3256,6 +3360,33 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
         for (NSUInteger i = first; i < first + count && i < _items.count; i++) [indexes addIndex:i];
     }
     return indexes;
+}
+
+// Show in Folder (#114): scroll to the item a search result named and
+// highlight it for a moment. Once: a later refresh leaves the list alone.
+- (void)revealPendingItem
+{
+    NSString *name = self.revealName;
+    if (!name.length) return;
+    self.revealName = nil;
+    NSUInteger index = [_items indexOfObjectPassingTest:^BOOL(WQItem *item, NSUInteger __unused i, BOOL *__unused stop) {
+        return [item.name isEqualToString:name];
+    }];
+    if (index == NSNotFound) return;
+    NSIndexPath *indexPath = [self indexPathForItemIndex:index];
+    if (indexPath.row >= [self.tableView numberOfRowsInSection:0]) return;
+    [self.tableView layoutIfNeeded];
+    [self.tableView scrollToRowAtIndexPath:indexPath atScrollPosition:UITableViewScrollPositionMiddle animated:NO];
+    UIView *view = [self viewForItemPath:_items[index].path];
+    if (!view) return;
+    UIView *flash = [[UIView alloc] initWithFrame:view.bounds];
+    flash.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    flash.userInteractionEnabled = NO;
+    flash.backgroundColor = [self.view.tintColor colorWithAlphaComponent:0.25];
+    flash.layer.cornerRadius = [view isKindOfClass:WQGridTile.class] ? 12 : 0;
+    [view addSubview:flash];
+    [UIView animateWithDuration:0.6 delay:1.2 options:UIViewAnimationOptionCurveEaseOut
+                     animations:^{ flash.alpha = 0; } completion:^(BOOL __unused finished) { [flash removeFromSuperview]; }];
 }
 
 - (void)reloadItemAtIndex:(NSUInteger)index
@@ -4611,6 +4742,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
             [self updateHeader];
             [self updateEmptyState];
             [self.tableView reloadData];
+            [self revealPendingItem];
             // After _error is current and the rows are on screen: an error
             // just cleared no longer stops it, and visible rows go first.
             [self measureFolderSizesOf:items generation:generation];
@@ -7633,6 +7765,79 @@ static void wq_check_for_update(void (^show)(NSString *version))
     [session finishTasksAndInvalidate];   // or the session lives until the app quits
 }
 
+// The update banner's tap. WQFiles-trollstore.tipa is the only build signed
+// as WQFILES000.cz.kolbi.wqfiles (entitlements-trollstore.plist), so that
+// identity says this install came from the .tipa; TrollStore's own marker
+// next to the app can't be checked, because iOS keeps the folder around the
+// app's bundle closed. With full TrollStore on the device the release's
+// .tipa goes straight to its apple-magnifier://install link (TrollStore
+// 1.3+ took over that system scheme so apps can't detect it by its own); with TrollStore Lite, or
+// neither known, it is downloaded to open in the installer. Every other
+// install goes to the release page: SideStore and AltStore users who added
+// the source see the update there.
+typedef struct __SecTask *WQUpdateTaskRef;
+extern WQUpdateTaskRef SecTaskCreateFromSelf(CFAllocatorRef allocator);
+extern CFTypeRef SecTaskCopyValueForEntitlement(WQUpdateTaskRef task, CFStringRef entitlement, CFErrorRef *error);
+
+static NSString *wq_own_application_identifier(void)
+{
+    WQUpdateTaskRef task = SecTaskCreateFromSelf(kCFAllocatorDefault);
+    if (!task) return nil;
+    CFTypeRef value = SecTaskCopyValueForEntitlement(task, CFSTR("application-identifier"), NULL);
+    CFRelease(task);
+    if (!value) return nil;
+    NSString *appID = CFGetTypeID(value) == CFStringGetTypeID() ? [(__bridge NSString *)value copy] : nil;
+    CFRelease(value);
+    return appID;
+}
+
+static void wq_open_update(UIViewController *host, UIView *source, NSString *version)
+{
+    NSURL *page = [NSURL URLWithString:[NSString stringWithFormat:@"https://github.com/%@/releases/latest", kWQUpdateRepo]];
+    NSString *appID = wq_own_application_identifier();
+    BOOL tipa = [appID hasPrefix:@"WQFILES000."];
+    NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"0123456789."];
+    BOOL plainVersion = version.length && [version stringByTrimmingCharactersInSet:allowed].length == 0;
+    if (!tipa || !plainVersion) {
+        wq_log(@"update: opening the release page (%@)", tipa ? @"unexpected version" : [NSString stringWithFormat:@"signed as %@", appID ?: @"(no application-identifier)"]);
+        [UIApplication.sharedApplication openURL:page options:@{} completionHandler:nil];
+        return;
+    }
+    NSURL *tipaURL = [NSURL URLWithString:[NSString stringWithFormat:
+        @"https://github.com/%@/releases/download/v%@/WQFiles-trollstore.tipa", kWQUpdateRepo, version]];
+    BOOL trollStore = wq_bundle_path_for_id(@"com.opa334.TrollStore") != nil;
+    BOOL lite = wq_bundle_path_for_id(@"com.opa334.TrollStoreLite") != nil;
+    if (!trollStore || lite) {
+        wq_log(@"update: .tipa install, %@; downloading %@", lite ? @"TrollStore Lite installed" : @"TrollStore not found", tipaURL.lastPathComponent);
+        [UIApplication.sharedApplication openURL:tipaURL options:@{} completionHandler:nil];
+        return;
+    }
+    // The link only reaches TrollStore while its URL Scheme setting is on;
+    // off, iOS opens Magnifier and reports success, and a sandboxed app
+    // can't read which app holds the scheme. So the user picks.
+    NSURLComponents *install = [NSURLComponents componentsWithString:@"apple-magnifier://install"];
+    install.queryItems = @[[NSURLQueryItem queryItemWithName:@"url" value:tipaURL.absoluteString]];
+    UIAlertController *sheet = wq_alert_controller(WQVerbatim(WQLocalizedFormat(@"Update to WQ Files %@", version)),
+        @"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore.",
+        UIAlertControllerStyleActionSheet);
+    [sheet addAction:wq_alert_action(@"Install with TrollStore", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+        wq_log(@"update: .tipa install with TrollStore; asking it to install %@ %@", version, tipaURL.lastPathComponent);
+        [UIApplication.sharedApplication openURL:install.URL options:@{} completionHandler:^(BOOL success) {
+            if (success) return;
+            wq_log(@"update: TrollStore didn't take the install link; downloading %@", tipaURL.lastPathComponent);
+            [UIApplication.sharedApplication openURL:tipaURL options:@{} completionHandler:nil];
+        }];
+    })];
+    [sheet addAction:wq_alert_action(@"Download in Browser", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+        wq_log(@"update: .tipa install with TrollStore; downloading %@ in the browser", tipaURL.lastPathComponent);
+        [UIApplication.sharedApplication openURL:tipaURL options:@{} completionHandler:nil];
+    })];
+    [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+    sheet.popoverPresentationController.sourceView = source ?: host.view;
+    sheet.popoverPresentationController.sourceRect = (source ?: host.view).bounds;
+    [host presentViewController:sheet animated:YES completion:nil];
+}
+
 // Shared by both start screens (new design in a tab bar, classic without).
 
 // Whether the start screen is in front with nothing over it, so an alert or
@@ -8495,6 +8700,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     quickCfg.imagePadding = 5;
     quickCfg.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
     quickCfg.buttonSize = UIButtonConfigurationSizeSmall;
+    quickCfg.titleLineBreakMode = NSLineBreakByTruncatingTail;   // one line, whatever the language
     __weak typeof(self) weakSelf = self;
     _quickButton = [UIButton buttonWithConfiguration:quickCfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
         [weakSelf runHealthCheck];
@@ -9296,8 +9502,18 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         : [NSString stringWithFormat:@"%@\n%@", wq_device_line(), WQLocalizedNullable(@"No App Group")];
     _quickButton.enabled = !_checkingAccess;
     UIButtonConfiguration *cfg = _quickButton.configuration;
-    cfg.attributedTitle = WQPrismButtonTitle(_checkingAccess ? WQLocalizedNullable(@"Checking access…") : WQLocalizedNullable(@"Quick Check"));
+    // Title and icon stay as they are: "Checking access…" took two lines in
+    // this narrow column, and the activity indicator is a different size
+    // than the arrow, so the card jumped while the check ran. The status
+    // pill above says it is checking; the arrow turns meanwhile (iOS 18+).
+    cfg.attributedTitle = WQPrismButtonTitle(WQLocalizedNullable(@"Quick Check"));
     _quickButton.configuration = cfg;
+    if (@available(iOS 18.0, *)) {
+        UIImageView *arrow = _quickButton.imageView;
+        [arrow removeAllSymbolEffects];
+        if (_checkingAccess)
+            [arrow addSymbolEffect:[NSSymbolRotateEffect effect] options:[NSSymbolEffectOptions optionsWithRepeating] animated:YES];
+    }
 }
 
 - (BOOL)healthFailureCanPresent
@@ -9375,8 +9591,10 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     cfg.image = [UIImage systemImageNamed:@"arrow.down.circle"];
     cfg.imagePadding = 8;
     cfg.cornerStyle = UIButtonConfigurationCornerStyleLarge;
-    UIButton *button = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:[NSString stringWithFormat:@"https://github.com/%@/releases/latest", kWQUpdateRepo]] options:@{} completionHandler:nil];
+    __weak typeof(self) weakSelf = self;
+    UIButton *button = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(UIAction *a) {
+        typeof(self) me = weakSelf;
+        if (me) wq_open_update(me, [a.sender isKindOfClass:UIView.class] ? a.sender : nil, version);
     }]];
     button.translatesAutoresizingMaskIntoConstraints = NO;
     [button.heightAnchor constraintEqualToConstant:46].active = YES;
@@ -10037,8 +10255,34 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
 {
     if (viewController != tabBarController.selectedViewController) return YES;
     if (![viewController isKindOfClass:WQNavigationController.class]) return YES;
+    WQNavigationController *nav = (WQNavigationController *)viewController;
+    // Already at the tab's start screen: a second tap scrolls it to the top,
+    // as in Apple's apps (the first tap went back to it).
+    if (nav.viewControllers.count == 1) {
+        [self wq_scrollToTop:nav.viewControllers.firstObject];
+        return NO;
+    }
     // It asked: the pop waits for the answer.
-    return ![(WQNavigationController *)viewController wq_confirmLeavingEditorForHome];
+    return ![nav wq_confirmLeavingEditorForHome];
+}
+
+// The start screen's main scroll view (the view itself, or the first one
+// inside it, breadth first) back to its top, below the bars and the large title.
+- (void)wq_scrollToTop:(UIViewController *)screen
+{
+    if (!screen.isViewLoaded) return;
+    NSMutableArray<UIView *> *queue = [NSMutableArray arrayWithObject:screen.view];
+    UIScrollView *scroll = nil;
+    while (queue.count && !scroll) {
+        UIView *view = queue.firstObject;
+        [queue removeObjectAtIndex:0];
+        if ([view isKindOfClass:UIScrollView.class] && !view.hidden && ((UIScrollView *)view).scrollEnabled) scroll = (UIScrollView *)view;
+        else [queue addObjectsFromArray:view.subviews];
+    }
+    if (!scroll) return;
+    CGPoint top = CGPointMake(scroll.contentOffset.x, -scroll.adjustedContentInset.top);
+    if (scroll.contentOffset.y <= top.y + 0.5) return;
+    [scroll setContentOffset:top animated:YES];
 }
 
 - (void)viewDidAppear:(BOOL)animated
@@ -10208,9 +10452,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     config.image = [UIImage systemImageNamed:@"arrow.down.circle"];
     config.imagePadding = 8;
     config.cornerStyle = UIButtonConfigurationCornerStyleLarge;
-    UIButton *button = [UIButton buttonWithConfiguration:config primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:[NSString stringWithFormat:@"https://github.com/%@/releases/latest", kWQUpdateRepo]]
-                                         options:@{} completionHandler:nil];
+    __weak typeof(self) weakSelf = self;
+    UIButton *button = [UIButton buttonWithConfiguration:config primaryAction:[UIAction actionWithHandler:^(UIAction *a) {
+        typeof(self) me = weakSelf;
+        if (me) wq_open_update(me, [a.sender isKindOfClass:UIView.class] ? a.sender : nil, version);
     }]];
     CGFloat width = self.tableView.bounds.size.width ?: self.view.bounds.size.width;
     UIView *box = [[UIView alloc] initWithFrame:CGRectMake(0, 0, width, 60)];

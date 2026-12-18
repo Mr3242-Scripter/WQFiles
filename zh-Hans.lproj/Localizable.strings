@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "搜索子文件夹…";
 "Search" = "搜索";
 "Search stopped. Results may be incomplete." = "搜索已停止。结果可能不完整。";
-"Search limit reached. Try a smaller folder or a more specific name." = "已达到搜索上限。请尝试较小的文件夹或更具体的名称。";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "已达到搜索上限。请在 ⋯ 菜单中选择更高的搜索上限，或尝试更具体的名称。";
 "Some items could not be searched." = "无法搜索部分项目。";
 "No matching names." = "没有匹配的名称。";
 "Searching… %lu items checked, %lu found" = "正在搜索… 已检查 %lu 项，找到 %lu 项";
 "Largest Files" = "最大的文件";
 "Measuring… %lu items checked" = "正在测量… 已检查 %lu 个项目";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "已达到项目数量上限：仅测量了文件夹的一部分。请尝试较小的文件夹。";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "已达到项目上限：只测量了文件夹的一部分。请在 ⋯ 菜单中选择更高的搜索上限，或尝试更小的文件夹。";
+"Search Limit" = "搜索上限";
+"No Limit" = "无上限";
+"Large folders can take a long time and a lot of memory." = "大文件夹可能需要很长时间并占用大量内存。";
 "The %lu largest of %lu items checked." = "已检查 %lu 个项目中最大的 %lu 个。";
 "No files." = "没有文件。";
 "Get Info" = "显示简介";
@@ -1417,3 +1420,8 @@
 "Preserve and resume scans across navigation and restarts" = "在导航和重启后保留并恢复扫描";
 "Simplified Chinese translation fix" = "简体中文翻译修正";
 "Japanese localization" = "日文本地化";
+"Show in Folder" = "在文件夹中显示";
+"Update to WQ Files %@" = "更新到 WQ Files %@";
+"Install with TrollStore" = "用 TrollStore 安装";
+"Download in Browser" = "在浏览器中下载";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“用 TrollStore 安装”需要在 TrollStore 设置中打开 URL Scheme，否则 iOS 会打开“放大器”App。“在浏览器中下载”会保存 .tipa 文件，以便在 TrollStore 中打开。";

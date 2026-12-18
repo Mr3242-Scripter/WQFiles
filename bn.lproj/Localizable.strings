@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "ফোল্ডারের ভেতরে খুঁজুন…";
 "Search" = "অনুসন্ধান";
 "Search stopped. Results may be incomplete." = "অনুসন্ধান থেমেছে। ফলাফল অসম্পূর্ণ হতে পারে।";
-"Search limit reached. Try a smaller folder or a more specific name." = "অনুসন্ধানের সীমা পৌঁছেছে। ছোট ফোল্ডার বা আরও নির্দিষ্ট নাম দিয়ে চেষ্টা করুন।";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "অনুসন্ধানের সীমায় পৌঁছেছে। ⋯ মেনুতে বড় অনুসন্ধানের সীমা বেছে নিন বা আরও নির্দিষ্ট নাম চেষ্টা করুন।";
 "Some items could not be searched." = "কিছু আইটেমে অনুসন্ধান করা যায়নি।";
 "No matching names." = "মিলযুক্ত কোনো নাম নেই।";
 "Searching… %lu items checked, %lu found" = "অনুসন্ধান হচ্ছে… %luটি আইটেম পরীক্ষা, %luটি পাওয়া গেছে";
 "Largest Files" = "সবচেয়ে বড় ফাইল";
 "Measuring… %lu items checked" = "মাপা হচ্ছে… %luটি আইটেম পরীক্ষা করা হয়েছে";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "আইটেমের সীমা পৌঁছেছে: ফোল্ডারের শুধু একটি অংশ মাপা হয়েছে। ছোট ফোল্ডার দিয়ে চেষ্টা করুন।";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "আইটেমের সীমায় পৌঁছেছে: ফোল্ডারের কেবল একটি অংশ মাপা হয়েছে। ⋯ মেনুতে বড় অনুসন্ধানের সীমা বেছে নিন বা ছোট ফোল্ডার চেষ্টা করুন।";
+"Search Limit" = "অনুসন্ধানের সীমা";
+"No Limit" = "কোনো সীমা নেই";
+"Large folders can take a long time and a lot of memory." = "বড় ফোল্ডারে অনেক সময় ও মেমরি লাগতে পারে।";
 "The %lu largest of %lu items checked." = "পরীক্ষা করা %luটি আইটেমের মধ্যে সবচেয়ে বড় %luটি।";
 "No files." = "কোনো ফাইল নেই।";
 "Get Info" = "তথ্য নিন";
@@ -1417,3 +1420,8 @@
 "Preserve and resume scans across navigation and restarts" = "নেভিগেশন ও পুনরায় চালুর পরেও স্ক্যান সংরক্ষণ ও পুনরায় শুরু করা";
 "Simplified Chinese translation fix" = "সরলীকৃত চীনা অনুবাদ সংশোধন";
 "Japanese localization" = "জাপানি স্থানীয়করণ";
+"Show in Folder" = "ফোল্ডারে দেখান";
+"Update to WQ Files %@" = "WQ Files %@-এ আপডেট করুন";
+"Install with TrollStore" = "TrollStore দিয়ে ইনস্টল করুন";
+"Download in Browser" = "ব্রাউজারে ডাউনলোড করুন";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore দিয়ে ইনস্টল করুন”-এর জন্য TrollStore-এর সেটিংসে URL স্কিম চালু থাকতে হবে; নইলে iOS ম্যাগনিফায়ার অ্যাপ খোলে। “ব্রাউজারে ডাউনলোড করুন” .tipa ফাইলটি TrollStore-এ খোলার জন্য সংরক্ষণ করে।";
