@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build-release:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
