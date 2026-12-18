@@ -1425,3 +1425,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "IPA リンクをコピーしました。\n\n1. 「LiveContainer を開く」をタップします（切り替えを確認）。\n2. LiveContainer で左上の + をタップします。\n3. Install from URL をタップしてリンクを貼り付けます。\n\nこのアプリに上書きインストールされ、データは保持されます。";
 "Open LiveContainer" = "LiveContainer を開く";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer を開けませんでした。IPA リンクをコピーしました：LiveContainer を自分で開き、+、Install from URL の順にタップして貼り付けてください。";
+"Updater tab by Mr3242-Scripter" = "アップデートタブ：Mr3242-Scripter";

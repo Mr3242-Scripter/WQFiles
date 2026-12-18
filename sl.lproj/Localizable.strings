@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "Povezava do IPA je kopirana.\n\n1. Tapnite »Odpri LiveContainer« (potrdite preklop).\n2. V LiveContainer tapnite + zgoraj levo.\n3. Tapnite Install from URL in prilepite povezavo.\n\nAplikacija se bo namestila čez to, vaši podatki pa bodo ohranjeni.";
 "Open LiveContainer" = "Odpri LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer se ni odprl. Povezava do IPA je kopirana: sami odprite LiveContainer, tapnite +, Install from URL in jo prilepite.";
+"Updater tab by Mr3242-Scripter" = "Zavihek Posodobitve: Mr3242-Scripter";

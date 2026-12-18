@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "IPA 링크가 복사되었습니다.\n\n1. LiveContainer 열기를 탭하세요(전환 확인).\n2. LiveContainer에서 왼쪽 상단의 +를 탭하세요.\n3. Install from URL을 탭하고 링크를 붙여넣으세요.\n\n이 앱 위에 설치되며 데이터는 유지됩니다.";
 "Open LiveContainer" = "LiveContainer 열기";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer를 열 수 없습니다. IPA 링크가 복사되었습니다. LiveContainer를 직접 열고 +, Install from URL을 탭한 후 붙여넣으세요.";
+"Updater tab by Mr3242-Scripter" = "업데이터 탭: Mr3242-Scripter";

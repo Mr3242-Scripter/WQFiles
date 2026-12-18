@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "Odkaz na IPA byl zkopírován.\n\n1. Klepněte na „Otevřít LiveContainer“ (potvrďte přepnutí).\n2. V LiveContainer klepněte na + v levém horním rohu.\n3. Klepněte na Install from URL a vložte odkaz.\n\nAplikace se nainstaluje přes tuto a vaše data zůstanou zachována.";
 "Open LiveContainer" = "Otevřít LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer se nepodařilo otevřít. Odkaz na IPA byl zkopírován: otevřete LiveContainer sami, klepněte na +, Install from URL a vložte ho.";
+"Updater tab by Mr3242-Scripter" = "Záložka Aktualizace od Mr3242-Scripter";

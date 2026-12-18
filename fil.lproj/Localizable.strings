@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "Nakopya na ang IPA link.\n\n1. I-tap ang Buksan ang LiveContainer (kumpirmahin ang paglipat).\n2. Sa LiveContainer, i-tap ang + sa kaliwang itaas.\n3. I-tap ang Install from URL at i-paste ang link.\n\nMai-install ito sa ibabaw ng app na ito at mananatili ang data mo.";
 "Open LiveContainer" = "Buksan ang LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "Hindi nabuksan ang LiveContainer. Nakopya na ang IPA link: buksan mo mismo ang LiveContainer, i-tap ang +, Install from URL, at i-paste ito.";
+"Updater tab by Mr3242-Scripter" = "Tab na Pang-update ni Mr3242-Scripter";

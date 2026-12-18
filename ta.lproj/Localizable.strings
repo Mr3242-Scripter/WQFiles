@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "IPA இணைப்பு நகலெடுக்கப்பட்டது.\n\n1. LiveContainer-ஐத் திறக்கவும் என்பதைத் தட்டவும் (மாற்றத்தை உறுதிப்படுத்தவும்).\n2. LiveContainer-இல், மேல் இடதுபுறத்தில் உள்ள +-ஐத் தட்டவும்.\n3. Install from URL-ஐத் தட்டி இணைப்பை ஒட்டவும்.\n\nஅது இந்தச் செயலியின் மேல் நிறுவப்படும், உங்கள் தரவு அப்படியே இருக்கும்.";
 "Open LiveContainer" = "LiveContainer-ஐத் திறக்கவும்";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer திறக்கவில்லை. IPA இணைப்பு நகலெடுக்கப்பட்டது: நீங்களே LiveContainer-ஐத் திறந்து, +-ஐத் தட்டி, Install from URL-ஐத் தட்டி, அதை ஒட்டவும்.";
+"Updater tab by Mr3242-Scripter" = "புதுப்பிப்பான் தாவல்: Mr3242-Scripter";

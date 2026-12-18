@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "IPA saite ir nokopēta.\n\n1. Pieskaries Atvērt LiveContainer (apstiprini pārslēgšanu).\n2. Lietotnē LiveContainer pieskaries + augšējā kreisajā stūrī.\n3. Pieskaries Install from URL un ielīmē saiti.\n\nTā tiks instalēta virs šīs lietotnes, un tavi dati saglabāsies.";
 "Open LiveContainer" = "Atvērt LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer neatvērās. IPA saite ir nokopēta: atver LiveContainer, pieskaries +, Install from URL, un ielīmē to.";
+"Updater tab by Mr3242-Scripter" = "Cilne Atjauninātājs: Mr3242-Scripter";

@@ -939,6 +939,8 @@ welcome.
   [M7C10](https://github.com/iOSVNNews/M7C10). This app reimplements both.
 - Container enumeration with `fsgetpath`: from
   [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus.
+- Updater tab, SideStore/LiveContainer update flow, build & release
+  workflow and its localization: [Mr3242-Scripter](https://github.com/Mr3242-Scripter).
 - Simplified Chinese translation: [iosrxwy](https://github.com/iosrxwy)
   ([#38](https://github.com/kolbicz/WQFiles/pull/38)).
 - Arabic translation: [hfip](https://github.com/hfip)

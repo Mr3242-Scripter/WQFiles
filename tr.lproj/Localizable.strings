@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "IPA bağlantısı kopyalandı.\n\n1. LiveContainer'ı Aç düğmesine dokunun (geçişi onaylayın).\n2. LiveContainer'da sol üstteki +'ya dokunun.\n3. Install from URL'ye dokunun ve bağlantıyı yapıştırın.\n\nBu uygulamanın üzerine yüklenir ve verileriniz kalır.";
 "Open LiveContainer" = "LiveContainer'ı Aç";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer açılmadı. IPA bağlantısı kopyalandı: LiveContainer'ı kendiniz açın, +'ya dokunun, Install from URL'yi seçin ve bağlantıyı yapıştırın.";
+"Updater tab by Mr3242-Scripter" = "Güncelleyici sekmesi Mr3242-Scripter tarafından";

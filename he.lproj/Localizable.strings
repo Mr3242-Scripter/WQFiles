@@ -1429,3 +1429,4 @@
 "The IPA link is copied.\n\n1. Tap Open LiveContainer (confirm the switch).\n2. In LiveContainer, tap + at the top left.\n3. Tap Install from URL and paste the link.\n\nIt installs over this app and your data stays." = "קישור ה-IPA הועתק.\n\n1. הקש על פתח את LiveContainer (אשר את המעבר).\n2. ב-LiveContainer, הקש על + בפינה השמאלית העליונה.\n3. הקש על Install from URL והדבק את הקישור.\n\nהוא יותקן מעל האפליקציה הזו והנתונים שלך יישמרו.";
 "Open LiveContainer" = "פתח את LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer לא נפתח. קישור ה-IPA הועתק: פתח בעצמך את LiveContainer, הקש על +, על Install from URL, והדבק אותו.";
+"Updater tab by Mr3242-Scripter" = "לשונית מעדכן מאת Mr3242-Scripter";
