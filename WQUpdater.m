@@ -14,10 +14,15 @@
 //  - SideStore:     sidestore://install?url=<ipa url>
 //    (SideStore's documented install scheme; it downloads, signs and
 //    installs over this app, keeping its data.)
-//  - LiveContainer: livecontainer://install?url=<ipa url>
-//    (LiveContainer's install scheme, used when WQ Files runs inside
-//    it as a guest app; it replaces the guest bundle in place.)
-//  If that open fails (tool not installed), the release page opens in
+//  - LiveContainer: livecontainer://install?url=<ipa url> only works
+//    from OUTSIDE LiveContainer. Opened from inside a guest app,
+//    LiveContainer's guest hooks intercept the install host, show a
+//    "restart to install" alert and stop (UIKit+GuestHooks.m,
+//    LCHandleControlAppURL) — nothing installs. So in LiveContainer
+//    the button copies the IPA link and opens LiveContainer's own UI
+//    (livecontainer://livecontainer-launch?bundle-name=ui), where
+//    + > Install from URL + paste installs it over this guest app.
+//  If an open fails (tool not installed), the release page opens in
 //  the browser instead, so the IPA can still be fetched by hand.
 //
 
@@ -249,9 +254,17 @@ static NSString *WQUpdaterString(id value)
         [lines addObject:[NSString stringWithFormat:@"Latest: %@", version]];
     if (date.length)
         [lines addObject:[NSString stringWithFormat:@"Released: %@", date]];
-    [lines addObject:[NSString stringWithFormat:
-        @"The button hands the update to %@, which downloads, signs and "
-         "installs it over this app. Your data stays.", [self installerName]]];
+    if ([self inLiveContainer]) {
+        [lines addObject:
+            @"LiveContainer can't install from inside a guest app. The "
+             "button copies the IPA link and opens LiveContainer: tap "
+             "+, then Install from URL, paste the link, and it installs "
+             "over this app. Your data stays."];
+    } else {
+        [lines addObject:[NSString stringWithFormat:
+            @"The button hands the update to %@, which downloads, signs and "
+             "installs it over this app. Your data stays.", [self installerName]]];
+    }
     _detailLabel.text = [lines componentsJoinedByString:@"\n"];
     _notesLabel.text = notes.length ? notes : nil;
     [self setUpdateButtonTitle:
@@ -386,6 +399,10 @@ static NSString *WQUpdaterString(id value)
 - (void)updateTapped
 {
     if (!_downloadURL.length) return;
+    if ([self inLiveContainer]) {
+        [self updateViaLiveContainer];
+        return;
+    }
     // The whole IPA URL rides in one query value, so encode everything
     // outside the unreserved set.
     NSCharacterSet *unreserved = [NSCharacterSet
@@ -393,9 +410,8 @@ static NSString *WQUpdaterString(id value)
             @"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"];
     NSString *encoded =
         [_downloadURL stringByAddingPercentEncodingWithAllowedCharacters:unreserved];
-    NSString *scheme = [self inLiveContainer] ? @"livecontainer" : @"sidestore";
     NSURL *url = [NSURL URLWithString:
-        [NSString stringWithFormat:@"%@://install?url=%@", scheme, encoded]];
+        [NSString stringWithFormat:@"sidestore://install?url=%@", encoded]];
     __weak typeof(self) weakSelf = self;
     [UIApplication.sharedApplication openURL:url options:@{}
                            completionHandler:^(BOOL opened) {
@@ -412,6 +428,43 @@ static NSString *WQUpdaterString(id value)
             openURL:[NSURL URLWithString:self->_releasePageURL ?: kWQUpdaterReleasePage]
             options:@{} completionHandler:nil];
     }];
+}
+
+// LiveContainer blocks livecontainer://install from inside a guest
+// app (its hooks show "restart to install" and stop), so hand the
+// install to LiveContainer's UI instead: copy the raw IPA link —
+// that's what its Install from URL field expects — explain the two
+// taps, then open the UI with the documented launch-to-UI link.
+- (void)updateViaLiveContainer
+{
+    UIPasteboard.generalPasteboard.string = _downloadURL;
+    UIAlertController *alert = [UIAlertController
+        alertControllerWithTitle:@"Update via LiveContainer"
+        message:@"The IPA link is copied.\n\n"
+                 "1. Tap Open LiveContainer (confirm the switch).\n"
+                 "2. In LiveContainer, tap + at the top left.\n"
+                 "3. Tap Install from URL and paste the link.\n\n"
+                 "It installs over this app and your data stays."
+        preferredStyle:UIAlertControllerStyleAlert];
+    __weak typeof(self) weakSelf = self;
+    [alert addAction:[UIAlertAction actionWithTitle:@"Open LiveContainer"
+        style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        NSURL *ui = [NSURL URLWithString:
+            @"livecontainer://livecontainer-launch?bundle-name=ui"];
+        [UIApplication.sharedApplication openURL:ui options:@{}
+            completionHandler:^(BOOL opened) {
+            if (opened) return;
+            typeof(self) self = weakSelf;
+            if (!self) return;
+            self->_detailLabel.text =
+                @"LiveContainer didn't open. The IPA link is copied: "
+                 "open LiveContainer yourself, tap +, Install from URL, "
+                 "and paste it.";
+        }];
+    }]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel"
+        style:UIAlertActionStyleCancel handler:nil]];
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void)releasePageTapped
