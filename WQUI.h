@@ -10,7 +10,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 static inline UIBarButtonItemStyle wq_primary_button_style(void)
 {
+#if defined(__IPHONE_OS_VERSION_MAX_ALLOWED) && __IPHONE_OS_VERSION_MAX_ALLOWED >= 260000
     if (@available(iOS 26.0, *)) return UIBarButtonItemStyleProminent;
+#endif
     return UIBarButtonItemStylePlain;
 }
 
