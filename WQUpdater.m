@@ -448,7 +448,7 @@ static NSString *WQUpdaterString(id value)
         preferredStyle:UIAlertControllerStyleAlert];
     __weak typeof(self) weakSelf = self;
     [alert addAction:[UIAlertAction actionWithTitle:@"Open LiveContainer"
-        style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action) {
         NSURL *ui = [NSURL URLWithString:
             @"livecontainer://livecontainer-launch?bundle-name=ui"];
         [UIApplication.sharedApplication openURL:ui options:@{}
