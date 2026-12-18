@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Buka LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer tidak dapat dibuka. Pautan IPA telah disalin: buka LiveContainer sendiri, ketik +, Install from URL, dan tampalnya.";
 "Updater tab by Mr3242-Scripter" = "Tab Pengemas kini oleh Mr3242-Scripter";
+"Credits" = "Penghargaan";
+"WQ Files author" = "Pengarang WQ Files";
+"worse_query sandbox escape" = "pelarian sandbox worse_query";
+"hotd0g sandbox escape" = "pelarian sandbox hotd0g";
+"Container enumeration with fsgetpath" = "Penyenaraian bekas dengan fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Tab Pengemas Kini, aliran kemas kini SideStore/LiveContainer, aliran kerja binaan & keluaran serta penyetempatannya";

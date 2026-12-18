@@ -1426,3 +1426,9 @@
 "Open LiveContainer" = "LiveContainer を開く";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer を開けませんでした。IPA リンクをコピーしました：LiveContainer を自分で開き、+、Install from URL の順にタップして貼り付けてください。";
 "Updater tab by Mr3242-Scripter" = "アップデートタブ：Mr3242-Scripter";
+"Credits" = "クレジット";
+"WQ Files author" = "WQ Files 作者";
+"worse_query sandbox escape" = "worse_query サンドボックス脱出";
+"hotd0g sandbox escape" = "hotd0g サンドボックス脱出";
+"Container enumeration with fsgetpath" = "fsgetpath によるコンテナ列挙";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "アップデートタブ、SideStore/LiveContainer 更新フロー、ビルド＆リリースワークフローとそのローカライズ";

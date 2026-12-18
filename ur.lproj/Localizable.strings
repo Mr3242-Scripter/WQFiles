@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "LiveContainer کھولیں";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer نہیں کھلا۔ IPA لنک کاپی ہو گیا ہے: خود LiveContainer کھولیں، + پر ٹیپ کریں، Install from URL پر ٹیپ کریں، اور اسے پیسٹ کریں۔";
 "Updater tab by Mr3242-Scripter" = "اپڈیٹر ٹیب: Mr3242-Scripter کی جانب سے";
+"Credits" = "اعترافات";
+"WQ Files author" = "WQ Files کے مصنف";
+"worse_query sandbox escape" = "worse_query سینڈ باکس سے فرار";
+"hotd0g sandbox escape" = "hotd0g سینڈ باکس سے فرار";
+"Container enumeration with fsgetpath" = "fsgetpath کے ساتھ کنٹینر کی فہرست سازی";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "اپ ڈیٹر ٹیب، SideStore/LiveContainer اپ ڈیٹ کا بہاؤ، بلڈ اور ریلیز ورک فلو اور اس کی مقامی کاری";

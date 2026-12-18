@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Avaa LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer ei avautunut. IPA-linkki on kopioitu: avaa LiveContainer itse, napauta +, Install from URL, ja liitä linkki.";
 "Updater tab by Mr3242-Scripter" = "Päivitys-välilehti: Mr3242-Scripter";
+"Credits" = "Kiitokset";
+"WQ Files author" = "WQ Filesin tekijä";
+"worse_query sandbox escape" = "worse_query-hiekkalaatikosta pakeneminen";
+"hotd0g sandbox escape" = "hotd0g-hiekkalaatikosta pakeneminen";
+"Container enumeration with fsgetpath" = "Säiliöiden luettelointi fsgetpathilla";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Päivitys-välilehti, SideStore/LiveContainer-päivityskulku, koonti- ja julkaisutyönkulku ja sen lokalisointi";

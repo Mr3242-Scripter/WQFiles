@@ -1426,3 +1426,9 @@
 "Open LiveContainer" = "Apri LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer non si è aperto. Il link dell'IPA è stato copiato: apri LiveContainer manualmente, tocca +, Install from URL e incollalo.";
 "Updater tab by Mr3242-Scripter" = "Scheda Aggiornamenti di Mr3242-Scripter";
+"Credits" = "Crediti";
+"WQ Files author" = "Autore di WQ Files";
+"worse_query sandbox escape" = "Fuga dalla sandbox worse_query";
+"hotd0g sandbox escape" = "Fuga dalla sandbox hotd0g";
+"Container enumeration with fsgetpath" = "Enumerazione dei container con fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Scheda Aggiornamenti, flusso di aggiornamento SideStore/LiveContainer, workflow di build e rilascio e la sua localizzazione";

@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Buksan ang LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "Hindi nabuksan ang LiveContainer. Nakopya na ang IPA link: buksan mo mismo ang LiveContainer, i-tap ang +, Install from URL, at i-paste ito.";
 "Updater tab by Mr3242-Scripter" = "Tab na Pang-update ni Mr3242-Scripter";
+"Credits" = "Mga Pagkilala";
+"WQ Files author" = "May-akda ng WQ Files";
+"worse_query sandbox escape" = "Pag-alpas sa sandbox na worse_query";
+"hotd0g sandbox escape" = "Pag-alpas sa sandbox na hotd0g";
+"Container enumeration with fsgetpath" = "Paglilista ng container gamit ang fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Tab na Pang-update, daloy ng pag-update ng SideStore/LiveContainer, workflow ng build at release at ang localization nito";

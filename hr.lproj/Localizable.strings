@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "Otvori LiveContainer";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer se nije otvorio. Poveznica na IPA je kopirana: sami otvorite LiveContainer, dodirnite +, Install from URL i zalijepite je.";
 "Updater tab by Mr3242-Scripter" = "Kartica Ažuriranja: Mr3242-Scripter";
+"Credits" = "Zahvale";
+"WQ Files author" = "Autor WQ Filesa";
+"worse_query sandbox escape" = "Bijeg iz sandboxa worse_query";
+"hotd0g sandbox escape" = "Bijeg iz sandboxa hotd0g";
+"Container enumeration with fsgetpath" = "Nabrajanje kontejnera pomoću fsgetpath";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Kartica Ažuriranja, tok ažuriranja SideStore/LiveContainer, radni tok izrade i izdavanja i njegova lokalizacija";

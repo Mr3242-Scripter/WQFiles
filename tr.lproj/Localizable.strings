@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "LiveContainer'ı Aç";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer açılmadı. IPA bağlantısı kopyalandı: LiveContainer'ı kendiniz açın, +'ya dokunun, Install from URL'yi seçin ve bağlantıyı yapıştırın.";
 "Updater tab by Mr3242-Scripter" = "Güncelleyici sekmesi Mr3242-Scripter tarafından";
+"Credits" = "Katkıda Bulunanlar";
+"WQ Files author" = "WQ Files yazarı";
+"worse_query sandbox escape" = "worse_query sandbox kaçışı";
+"hotd0g sandbox escape" = "hotd0g sandbox kaçışı";
+"Container enumeration with fsgetpath" = "fsgetpath ile kapsayıcı listeleme";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Güncelleyici sekmesi, SideStore/LiveContainer güncelleme akışı, derleme ve yayın iş akışı ve yerelleştirmesi";

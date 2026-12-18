@@ -1430,3 +1430,9 @@
 "Open LiveContainer" = "LiveContainer 열기";
 "LiveContainer didn't open. The IPA link is copied: open LiveContainer yourself, tap +, Install from URL, and paste it." = "LiveContainer를 열 수 없습니다. IPA 링크가 복사되었습니다. LiveContainer를 직접 열고 +, Install from URL을 탭한 후 붙여넣으세요.";
 "Updater tab by Mr3242-Scripter" = "업데이터 탭: Mr3242-Scripter";
+"Credits" = "크레딧";
+"WQ Files author" = "WQ Files 제작자";
+"worse_query sandbox escape" = "worse_query 샌드박스 탈출";
+"hotd0g sandbox escape" = "hotd0g 샌드박스 탈출";
+"Container enumeration with fsgetpath" = "fsgetpath를 이용한 컨테이너 열거";
+"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "업데이트 탭, SideStore/LiveContainer 업데이트 흐름, 빌드 및 릴리스 워크플로와 그 현지화";
