@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "worse_query sandbox-rømning";
 "hotd0g sandbox escape" = "hotd0g sandbox-rømning";
 "Container enumeration with fsgetpath" = "Opplisting av containere med fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Oppdateringsfane, SideStore/LiveContainer-oppdateringsflyt, bygge- og utgivelsesarbeidsflyt og dens lokalisering";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalisering til 30 språk, oppdateringsfane, SideStore/LiveContainer-oppdateringsflyt, bygge- og utgivelsesarbeidsflyt og dens lokalisering";
 "Simplified Chinese localization and shared localization helper" = "Lokalisering til forenklet kinesisk og felles lokaliseringshjelper";
 "Korean localization" = "Koreansk lokalisering";
 "Russian localization" = "Russisk lokalisering";

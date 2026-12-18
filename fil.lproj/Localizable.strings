@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "Pag-alpas sa sandbox na worse_query";
 "hotd0g sandbox escape" = "Pag-alpas sa sandbox na hotd0g";
 "Container enumeration with fsgetpath" = "Paglilista ng container gamit ang fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Tab na Pang-update, daloy ng pag-update ng SideStore/LiveContainer, workflow ng build at release at ang localization nito";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalisasyon sa 30 wika, tab na Pang-update, daloy ng pag-update ng SideStore/LiveContainer, workflow ng build at release at ang localization nito";
 "Simplified Chinese localization and shared localization helper" = "Lokalisasyon sa Pinasimpleng Tsino at ibinahaging katulong sa lokalisasyon";
 "Korean localization" = "Lokalisasyon sa Koreano";
 "Russian localization" = "Lokalisasyon sa Ruso";

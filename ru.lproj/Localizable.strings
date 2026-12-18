@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "Побег из песочницы worse_query";
 "hotd0g sandbox escape" = "Побег из песочницы hotd0g";
 "Container enumeration with fsgetpath" = "Перечисление контейнеров с помощью fsgetpath";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Вкладка обновлений, процесс обновления SideStore/LiveContainer, рабочий процесс сборки и выпуска и его локализация";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Локализация на 30 языков, вкладка обновлений, процесс обновления SideStore/LiveContainer, рабочий процесс сборки и выпуска и его локализация";
 "Simplified Chinese localization and shared localization helper" = "Локализация на упрощённый китайский и общий помощник локализации";
 "Korean localization" = "Корейская локализация";
 "Russian localization" = "Русская локализация";

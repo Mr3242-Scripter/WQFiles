@@ -1435,7 +1435,7 @@
 "worse_query sandbox escape" = "worse_query 沙盒逃逸";
 "hotd0g sandbox escape" = "hotd0g 沙盒逃逸";
 "Container enumeration with fsgetpath" = "使用 fsgetpath 枚举容器";
-"Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "更新器标签页、SideStore/LiveContainer 更新流程、构建与发布工作流及其本地化";
+"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "30 种语言的本地化、更新器标签页、SideStore/LiveContainer 更新流程、构建与发布工作流及其本地化";
 "Simplified Chinese localization and shared localization helper" = "简体中文本地化及共享本地化助手";
 "Korean localization" = "韩文本地化";
 "Russian localization" = "俄文本地化";
