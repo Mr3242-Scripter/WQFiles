@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "Pelarian sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Pencacahan kontainer dengan fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Tab Pembaruan, alur pembaruan SideStore/LiveContainer, alur kerja build & rilis dan lokalisasinya";
+"Simplified Chinese localization and shared localization helper" = "Lokalisasi Bahasa Tionghoa Sederhana dan pembantu lokalisasi bersama";
+"Korean localization" = "Lokalisasi Bahasa Korea";
+"Russian localization" = "Lokalisasi Bahasa Rusia";
+"Turkish translation fixes and terminology" = "Perbaikan terjemahan dan terminologi Bahasa Turki";
+"Preserve and resume scans across navigation and restarts" = "Mempertahankan dan melanjutkan pemindaian saat navigasi dan memulai ulang";
+"Simplified Chinese translation fix" = "Perbaikan terjemahan Bahasa Tionghoa Sederhana";
+"Japanese localization" = "Lokalisasi Bahasa Jepang";

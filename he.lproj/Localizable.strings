@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "בריחה מארגז החול hotd0g";
 "Container enumeration with fsgetpath" = "מניית מכולות עם fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "לשונית מעדכן, זרימת עדכון SideStore/LiveContainer, זרימת עבודה של בנייה ושחרור והלוקליזציה שלה";
+"Simplified Chinese localization and shared localization helper" = "לוקליזציה לסינית מפושטת ועוזר לוקליזציה משותף";
+"Korean localization" = "לוקליזציה לקוריאנית";
+"Russian localization" = "לוקליזציה לרוסית";
+"Turkish translation fixes and terminology" = "תיקוני תרגום ומינוח לטורקית";
+"Preserve and resume scans across navigation and restarts" = "שמירה וחידוש סריקות במעבר בין מסכים ובהפעלה מחדש";
+"Simplified Chinese translation fix" = "תיקון תרגום לסינית מפושטת";
+"Japanese localization" = "לוקליזציה ליפנית";

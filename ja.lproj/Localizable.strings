@@ -1432,3 +1432,10 @@
 "hotd0g sandbox escape" = "hotd0g サンドボックス脱出";
 "Container enumeration with fsgetpath" = "fsgetpath によるコンテナ列挙";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "アップデートタブ、SideStore/LiveContainer 更新フロー、ビルド＆リリースワークフローとそのローカライズ";
+"Simplified Chinese localization and shared localization helper" = "簡体字中国語ローカライズと共通ローカライズヘルパー";
+"Korean localization" = "韓国語ローカライズ";
+"Russian localization" = "ロシア語ローカライズ";
+"Turkish translation fixes and terminology" = "トルコ語翻訳の修正と用語";
+"Preserve and resume scans across navigation and restarts" = "ナビゲーションや再起動後もスキャンを保持して再開";
+"Simplified Chinese translation fix" = "簡体字中国語翻訳の修正";
+"Japanese localization" = "日本語ローカライズ";

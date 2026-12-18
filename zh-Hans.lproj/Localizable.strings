@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "hotd0g 沙盒逃逸";
 "Container enumeration with fsgetpath" = "使用 fsgetpath 枚举容器";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "更新器标签页、SideStore/LiveContainer 更新流程、构建与发布工作流及其本地化";
+"Simplified Chinese localization and shared localization helper" = "简体中文本地化及共享本地化助手";
+"Korean localization" = "韩文本地化";
+"Russian localization" = "俄文本地化";
+"Turkish translation fixes and terminology" = "土耳其语翻译修正与术语";
+"Preserve and resume scans across navigation and restarts" = "在导航和重启后保留并恢复扫描";
+"Simplified Chinese translation fix" = "简体中文翻译修正";
+"Japanese localization" = "日文本地化";

@@ -1432,3 +1432,10 @@
 "hotd0g sandbox escape" = "hotd0g sandbox pabėgimas";
 "Container enumeration with fsgetpath" = "Konteinerių išvardijimas naudojant fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Atnaujinimo skirtukas, SideStore/LiveContainer atnaujinimo eiga, kūrimo ir išleidimo darbo eiga bei jos lokalizacija";
+"Simplified Chinese localization and shared localization helper" = "Supaprastintosios kinų kalbos lokalizacija ir bendras lokalizavimo pagalbininkas";
+"Korean localization" = "Korėjiečių kalbos lokalizacija";
+"Russian localization" = "Rusų kalbos lokalizacija";
+"Turkish translation fixes and terminology" = "Turkų kalbos vertimo pataisos ir terminologija";
+"Preserve and resume scans across navigation and restarts" = "Skenavimų išsaugojimas ir tęsimas naršant bei paleidus iš naujo";
+"Simplified Chinese translation fix" = "Supaprastintosios kinų kalbos vertimo pataisa";
+"Japanese localization" = "Japonų kalbos lokalizacija";

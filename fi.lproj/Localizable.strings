@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "hotd0g-hiekkalaatikosta pakeneminen";
 "Container enumeration with fsgetpath" = "Säiliöiden luettelointi fsgetpathilla";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Päivitys-välilehti, SideStore/LiveContainer-päivityskulku, koonti- ja julkaisutyönkulku ja sen lokalisointi";
+"Simplified Chinese localization and shared localization helper" = "Yksinkertaistetun kiinan lokalisointi ja jaettu lokalisointiapuri";
+"Korean localization" = "Korean lokalisointi";
+"Russian localization" = "Venäjän lokalisointi";
+"Turkish translation fixes and terminology" = "Turkin käännöskorjaukset ja terminologia";
+"Preserve and resume scans across navigation and restarts" = "Skannausten säilyttäminen ja jatkaminen navigoinnin ja uudelleenkäynnistysten jälkeen";
+"Simplified Chinese translation fix" = "Yksinkertaistetun kiinan käännöskorjaus";
+"Japanese localization" = "Japanin lokalisointi";

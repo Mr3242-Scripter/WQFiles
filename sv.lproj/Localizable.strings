@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "hotd0g sandbox-flykt";
 "Container enumeration with fsgetpath" = "Uppräkning av containrar med fsgetpath";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Uppdateringsflik, SideStore/LiveContainer-uppdateringsflöde, bygg- och releasearbetsflöde och dess lokalisering";
+"Simplified Chinese localization and shared localization helper" = "Lokalisering till förenklad kinesiska och delad lokaliseringshjälp";
+"Korean localization" = "Koreansk lokalisering";
+"Russian localization" = "Rysk lokalisering";
+"Turkish translation fixes and terminology" = "Rättelser av turkisk översättning och terminologi";
+"Preserve and resume scans across navigation and restarts" = "Bevara och återuppta skanningar vid navigering och omstarter";
+"Simplified Chinese translation fix" = "Rättelse av översättning till förenklad kinesiska";
+"Japanese localization" = "Japansk lokalisering";

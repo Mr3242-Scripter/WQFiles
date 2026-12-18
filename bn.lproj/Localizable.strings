@@ -1436,3 +1436,10 @@
 "hotd0g sandbox escape" = "hotd0g স্যান্ডবক্স থেকে পালানো";
 "Container enumeration with fsgetpath" = "fsgetpath দিয়ে কন্টেইনার তালিকাভুক্ত করা";
 "Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "আপডেটার ট্যাব, SideStore/LiveContainer আপডেট প্রবাহ, বিল্ড ও রিলিজ ওয়ার্কফ্লো এবং এর স্থানীয়করণ";
+"Simplified Chinese localization and shared localization helper" = "সরলীকৃত চীনা স্থানীয়করণ এবং ভাগ করা স্থানীয়করণ সহায়ক";
+"Korean localization" = "কোরীয় স্থানীয়করণ";
+"Russian localization" = "রুশ স্থানীয়করণ";
+"Turkish translation fixes and terminology" = "তুর্কি অনুবাদ সংশোধন ও পরিভাষা";
+"Preserve and resume scans across navigation and restarts" = "নেভিগেশন ও পুনরায় চালুর পরেও স্ক্যান সংরক্ষণ ও পুনরায় শুরু করা";
+"Simplified Chinese translation fix" = "সরলীকৃত চীনা অনুবাদ সংশোধন";
+"Japanese localization" = "জাপানি স্থানীয়করণ";
