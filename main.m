@@ -1739,14 +1739,22 @@ static NSCache<NSString *, id> *wq_thumbnail_cache(void)
     return cache;
 }
 
+// A video frame that takes longer than this (a slow or huge file) is given
+// up for now, so the pictures queued behind it aren't held up.
+static const CFTimeInterval kWQThumbnailVideoDeadline = 8;
+
 // Read through WQ Files' own access, like opening the file: the system's
-// thumbnail service can't read other apps' folders.
-static UIImage *wq_thumbnail_make(NSString *path, WQThumbnailKind kind)
+// thumbnail service can't read other apps' folders. `readFailed`: the file
+// couldn't be read at all (as opposed to read but not decoded), which can
+// pass, e.g. while hotd0g is still granting the folder. `gaveUp`: a video
+// frame took past the deadline; not a verdict on the file either.
+static UIImage *wq_thumbnail_make(NSString *path, WQThumbnailKind kind, BOOL *readFailed, BOOL *gaveUp)
 {
     CGImageRef image = NULL;
     if (kind == WQThumbnailImage) {
         NSData *data = wq_read(path, (NSUInteger)kWQThumbnailImageLimit + 1, NULL);
-        if (!data.length || data.length > kWQThumbnailImageLimit) return nil;
+        if (!data.length) { *readFailed = YES; return nil; }
+        if (data.length > kWQThumbnailImageLimit) return nil;
         CGImageSourceRef source = CGImageSourceCreateWithData((__bridge CFDataRef)data, NULL);
         if (!source) return nil;
         NSDictionary *options = @{ (id)kCGImageSourceCreateThumbnailFromImageAlways: @YES,
@@ -1758,19 +1766,32 @@ static UIImage *wq_thumbnail_make(NSString *path, WQThumbnailKind kind)
     } else if (kind == WQThumbnailVideo) {
         // A frame through the same streaming reader the player uses.
         WQMediaFileReader *reader = [[WQMediaFileReader alloc] initWithDescriptor:wq_open_for_reading(path)];
-        if (!reader) return nil;
+        if (!reader) { *readFailed = YES; return nil; }
+        // A range that can't be read while the frame is made is a read
+        // failure too, not "no picture"; past the deadline every read is
+        // refused, which ends the frame extraction.
+        __block BOOL rangeFailed = NO, late = NO;
+        CFAbsoluteTime deadline = CFAbsoluteTimeGetCurrent() + kWQThumbnailVideoDeadline;
         AVURLAsset *asset = [WQMediaStream assetForName:path.lastPathComponent size:reader.size
             read:^NSData *(unsigned long long offset, NSUInteger length, NSString **error) {
-                return [reader readOffset:offset length:length error:error];
+                if (CFAbsoluteTimeGetCurrent() > deadline) {
+                    late = YES;
+                    if (error) *error = @"thumbnail deadline";
+                    return nil;
+                }
+                NSData *data = [reader readOffset:offset length:length error:error];
+                if (!data) rangeFailed = YES;
+                return data;
             }];
-        if (!asset) return nil;
+        if (!asset) { *readFailed = rangeFailed; *gaveUp = late; return nil; }
         AVAssetImageGenerator *generator = [AVAssetImageGenerator assetImageGeneratorWithAsset:asset];
         generator.appliesPreferredTrackTransform = YES;
         generator.maximumSize = CGSizeMake(kWQThumbnailPixels, kWQThumbnailPixels);
         generator.requestedTimeToleranceBefore = kCMTimePositiveInfinity;
         generator.requestedTimeToleranceAfter = kCMTimePositiveInfinity;
         image = [generator copyCGImageAtTime:CMTimeMakeWithSeconds(1, 600) actualTime:NULL error:NULL];
-        if (!image) image = [generator copyCGImageAtTime:kCMTimeZero actualTime:NULL error:NULL];
+        if (!image && !late && !rangeFailed) image = [generator copyCGImageAtTime:kCMTimeZero actualTime:NULL error:NULL];
+        if (!image) { *readFailed = rangeFailed; *gaveUp = late; }
     }
     if (!image) return nil;
     UIImage *result = [UIImage imageWithCGImage:image];
@@ -1788,8 +1809,13 @@ static UIImage *wq_thumbnail_cached(WQItem *item, BOOL *known)
 
 // Makes thumbnails one at a time, newest request first: the rows on screen
 // now come before those scrolled past, which are dropped after a while.
-// `arrived` runs on the main queue once the picture is there.
-static void wq_thumbnail_request(WQItem *item, void (^arrived)(void))
+// `arrived` runs on the main queue once the picture is there. A file that
+// couldn't be read is tried once more shortly after, and then not marked as
+// having no thumbnail: the next time it's shown, it's tried again (#118).
+// Only a file that was read but couldn't be decoded keeps its icon.
+// `owner`: the screen that shows it; a job whose screens are all gone or no
+// longer shown is skipped.
+static void wq_thumbnail_request(WQItem *item, UIViewController *owner, void (^arrived)(void))
 {
     WQThumbnailKind kind = wq_thumbnail_kind(item);
     if (kind == WQThumbnailNone) return;
@@ -1797,27 +1823,58 @@ static void wq_thumbnail_request(WQItem *item, void (^arrived)(void))
     static NSMutableArray<NSArray *> *stack;   // [key, path, kind]
     static BOOL busy;
     static dispatch_queue_t queue;
+    static NSMutableSet<NSString *> *retried;
+    static NSMutableDictionary<NSString *, NSHashTable<UIViewController *> *> *owners;
     static void (^pump)(void);
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         waiting = [NSMutableDictionary new];
+        retried = [NSMutableSet new];
+        owners = [NSMutableDictionary new];
         stack = [NSMutableArray new];
         queue = dispatch_queue_create("wq.thumbnails", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_UTILITY, 0));
         pump = ^{
-            if (busy || !stack.count) return;
-            NSArray *job = stack.lastObject;
-            [stack removeLastObject];
+            if (busy) return;
+            NSArray *job = nil;
+            while (stack.count && !job) {
+                job = stack.lastObject;
+                [stack removeLastObject];
+                BOOL shown = NO;
+                for (UIViewController *screen in owners[job[0]])
+                    if (screen.isViewLoaded && screen.view.window) { shown = YES; break; }
+                if (!shown) {
+                    // Its folder was left: nobody would see the picture.
+                    [waiting removeObjectForKey:job[0]];
+                    [owners removeObjectForKey:job[0]];
+                    [retried removeObject:job[0]];
+                    job = nil;
+                }
+            }
+            if (!job) return;
             busy = YES;
             NSString *key = job[0], *path = job[1];
             WQThumbnailKind jobKind = (WQThumbnailKind)[job[2] integerValue];
             dispatch_async(queue, ^{
                 UIImage *image;
-                @autoreleasepool { image = wq_thumbnail_make(path, jobKind); }
+                BOOL readFailed = NO, gaveUp = NO;
+                @autoreleasepool { image = wq_thumbnail_make(path, jobKind, &readFailed, &gaveUp); }
                 dispatch_async(dispatch_get_main_queue(), ^{
-                    [wq_thumbnail_cache() setObject:image ?: (id)NSNull.null forKey:key];
+                    busy = NO;
+                    if (!image && readFailed && waiting[key] && ![retried containsObject:key]) {
+                        [retried addObject:key];
+                        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                            if (waiting[key]) { [stack insertObject:job atIndex:0]; pump(); }
+                        });
+                        pump();
+                        return;
+                    }
+                    [retried removeObject:key];
+                    // No picture is remembered only when the file was read
+                    // in time and still gave none.
+                    if (image || (!readFailed && !gaveUp)) [wq_thumbnail_cache() setObject:image ?: (id)NSNull.null forKey:key];
                     NSArray *blocks = waiting[key];
                     [waiting removeObjectForKey:key];
-                    busy = NO;
+                    [owners removeObjectForKey:key];
                     if (image) for (void (^block)(void) in blocks) block();
                     pump();
                 });
@@ -1825,6 +1882,9 @@ static void wq_thumbnail_request(WQItem *item, void (^arrived)(void))
         };
     });
     NSString *key = wq_thumbnail_key(item);
+    NSHashTable *screens = owners[key];
+    if (!screens) owners[key] = screens = [NSHashTable weakObjectsHashTable];
+    if (owner) [screens addObject:owner];
     NSMutableArray *blocks = waiting[key];
     if (blocks) {
         [blocks addObject:[arrived copy]];
@@ -1841,7 +1901,10 @@ static void wq_thumbnail_request(WQItem *item, void (^arrived)(void))
     waiting[key] = [NSMutableArray arrayWithObject:[arrived copy]];
     [stack addObject:@[key, item.path, @(kind)]];
     while (stack.count > 120) {
-        [waiting removeObjectForKey:stack.firstObject[0]];
+        NSString *dropped = stack.firstObject[0];
+        [waiting removeObjectForKey:dropped];
+        [owners removeObjectForKey:dropped];
+        [retried removeObject:dropped];
         [stack removeObjectAtIndex:0];
     }
     pump();
@@ -2274,6 +2337,8 @@ static NSString *wq_search_limit_text(NSUInteger limit)
 - (void)startSearch
 {
     if (_selecting) [self exitSelection];
+    // A new search (a new Search Limit) replaces the one under way.
+    [_cancellation cancel];
     _matches = nil;
     _limited = NO;
     _status = WQLocalized(@"Searching…");
@@ -2289,11 +2354,11 @@ static NSString *wq_search_limit_text(NSUInteger limit)
     static dispatch_once_t once;
     dispatch_once(&once, ^{ searchQueue = dispatch_queue_create("wqfiles.folder-search", DISPATCH_QUEUE_SERIAL); });
     dispatch_async(searchQueue, ^{
-        CFAbsoluteTime lastProgress = 0;
+        __block CFAbsoluteTime lastProgress = 0;
         NSMutableArray<NSString *> *pending = [NSMutableArray arrayWithObject:root];
         NSMutableArray<WQItem *> *matches = [NSMutableArray new];
-        NSUInteger visited = 0;
-        BOOL unreadable = NO, limited = NO;
+        __block NSUInteger visited = 0;
+        __block BOOL unreadable = NO, limited = NO;
         // Largest files: every regular file is a candidate; the top 100 are kept.
         BOOL largest = query == nil;
         // Largest Files keeps its top 100 whatever the limit; the limit only
@@ -2310,11 +2375,11 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                     unreadable = YES;
                     continue;
                 }
-                NSArray<NSString *> *names = wq_list(folder, NULL);
-                if (!names) unreadable = YES;
-                for (NSString *name in names) {
-                    if (cancellation.isCancelled) break;
-                    if (visited++ >= entryLimit || matches.count >= matchLimit) { limited = YES; break; }
+                // Entry by entry: Stop and the limit take effect inside a
+                // folder of 100,000 names, not only after it was listed.
+                BOOL listed = wq_list_each(folder, ^BOOL(NSString *name) {
+                    if (cancellation.isCancelled) return NO;
+                    if (visited++ >= entryLimit || matches.count >= matchLimit) { limited = YES; return NO; }
                     CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
                     if (now - lastProgress > 0.3) {
                         lastProgress = now;
@@ -2324,7 +2389,7 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                                                 (unsigned long)visited, (unsigned long)matches.count);
                         dispatch_async(dispatch_get_main_queue(), ^{
                             WQFolderSearchViewController *screen = weakSelf;
-                            if (!screen || !screen->_cancellation) return;
+                            if (!screen || screen->_cancellation != cancellation) return;
                             screen->_status = text;
                             [screen.tableView reloadData];
                         });
@@ -2332,10 +2397,10 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                     @autoreleasepool {
                         NSString *path = [folder stringByAppendingPathComponent:name];
                         struct stat st;
-                        if (!wq_stat(path, &st)) { unreadable = YES; continue; }
+                        if (!wq_stat(path, &st)) { unreadable = YES; return YES; }
                         if (S_ISDIR(st.st_mode)) [pending addObject:path];
                         if (largest ? !S_ISREG(st.st_mode)
-                                    : (!(S_ISDIR(st.st_mode) || S_ISREG(st.st_mode)) || ![name localizedStandardContainsString:query])) continue;
+                                    : (!(S_ISDIR(st.st_mode) || S_ISREG(st.st_mode)) || ![name localizedStandardContainsString:query])) return YES;
                         WQItem *item = [WQItem new];
                         item.path = path;
                         item.name = name;
@@ -2355,32 +2420,40 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                             [matches removeObjectsInRange:NSMakeRange(largestShown, matches.count - largestShown)];
                         }
                     }
-                }
+                    return YES;
+                });
+                if (!listed) unreadable = YES;
             }
         }
-        [matches sortUsingComparator:^NSComparisonResult(WQItem *a, WQItem *b) {
-            // Largest Files is for finding what to delete: by the space it frees (#110).
-            if (largest && a.diskSize != b.diskSize) return a.diskSize > b.diskSize ? NSOrderedAscending : NSOrderedDescending;
-            NSComparisonResult order = [a.name localizedStandardCompare:b.name];
-            return order == NSOrderedSame ? [a.path localizedStandardCompare:b.path] : order;
-        }];
-        if (largest && matches.count > largestShown) [matches removeObjectsInRange:NSMakeRange(largestShown, matches.count - largestShown)];
+        // Sorted once, here: names found in the folders' order (#112);
+        // Largest Files by the space it frees (#110), which is what it is for.
+        NSArray<WQItem *> *sorted;
+        if (largest) {
+            [matches sortUsingComparator:^NSComparisonResult(WQItem *a, WQItem *b) {
+                if (a.diskSize != b.diskSize) return a.diskSize > b.diskSize ? NSOrderedAscending : NSOrderedDescending;
+                NSComparisonResult order = [a.name localizedStandardCompare:b.name];
+                return order == NSOrderedSame ? [a.path localizedStandardCompare:b.path] : order;
+            }];
+            if (matches.count > largestShown) [matches removeObjectsInRange:NSMakeRange(largestShown, matches.count - largestShown)];
+            sorted = matches;
+        } else {
+            sorted = wq_sorted_items(matches, NO);
+        }
         dispatch_async(dispatch_get_main_queue(), ^{
             WQFolderSearchViewController *screen = weakSelf;
-            if (!screen) return;
+            // A search that was replaced (a new Search Limit) says nothing.
+            if (!screen || screen->_cancellation != cancellation) return;
             screen->_cancellation = nil;
-            // Names found: in the folders' order (#112). Largest Files stays
-            // largest first, which is what it is for.
-            screen->_matches = largest ? matches : wq_sorted_items(matches, NO);
+            screen->_matches = sorted;
             screen.navigationItem.rightBarButtonItem = nil;
             screen->_limited = limited && !cancellation.isCancelled;
             if (cancellation.isCancelled) screen->_status = WQLocalized(@"Search stopped. Results may be incomplete.");
             else if (limited) screen->_status = largest ? WQLocalized(@"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder.")
                                                         : WQLocalized(@"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name.");
             else if (unreadable) screen->_status = WQLocalized(@"Some items could not be searched.");
-            else if (largest) screen->_status = matches.count ? WQLocalizedFormat(@"The %lu largest of %lu items checked.", (unsigned long)matches.count, (unsigned long)visited)
+            else if (largest) screen->_status = sorted.count ? WQLocalizedFormat(@"The %lu largest of %lu items checked.", (unsigned long)sorted.count, (unsigned long)visited)
                                                               : WQLocalized(@"No files.");
-            else screen->_status = matches.count ? nil : WQLocalized(@"No matching names.");
+            else screen->_status = sorted.count ? nil : WQLocalized(@"No matching names.");
             [screen updateSelectItems];
             [screen.tableView reloadData];
         });
@@ -2619,11 +2692,22 @@ static NSString *wq_search_limit_text(NSUInteger limit)
 // again would delete or move it twice.
 static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
 {
+    // The selected folders, then each item's ancestors looked up in them:
+    // linear in the selection, not quadratic (Select All on 100,000 results).
+    NSMutableSet<NSString *> *folders = [NSMutableSet new];
+    for (WQItem *item in items) if (item.isDir) [folders addObject:item.path];
     NSMutableArray<WQItem *> *kept = [NSMutableArray new];
     for (WQItem *item in items) {
         BOOL inside = NO;
-        for (WQItem *other in items)
-            if (other != item && other.isDir && [item.path hasPrefix:[other.path stringByAppendingString:@"/"]]) { inside = YES; break; }
+        if (folders.count) {
+            NSString *parent = item.path.stringByDeletingLastPathComponent;
+            while (parent.length > 1) {
+                if ([folders containsObject:parent]) { inside = YES; break; }
+                NSString *up = parent.stringByDeletingLastPathComponent;
+                if ([up isEqualToString:parent]) break;
+                parent = up;
+            }
+        }
         if (!inside) [kept addObject:item];
     }
     return kept;
@@ -2749,7 +2833,7 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
     if (!known) {
         __weak typeof(self) weakSelf = self;
         NSString *path = item.path;
-        wq_thumbnail_request(item, ^{ [weakSelf thumbnailArrivedFor:path]; });
+        wq_thumbnail_request(item, self, ^{ [weakSelf thumbnailArrivedFor:path]; });
     }
     return thumbnail;
 }
@@ -2995,7 +3079,10 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
             strongSelf->_result = result;
             strongSelf->_log = log;
             strongSelf->_failed = result == nil;
-            strongSelf->_status = result ? (result.capped ? WQLocalized(@"The result was shortened to the inspector limits.") : nil) : error;
+            strongSelf->_status = !result ? error
+                : result.capped ? WQLocalized(@"The result was shortened to the inspector limits.")
+                : result.inputCut ? WQLocalized(@"The property list was too large to pass to the script whole; it saw part of it.")
+                : nil;
             if (result.title.length) strongSelf.title = WQVerbatim(result.title);
             strongSelf.navigationItem.rightBarButtonItem.enabled = result != nil;
             [strongSelf.tableView reloadData];
@@ -3427,7 +3514,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     if (!known) {
         __weak typeof(self) weakSelf = self;
         NSString *path = item.path;
-        wq_thumbnail_request(item, ^{ [weakSelf thumbnailArrivedFor:path]; });
+        wq_thumbnail_request(item, self, ^{ [weakSelf thumbnailArrivedFor:path]; });
     }
     return image;
 }
@@ -4274,34 +4361,10 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     [self runBusy:WQLocalized(@"Copy") failure:WQLocalized(@"Copying failed.")
              work:^BOOL(NSString **error, NSString **__unused note) {
         // Each item on its own: one that changed or failed doesn't stop the
-        // others. Names taken here, also by the copies, get "Name 2".
-        NSMutableSet<NSString *> *claimed = [NSMutableSet new];
-        NSUInteger failed = 0;
+        // others. Names taken here, also by the copies, get "Name 2"; a SQLite
+        // database keeps its -wal/-shm under its new name (wq_copy_batch).
         NSString *first = nil;
-        for (NSUInteger i = 0; i < sources.count; i++) {
-            NSString *source = sources[i];
-            NSDictionary *identity = wq_identity_at(identities, i);
-            NSString *problem = nil;
-            struct stat st;
-            BOOL ok = NO;
-            if (!identity || !wq_stat(source, &st) || ![identity isEqualToDictionary:wq_identity_for_stat(&st)]) {
-                problem = WQLocalized(@"The item was moved, replaced or changed after it was selected. It was left as it is.");
-            } else if (!S_ISDIR(st.st_mode) && !S_ISREG(st.st_mode)) {
-                problem = WQLocalized(@"Only files and folders can be copied.");
-            } else {
-                NSString *name = wq_free_name_in(folder, source.lastPathComponent, claimed);
-                if (!name) problem = WQLocalized(@"No free name in this folder");
-                else {
-                    NSString *destination = [folder stringByAppendingPathComponent:name];
-                    ok = S_ISDIR(st.st_mode) ? wq_copy_tree_new(source, destination, nil, &problem)
-                                             : wq_create_file_from(destination, source, &problem);
-                }
-            }
-            if (ok) continue;
-            failed++;
-            if (!first) first = sources.count == 1 ? (problem ?: WQLocalized(@"failed"))
-                : [NSString stringWithFormat:@"%@: %@", source.lastPathComponent, problem ?: WQLocalized(@"failed")];
-        }
+        NSUInteger failed = wq_copy_batch(sources, identities ?: @[], folder, nil, &first);
         if (failed) *error = sources.count == 1 ? first
             : WQLocalizedFormat(@"Items not copied: %lu of %lu.\n\n%@", (unsigned long)failed, (unsigned long)sources.count, first);
         return failed == 0;
@@ -5488,23 +5551,6 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     [self presentViewController:picker animated:YES completion:nil];
 }
 
-// A name in dir that nothing uses yet: "Name", "Name 2", … (keeps the extension).
-static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSString *> *claimed)
-{
-    NSString *ext = name.pathExtension, *stem = name.stringByDeletingPathExtension;
-    if (!stem.length) { stem = name; ext = @""; }
-    for (NSUInteger n = 1; n < 10000; n++) {
-        NSString *candidate = n == 1 ? name : [NSString stringWithFormat:@"%@ %lu", stem, (unsigned long)n];
-        if (n > 1 && ext.length) candidate = [candidate stringByAppendingPathExtension:ext];
-        struct stat st;
-        if ([claimed containsObject:candidate.lowercaseString] ||
-            wq_stat([dir stringByAppendingPathComponent:candidate], &st)) continue;
-        [claimed addObject:candidate.lowercaseString];
-        return candidate;
-    }
-    return nil;
-}
-
 // Shows a progress alert while work runs on the IO queue, then reports.
 - (void)runBusy:(NSString *)title failure:(NSString *)failureTitle
            work:(BOOL (^)(NSString **error, NSString **note))work
@@ -5531,7 +5577,6 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
     NSString *source = item.path;
     NSString *directory = source.stringByDeletingLastPathComponent;
     NSDictionary *identity = item.identity;
-    BOOL isDirectory = item.isDir;
     [self runBusy:WQLocalized(@"Duplicating…") failure:WQLocalized(@"Copying failed.")
              work:^BOOL(NSString **error, NSString **__unused note) {
         if (!identity || ![identity isEqualToDictionary:wq_item_identity(source)]) {
@@ -5540,11 +5585,9 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
         }
         // Reserve the original name even if it disappears after the identity check.
         NSMutableSet *claimed = [NSMutableSet setWithObject:source.lastPathComponent.lowercaseString];
-        NSString *name = wq_free_name_in(directory, source.lastPathComponent, claimed);
-        if (!name) { *error = WQLocalized(@"No free name in this folder"); return NO; }
-        NSString *destination = [directory stringByAppendingPathComponent:name];
-        return isDirectory ? wq_copy_tree_new(source, destination, nil, error)
-                           : wq_create_file_from(destination, source, error);
+        // Same rules as Copy: a SQLite database with pending rows isn't
+        // duplicated without them, and a -wal/-shm not on its own.
+        return wq_copy_batch(@[source], @[identity], directory, claimed, error) == 0;
     }];
 }
 
@@ -5595,51 +5638,76 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
         // An imported SQLite database goes in before its -wal/-shm, which are
         // skipped when it fails: a -wal on top of another database corrupts it.
         NSMutableDictionary<NSString *, NSString *> *failedSets = [NSMutableDictionary new];
-        // A database that got another name ("db 2.sqlite") takes its -wal/-shm
-        // along: under their own names they would sit beside the database
-        // that was already here, which then replays a foreign -wal.
-        NSMutableDictionary<NSString *, NSString *> *movedSets = [NSMutableDictionary new];
+        // The name each database went in under. Its -wal/-shm take that name
+        // ("db 2.sqlite-wal"): under their own names they would sit beside the
+        // database that was already here, which then replays a foreign -wal.
+        // A new name is chosen with its companion names free, so they fit.
+        NSMutableDictionary<NSString *, NSString *> *importedAs = [NSMutableDictionary new];
+        // Files of a set this import created, to take back if one of its
+        // companions fails: a database without its -wal lacks committed rows.
+        NSMutableDictionary<NSString *, NSMutableArray<NSArray *> *> *created = [NSMutableDictionary new];
+        NSUInteger withdrawn = 0;
         for (NSNumber *index in wq_sqlite_family_order(sources)) {
             NSString *source = sources[index.unsignedIntegerValue];
             NSString *e = nil;
-            NSString *existing = [dir stringByAppendingPathComponent:source.lastPathComponent];
             NSDictionary *expected = versions[source];
-            BOOL ok;
+            BOOL ok = NO, isNew = NO;
             NSString *name = source.lastPathComponent;
             NSString *set = wq_sqlite_family_base(name).lowercaseString;
+            BOOL companion = wq_sqlite_is_companion(name);
             if (failedSets[set]) {
                 e = wq_sqlite_family_skipped_text(failedSets[set]);
-                ok = NO;
-            } else if (WQSQLiteCompanionNameForMoved(name, set, movedSets[set])) {
-                name = WQSQLiteCompanionNameForMoved(name, set, movedSets[set]);
-                struct stat taken;
-                if ([claimed containsObject:name.lowercaseString] || wq_stat([dir stringByAppendingPathComponent:name], &taken)) {
-                    e = wq_sqlite_family_skipped_text(movedSets[set]);
-                    ok = NO;
+            } else if (companion && importedAs[set]) {
+                NSString *target = WQSQLiteCompanionNameForMoved(name, set, importedAs[set]) ?: name;
+                if ([target isEqualToString:name] && expected && ![claimed containsObject:name.lowercaseString]) {
+                    // The database was replaced under its own name, and so is this file.
+                    ok = wq_write_from_file_if_unchanged([dir stringByAppendingPathComponent:name], source, expected, &e);
+                    if (ok) replaced++;
                 } else {
-                    [claimed addObject:name.lowercaseString];
-                    ok = wq_create_file_from([dir stringByAppendingPathComponent:name], source, &e);
-                    if (ok) renamed++;
+                    struct stat taken;
+                    name = target;
+                    if (wq_stat([dir stringByAppendingPathComponent:name], &taken)) {
+                        e = wq_sqlite_family_skipped_text(importedAs[set]);
+                    } else {
+                        ok = wq_create_file_from([dir stringByAppendingPathComponent:name], source, &e);
+                        isNew = ok;
+                        if (ok && ![name isEqualToString:source.lastPathComponent]) renamed++;
+                    }
                 }
+                [claimed addObject:name.lowercaseString];
             } else if (expected && ![claimed containsObject:name.lowercaseString]) {
-                ok = wq_write_from_file_if_unchanged(existing, source, expected, &e);
+                ok = wq_write_from_file_if_unchanged([dir stringByAppendingPathComponent:name], source, expected, &e);
                 [claimed addObject:name.lowercaseString];
                 if (ok) replaced++;
+                if (ok && !companion) importedAs[set] = name;
             } else {
-                name = wq_free_name_in(dir, source.lastPathComponent, claimed);
+                name = companion ? wq_free_name_in(dir, source.lastPathComponent, claimed)
+                                 : wq_free_family_name_in(dir, source.lastPathComponent, claimed);
                 ok = name && wq_create_file_from([dir stringByAppendingPathComponent:name], source, &e);
-                if (ok && ![name isEqualToString:source.lastPathComponent]) {
-                    renamed++;
-                    if ([source.lastPathComponent.lowercaseString isEqualToString:set]) movedSets[set] = name;
-                }
+                isNew = ok;
+                if (ok && ![name isEqualToString:source.lastPathComponent]) renamed++;
+                if (ok && !companion) importedAs[set] = name;
+            }
+            if (isNew) {
+                NSString *path = [dir stringByAppendingPathComponent:name];
+                if (!created[set]) created[set] = [NSMutableArray new];
+                [created[set] addObject:@[path, wq_item_identity(path) ?: @{}]];
             }
             [NSFileManager.defaultManager removeItemAtPath:source error:nil];
-            if (ok) done++;
-            else {
-                if (!failedSets[set]) failedSets[set] = name;
-                if (!first) first = [NSString stringWithFormat:@"%@: %@", source.lastPathComponent, e ?: @"no free name"];
+            if (ok) { done++; continue; }
+            if (!failedSets[set]) failedSets[set] = name ?: source.lastPathComponent;
+            if (!first) first = [NSString stringWithFormat:@"%@: %@", source.lastPathComponent, e ?: @"no free name"];
+            // A companion failed after its database went in as a new file:
+            // take the set's new files back rather than leave a database
+            // that looks complete but lacks the rows in this file.
+            if (companion && created[set].count) {
+                for (NSArray *entry in created[set].reverseObjectEnumerator) {
+                    if (wq_withdraw_created(entry[0], [entry[1] count] ? entry[1] : nil)) { withdrawn++; done--; }
+                }
+                [created removeObjectForKey:set];
             }
         }
+        if (withdrawn) wq_log(@"import: %lu files of incomplete SQLite sets taken back", (unsigned long)withdrawn);
         wq_log(@"import: %lu of %lu files into %@ (%lu replaced, %lu renamed)", (unsigned long)done, (unsigned long)sources.count,
                dir, (unsigned long)replaced, (unsigned long)renamed);
         if (done < sources.count) {
@@ -5981,7 +6049,7 @@ static void wq_trace_navigation_bar(UINavigationController *nav, NSString *when)
 
 // Adds a Home button next to Back on screens two or more levels deep. Editors
 // guard Back, Home and the interactive edge swipe through WQUnsavedEditing.
-@interface WQNavigationController : UINavigationController <UINavigationControllerDelegate, UIGestureRecognizerDelegate>
+@interface WQNavigationController : UINavigationController <UINavigationControllerDelegate, UIGestureRecognizerDelegate, UIAdaptivePresentationControllerDelegate>
 - (void)goHome;
 - (BOOL)wq_isOtherTab;
 - (BOOL)wq_confirmLeavingEditorForHome;
@@ -6138,6 +6206,32 @@ static void wq_pass_through_edge_effects(UIView *root)
 // Each screen that has something to lose is brought to the front and asks,
 // from the top down; Home happens once none is left. A screen is asked once,
 // so one that still reports changes after "Discard" can't loop.
+// Presented as a sheet (Settings): swiping it down would close every screen
+// on it, an editor with unsaved changes or a save under way included.
+- (BOOL)presentationControllerShouldDismiss:(UIPresentationController *)presentationController
+{
+    return ![self wq_editorToAskBeforeHomeSkipping:nil];
+}
+
+- (void)presentationControllerDidAttemptToDismiss:(UIPresentationController *)presentationController
+{
+    [self wq_dismissSheetHavingAsked:[NSHashTable weakObjectsHashTable]];
+}
+
+- (void)wq_dismissSheetHavingAsked:(NSHashTable *)asked
+{
+    UIViewController<WQUnsavedEditing> *editor = [self wq_editorToAskBeforeHomeSkipping:asked];
+    if (!editor) { [self dismissViewControllerAnimated:YES completion:nil]; return; }
+    [asked addObject:editor];
+    __weak typeof(self) weakSelf = self;
+    void (^ask)(void) = ^{
+        [editor confirmLeaveThen:^{ [weakSelf wq_dismissSheetHavingAsked:asked]; }];
+    };
+    if (self.topViewController == editor) { ask(); return; }
+    [self popToViewController:editor animated:NO];
+    dispatch_async(dispatch_get_main_queue(), ask);
+}
+
 - (void)wq_goHomeHavingAsked:(NSHashTable *)asked
 {
     UIViewController<WQUnsavedEditing> *editor = [self wq_editorToAskBeforeHomeSkipping:asked];
@@ -7281,7 +7375,7 @@ static UIColor *WQCardShade(UIColor *color, CGFloat strength)
 
 // Flow's wave lines, for a w × h card (left to right; mirror for RTL).
 // The caller owns the returned path and releases it after assigning it to a layer.
-static CGPathRef WQFlowWavesPath(CGFloat w, CGFloat h)
+static CGPathRef WQCreateFlowWavesPath(CGFloat w, CGFloat h)
 {
     UIBezierPath *lines = [UIBezierPath bezierPath];
     for (NSInteger i = 0; i < 14; i++) {
@@ -7428,7 +7522,7 @@ static BOOL gWQTallHome;
     _waves.bounds = self.bounds;
     _waves.position = CGPointMake(w / 2, h / 2);
     _waves.transform = CATransform3DMakeScale(rtl ? -1 : 1, 1, 1);
-    CGPathRef path = WQFlowWavesPath(w, h);
+    CGPathRef path = WQCreateFlowWavesPath(w, h);
     _waves.path = path;
     CGPathRelease(path);
 }
@@ -7627,14 +7721,14 @@ static NSAttributedString *WQPrismButtonTitle(NSString *title)
         attributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12.0 weight:UIFontWeightSemibold]}];
 }
 
-// Who found the two ways in. Names and handles, so the line reads the
-// same in every language.
+// Who found the two ways in. Names and handles, so the line reads the same in
+// every language.
 static NSString *wq_credit_line(void)
 {
     return WQLocalized(@"Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm");
 }
 
-// The credit under the start screens: two people, so tapping it offers both.
+// The credit under the start screens: two people now, so tapping it offers both.
 static UIButton *wq_credit_button(UIButtonConfiguration *configuration)
 {
     UIButton *button = [UIButton buttonWithConfiguration:configuration primaryAction:nil];
@@ -7650,7 +7744,6 @@ static UIButton *wq_credit_button(UIButtonConfiguration *configuration)
     button.titleLabel.numberOfLines = 0;
     return button;
 }
-
 
 // Credits, shown as the last section of Settings in both designs: name,
 // what they did, and a link, like a special-thanks list.
@@ -7668,8 +7761,7 @@ static NSArray<NSArray<NSString *> *> *wq_credits(void)
              @[@"FrogTool", @"Simplified Chinese translation fix", @"character.book.closed", @"https://github.com/FrogTool"],
              @[@"kinboy56", @"Japanese localization", @"character.book.closed", @"https://github.com/kinboy56"],
              @[@"Mr3242-Scripter",
-               @"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization",
-               @"arrow.down.circle", @"https://github.com/Mr3242-Scripter"]];
+               @"30-language localization", @"character.book.closed", @"https://github.com/Mr3242-Scripter"]];
 }
 
 static void wq_configure_credit_row(UITableViewCell *cell, NSInteger row)
@@ -7718,8 +7810,6 @@ static UIView *WQPrismSectionHeaderView(NSString *title, NSString *detail)
 
 // Set once the startup check ran (in either design), so switching designs
 // doesn't run it again or reopen the last folder.
-static NSString *const kWQUpdateRepo = @"kolbicz/WQFiles";
-
 // Check for Updates, for both start screens: at most every 12 hours, one
 // request for the public source.json on GitHub (no data about the device is
 // sent). `show` runs on the main thread with a version newer than this one:
@@ -7739,10 +7829,16 @@ static void wq_check_for_update(void (^show)(NSString *version))
     // the banner would go on naming the one found last time.
     NSTimeInterval interval = knownNewer ? 5 * 60 : 12 * 3600;
     if ([last isKindOfClass:NSDate.class] && -last.timeIntervalSinceNow < interval) return;
+    // One request at a time: Home appearing again while one is out (or a
+    // failed one, which records no date) asks at most once a minute.
+    static CFAbsoluteTime lastAsked;
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    if (lastAsked && now - lastAsked < 60) return;
+    lastAsked = now;
     NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
     config.timeoutIntervalForRequest = 15;
     config.HTTPCookieStorage = nil;
-    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"https://raw.githubusercontent.com/%@/main/source.json", kWQUpdateRepo]];
+    NSURL *url = [NSURL URLWithString:@"https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json"];
     config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;   // never an answer kept from before
     config.URLCache = nil;
     NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
@@ -7793,7 +7889,7 @@ static NSString *wq_own_application_identifier(void)
 
 static void wq_open_update(UIViewController *host, UIView *source, NSString *version)
 {
-    NSURL *page = [NSURL URLWithString:[NSString stringWithFormat:@"https://github.com/%@/releases/latest", kWQUpdateRepo]];
+    NSURL *page = [NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"];
     NSString *appID = wq_own_application_identifier();
     BOOL tipa = [appID hasPrefix:@"WQFILES000."];
     NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"0123456789."];
@@ -7804,7 +7900,7 @@ static void wq_open_update(UIViewController *host, UIView *source, NSString *ver
         return;
     }
     NSURL *tipaURL = [NSURL URLWithString:[NSString stringWithFormat:
-        @"https://github.com/%@/releases/download/v%@/WQFiles-trollstore.tipa", kWQUpdateRepo, version]];
+        @"https://github.com/kolbicz/WQFiles/releases/download/v%@/WQFiles-trollstore.tipa", version]];
     BOOL trollStore = wq_bundle_path_for_id(@"com.opa334.TrollStore") != nil;
     BOOL lite = wq_bundle_path_for_id(@"com.opa334.TrollStoreLite") != nil;
     if (!trollStore || lite) {
@@ -8565,7 +8661,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         NSString *recovery = wq_recover_interrupted_restore();
         if (recovery) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                wq_alert(weakSelf, @"Restore recovery", recovery);
+                wq_alert_kept(weakSelf, @"Restore recovery", recovery);
             });
         }
         NSString *group = wq_app_group();   // resolves (and logs) the group off the main thread
@@ -8591,9 +8687,11 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     if (wq_startup_checked) {
         if (!_sawStartup) {   // built by a design switch: the banner is per screen
             _sawStartup = YES;
-            [self checkForUpdate];
             [self updateHealthUI];
         }
+        // Back on Home: check again (wq_check_for_update keeps it to every
+        // 12 hours), not only at launch, for an app left open for days.
+        [self checkForUpdate];
         _reopenFolder = nil;
         [NSUserDefaults.standardUserDefaults removeObjectForKey:kWQLastFolderPref];
         return;
@@ -8811,7 +8909,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         _heroWaves.bounds = bounds;
         _heroWaves.position = CGPointMake(CGRectGetMidX(bounds), CGRectGetMidY(bounds));
         _heroWaves.transform = CATransform3DMakeScale(rtl ? -1 : 1, 1, 1);
-        CGPathRef path = WQFlowWavesPath(CGRectGetWidth(bounds), CGRectGetHeight(bounds));
+        CGPathRef path = WQCreateFlowWavesPath(CGRectGetWidth(bounds), CGRectGetHeight(bounds));
         _heroWaves.path = path;
         CGPathRelease(path);
     }
@@ -9431,6 +9529,8 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         sheet.prefersGrabberVisible = YES;
         sheet.preferredCornerRadius = 32;
     }
+    // Asks before a swipe closes an editor with unsaved changes.
+    nav.presentationController.delegate = nav;
     [self presentViewController:nav animated:YES completion:nil];
 }
 
@@ -9707,7 +9807,7 @@ static void wq_choose_access_route(UIViewController *host, UIView *source, void 
                     if (ok) {
                         // Success is silent: the folder lists refreshing is
                         // confirmation enough. Only failures need an alert.
-                    } else if (essential && !wq_hotdog_has_carrier()) {
+                    } else if (essential && wq_hotdog_carrier_state() == WQHotdogCarrierMissing) {
                         wq_setup_hotdog_carrier(presenter, nil, done);
                     } else if (essential) {
                         wq_alert(presenter, @"hotd0g Can't Connect",
@@ -9768,8 +9868,13 @@ static void wq_configure_hotdog_carrier_row(UITableViewCell *cell)
     // No signature check here: hotd0g connected with development and
     // distribution signatures, with and without com.apple.developer.siri
     // (iPadOS 27.0.1), so only a real connection attempt can tell.
-    if (wq_hotdog_has_carrier()) v.secondaryText = WQLocalized(@"Ready");
-    else v.secondaryText = WQLocalized(@"Choose On My iPhone folder");
+    switch (wq_hotdog_carrier_state()) {
+        case WQHotdogCarrierReady: v.secondaryText = WQLocalized(@"Ready"); break;
+        // Mobile Documents has entries; whether one is a carrier only the
+        // full search tells (a grant, the Health check or Test Connection).
+        case WQHotdogCarrierUnchecked: v.secondaryText = WQLocalized(@"Not checked yet"); break;
+        case WQHotdogCarrierMissing: v.secondaryText = WQLocalized(@"Choose On My iPhone folder"); break;
+    }
     cell.contentConfiguration = v;
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     cell.selectionStyle = UITableViewCellSelectionStyleDefault;
@@ -10058,11 +10163,11 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         [self.navigationController pushViewController:wq_theme_settings_controller() animated:YES];
         return;
     }
-    if (indexPath.section == 0) return;
     if (indexPath.section == 3) {
         wq_open_credit(indexPath.row);
         return;
     }
+    if (indexPath.section == 0) return;
     if (indexPath.section == 2) {
         __weak typeof(self) weakSelf = self;
         if (indexPath.row == 0) {
@@ -10349,7 +10454,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         NSString *recovery = wq_recover_interrupted_restore();
         if (recovery) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                wq_alert(self, @"Restore recovery", recovery);
+                wq_alert_kept(self, @"Restore recovery", recovery);
             });
         }
         (void)wq_app_group();   // resolves (and logs) the group off the main thread
@@ -10374,10 +10479,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     [super viewDidAppear:animated];
     [self presentPendingHealthFailure];
     if (wq_startup_checked) {
-        if (!_sawStartup) {   // built by a design switch: the banner is per screen
-            _sawStartup = YES;
-            [self checkForUpdate];
-        }
+        _sawStartup = YES;
+        // Back on Home: check again (wq_check_for_update keeps it to every
+        // 12 hours), not only at launch, for an app left open for days.
+        [self checkForUpdate];
         // Back on the start screen: nothing to reopen next time.
         _reopenFolder = nil;
         [NSUserDefaults.standardUserDefaults removeObjectForKey:kWQLastFolderPref];
@@ -10726,6 +10831,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (indexPath.section == 4) {
+        wq_open_credit(indexPath.row);
+        return;
+    }
     if (indexPath.section == 2 && indexPath.row == 3) {
         [self.navigationController pushViewController:[WQLanguageViewController new] animated:YES];
         return;
@@ -10733,10 +10842,6 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     if (indexPath.section == 2 && indexPath.row == 7) {
         __weak UITableView *table = tableView;
         wq_edit_sharing_password(self, ^{ [table reloadRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone]; });
-        return;
-    }
-    if (indexPath.section == 4) {
-        wq_open_credit(indexPath.row);
         return;
     }
     if (indexPath.section == 3) {

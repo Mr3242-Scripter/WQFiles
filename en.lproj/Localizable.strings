@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (line %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them.";
 "This folder changed while it was being read. Reload the page." = "This folder changed while it was being read. Reload the page.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu unreadable items left out)";
 "Replace Existing Files" = "Replace Existing Files";
 "Replace Existing Files is off. Reload the page." = "Replace Existing Files is off. Reload the page.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Exclude";
 "Include" = "Include";
 "Hide in Apps and the Cache Cleaner" = "Hide in Apps and the Cache Cleaner";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Automatic";
 "hotd0g Local Setup" = "hotd0g Local Setup";
 "Ready" = "Ready";
+"Not checked yet" = "Not checked yet";
 "Choose On My iPhone folder" = "Choose On My iPhone folder";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log.";
 "Access Route" = "Access Route";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "worse_query sandbox escape";
 "hotd0g sandbox escape" = "hotd0g sandbox escape";
 "Container enumeration with fsgetpath" = "Container enumeration with fsgetpath";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization";
+"30-language localization" = "30-language localization";
 "Simplified Chinese localization and shared localization helper" = "Simplified Chinese localization and shared localization helper";
 "Korean localization" = "Korean localization";
 "Russian localization" = "Russian localization";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Install with TrollStore";
 "Download in Browser" = "Download in Browser";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups.";
+"(The first %@ of %@ are shown.)" = "(The first %@ of %@ are shown.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Only the start of this value is shown. Show all of it? Very long text can take a moment to appear.";
+"Show Whole Value" = "Show Whole Value";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "The value could not be read. It may have changed; go back and open the row again.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link or special file is not in the ZIP; a ZIP can't hold it.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu links or special files are not in the ZIP; a ZIP can't hold them.";
+"%@ (%lu items left out)" = "%@ (%lu items left out)";
+"The property list was too large to pass to the script whole; it saw part of it." = "The property list was too large to pass to the script whole; it saw part of it.";

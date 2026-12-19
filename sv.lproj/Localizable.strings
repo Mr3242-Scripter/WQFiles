@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rad %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Inte ändrad: %@ innehåller ändringar i samma SQLite-databas som ännu inte finns i %@. Flyttas eller byter bara en av dess filer namn går de förlorade.";
 "This folder changed while it was being read. Reload the page." = "Den här mappen ändrades medan den lästes. Läs in sidan igen.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu oläsbara objekt utelämnade)";
 "Replace Existing Files" = "Ersätt befintliga filer";
 "Replace Existing Files is off. Reload the page." = "”Ersätt befintliga filer” är av. Läs in sidan igen.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Släpp filer här eller använd ”Ladda upp filer”. En fil med samma namn ersätts; den gamla sparas i ”Filsäkerhetskopior” på enheten.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Uteslut";
 "Include" = "Inkludera";
 "Hide in Apps and the Cache Cleaner" = "Dölj i Appar och Cache-rensare";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Uteslutna appar visas inte i Appar eller Cache-rensare och rensas därför aldrig. Tryck på en app eller svep på den för att inkludera den igen.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Undantagna appar visas varken i Appar eller Cacherensaren, och ”Töm alla appars cacheminnen” i Genvägar hoppar över dem. ”Rensa appcacher” rensar fortfarande en app du anger. Tryck på en app eller svep över den för att ta med den igen.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Inga uteslutna appar. Om du vill hålla en app utanför Appar och Cache-rensare håller du fingret på den där och väljer Uteslut.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Automatiskt";
 "hotd0g Local Setup" = "Lokal konfiguration av hotd0g";
 "Ready" = "Klar";
+"Not checked yet" = "Inte kontrollerat än";
 "Choose On My iPhone folder" = "Välj mapp på På min iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g svarade inte i tid. Tjänsten för Siri-genvägar kan vara långsam eller ha hängt sig: starta om enheten (eller, om den är jailbruten, avsluta siriactionsd) och försök igen; se loggen.";
 "Access Route" = "Åtkomstväg";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "worse_query sandbox-flykt";
 "hotd0g sandbox escape" = "hotd0g sandbox-flykt";
 "Container enumeration with fsgetpath" = "Uppräkning av containrar med fsgetpath";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalisering till 30 språk, uppdateringsflik, SideStore/LiveContainer-uppdateringsflöde, bygg- och releasearbetsflöde och dess lokalisering";
+"30-language localization" = "Lokalisering till 30 språk";
 "Simplified Chinese localization and shared localization helper" = "Lokalisering till förenklad kinesiska och delad lokaliseringshjälp";
 "Korean localization" = "Koreansk lokalisering";
 "Russian localization" = "Rysk lokalisering";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Installera med TrollStore";
 "Download in Browser" = "Hämta i webbläsaren";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "”Installera med TrollStore” kräver att URL-schema är påslaget i TrollStores inställningar; annars öppnar iOS appen Förstoringsglas. ”Hämta i webbläsaren” sparar .tipa-filen för att öppna i TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Inte kopierad: %@ innehåller ändringar i samma SQLite-databas som ännu inte finns i %@, så en kopia skulle sakna dem. Försök igen när appen har sparat dem, oftast när den stängs.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Inte kopierad: %@ hör till SQLite-databasen %@ och kopieras bara tillsammans med den.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "En avbruten återställning hittades, men dess återställningslogg kan inte läsas. Den har lagts åt sidan så att nya återställningar fungerar igen. Data från före återställningen finns kvar i Säkerhetskopior.";
+"(The first %@ of %@ are shown.)" = "(De första %@ av %@ visas.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Bara början av detta värde visas. Exportera resultatet eller välj en kortare del med SQL för att se allt, till exempel substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Bara början av detta värde visas. Visa allt? Mycket lång text kan ta en stund att visa.";
+"Show Whole Value" = "Visa hela värdet";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Detta värde är för stort för att visas här. Exportera tabellen eller välj en kortare del med SQL, till exempel substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Värdet kunde inte läsas. Det kan ha ändrats; gå tillbaka och öppna raden igen.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 länk eller specialfil finns inte i ZIP-filen; en ZIP kan inte innehålla den.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu länkar eller specialfiler finns inte i ZIP-filen; en ZIP kan inte innehålla dem.";
+"%@ (%lu items left out)" = "%@ (%lu objekt utelämnade)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Egenskapslistan var för stor för att lämnas hel till skriptet; det såg bara en del av den.";

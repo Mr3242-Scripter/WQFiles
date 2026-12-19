@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rida %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ei muudetud: %@ sisaldab sama SQLite’i andmebaasi muudatusi, mis pole veel failis %@. Ainult ühe selle faili teisaldamine või ümbernimetamine kaotaks need.";
 "This folder changed while it was being read. Reload the page." = "See kaust muutus lugemise ajal. Laadi leht uuesti.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu loetamatut üksust jäeti välja)";
 "Replace Existing Files" = "Asenda olemasolevad failid";
 "Replace Existing Files is off. Reload the page." = "„Asenda olemasolevad failid“ on välja lülitatud. Laadi leht uuesti.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Lohista failid siia või kasuta nuppu „Laadi failid üles“. Sama nimega fail asendatakse; vana jääb seadmes alles kausta „Failide varukoopiad“.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Välista";
 "Include" = "Kaasa";
 "Hide in Apps and the Cache Cleaner" = "Peida Rakendustes ja Vahemälu puhastajas";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Välistatud rakendusi ei näidata Rakendustes ega Vahemälu puhastajas, seega neid ei puhastata kunagi. Rakenduse uuesti kaasamiseks puuduta seda või libista sellel.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Välistatud rakendusi ei kuvata rakendustes ega vahemälu puhastajas ning otseteede „Tühjenda kõigi rakenduste vahemälud“ jätab need vahele. „Tühjenda rakenduse vahemälud“ puhastab endiselt rakenduse, mille nimetad. Puuduta rakendust või libista sellel, et see uuesti kaasata.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Välistatud rakendusi pole. Rakenduse jätmiseks Rakendustest ja Vahemälu puhastajast välja hoia sellel sõrme ja vali Välista.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Automaatne";
 "hotd0g Local Setup" = "hotd0g kohalik seadistus";
 "Ready" = "Valmis";
+"Not checked yet" = "Veel kontrollimata";
 "Choose On My iPhone folder" = "Vali kaust asukohas „Minu iPhone'is”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ei vastanud õigeaegselt. Siri Shortcuts teenus võib olla aeglane või kinni jäänud: taaskäivitage seade (või jailbreak'itud seadmes sulgege siriactionsd) ja proovige uuesti; vaadake logi.";
 "Access Route" = "Juurdepääsutee";
@@ -1365,7 +1365,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Kandja on salvestatud, kuid hotd0g ei suutnud kausta loetleda: %@\n\nÜksikasju vt Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g kohalik seadistus: iOS 18 ja iOS 27 puhul vajab hotd0g FileProvider-i järjehoidjat; iOS 16/17 ei vaja seda. Kui iCloud Drive on väljas, valige üks kord kaust jaotises On My iPhone; valitud kausta ei loeta. Seal, kus worse_query juba töötab, on see valikuline — ainult hotd0g kiirema otseloenduse jaoks. iOS 18 ja parandatud iOS 27.3 puhul loendab WQ Files rakenduste kaustu hotd0g kaudu, mitte ei skaneeri kõiki faile.";
 "%@. The previous data was put back.%@" = "%@. Eelmised andmed taastati.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ja ka eelmiste andmete taastamine ebaõnnestus (%@). Need on varukoopias %@; vt Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ja ka eelmiste andmete taastamine ebaõnnestus (%@). Need on varukoopias %@; vt Logi.%@";
 "%@ Some selected backups may still exist." = "%@ Mõned valitud varukoopiad võivad veel alles olla.";
 "Cannot inspect the backup manifest (errno %d)" = "Varukoopia manifesti ei saa kontrollida (errno %d)";
 "%@ is not a directory" = "%@ ei ole kaust";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "worse_query liivakastist põgenemine";
 "hotd0g sandbox escape" = "hotd0g liivakastist põgenemine";
 "Container enumeration with fsgetpath" = "Konteinerite loendamine fsgetpath abil";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokaliseerimine 30 keelde, uuendaja vahekaart, SideStore/LiveContainer uuendusvoog, ehitus- ja väljalaske töövoog ning selle lokaliseerimine";
+"30-language localization" = "Lokaliseerimine 30 keelde";
 "Simplified Chinese localization and shared localization helper" = "Lihtsustatud hiina lokaliseerimine ja jagatud lokaliseerimisabiline";
 "Korean localization" = "Korea lokaliseerimine";
 "Russian localization" = "Vene lokaliseerimine";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Paigalda TrollStore’iga";
 "Download in Browser" = "Laadi alla brauseris";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Paigalda TrollStore’iga“ vajab TrollStore’i seadetes sisse lülitatud URL-skeemi; muidu avab iOS rakenduse Luup. „Laadi alla brauseris“ salvestab .tipa faili TrollStore’is avamiseks.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ei kopeeritud: %@ sisaldab sama SQLite’i andmebaasi muudatusi, mida %@ veel ei sisalda, seega koopiast need puuduksid. Proovi uuesti, kui rakendus on need salvestanud, tavaliselt pärast sulgemist.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ei kopeeritud: %@ kuulub SQLite’i andmebaasi %@ juurde ja kopeeritakse ainult koos sellega.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Leiti katkenud taastamine, kuid selle taastelogi ei saa lugeda. See pandi kõrvale, et uued taastamised taas töötaksid. Enne seda taastamist olnud andmed on alles varukoopiates.";
+"(The first %@ of %@ are shown.)" = "(Kuvatakse esimesed %@ / %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Sellest väärtusest kuvatakse ainult algus. Kogu väärtuse nägemiseks ekspordi tulemus või vali SQL-iga lühem osa, näiteks substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Sellest väärtusest kuvatakse ainult algus. Kas kuvada kogu väärtus? Väga pika teksti kuvamine võib võtta hetke.";
+"Show Whole Value" = "Kuva kogu väärtus";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "See väärtus on siin kuvamiseks liiga suur. Ekspordi tabel või vali SQL-iga lühem osa, näiteks substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Väärtust ei saanud lugeda. See võis muutuda; mine tagasi ja ava rida uuesti.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link või erifail pole ZIP-is; ZIP ei saa seda sisaldada.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linki või erifaili pole ZIP-is; ZIP ei saa neid sisaldada.";
+"%@ (%lu items left out)" = "%@ (%lu üksust välja jäetud)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Atribuudiloend oli skriptile tervikuna andmiseks liiga suur; skript nägi sellest ainult osa.";

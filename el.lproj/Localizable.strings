@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (γραμμή %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Δεν άλλαξε: το %@ περιέχει αλλαγές της ίδιας βάσης δεδομένων SQLite που δεν είναι ακόμη στο %@. Η μετακίνηση ή μετονομασία μόνο ενός από τα αρχεία της θα τις χάσει.";
 "This folder changed while it was being read. Reload the page." = "Αυτός ο φάκελος άλλαξε ενώ διαβαζόταν. Φορτώστε ξανά τη σελίδα.";
-"%@ (%lu unreadable items left out)" = "%@ (παραλείφθηκαν %lu μη αναγνώσιμα στοιχεία)";
 "Replace Existing Files" = "Αντικατάσταση υπαρχόντων αρχείων";
 "Replace Existing Files is off. Reload the page." = "Η επιλογή «Αντικατάσταση υπαρχόντων αρχείων» είναι ανενεργή. Φορτώστε ξανά τη σελίδα.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Αποθέστε αρχεία εδώ ή χρησιμοποιήστε το «Μεταφόρτωση αρχείων». Ένα αρχείο με το ίδιο όνομα αντικαθίσταται· το παλιό διατηρείται στα «Αντίγραφα ασφαλείας αρχείων» στη συσκευή.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Εξαίρεση";
 "Include" = "Συμπερίληψη";
 "Hide in Apps and the Cache Cleaner" = "Απόκρυψη στις Εφαρμογές και στην Εκκαθάριση cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Οι εξαιρεμένες εφαρμογές δεν εμφανίζονται στις Εφαρμογές ούτε στην Εκκαθάριση cache, οπότε δεν καθαρίζονται ποτέ. Αγγίξτε μια εφαρμογή ή σαρώστε την για να τη συμπεριλάβετε ξανά.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Οι εξαιρεμένες εφαρμογές δεν εμφανίζονται στις Εφαρμογές ούτε στον Καθαρισμό cache, και το «Εκκαθάριση cache όλων των εφαρμογών» στις Συντομεύσεις τις παραλείπει. Το «Εκκαθάριση προσωρινής μνήμης εφαρμογής» εξακολουθεί να καθαρίζει μια εφαρμογή που ορίζετε. Πατήστε μια εφαρμογή ή σαρώστε πάνω της για να τη συμπεριλάβετε ξανά.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Δεν υπάρχουν εξαιρεμένες εφαρμογές. Για να αφήσετε μια εφαρμογή εκτός Εφαρμογών και Εκκαθάρισης cache, αγγίξτε την παρατεταμένα εκεί και επιλέξτε Εξαίρεση.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Αυτόματα";
 "hotd0g Local Setup" = "Τοπική ρύθμιση hotd0g";
 "Ready" = "Έτοιμο";
+"Not checked yet" = "Δεν ελέγχθηκε ακόμη";
 "Choose On My iPhone folder" = "Επιλογή φακέλου στο «Στο iPhone μου»";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "Το hotd0g δεν απάντησε εγκαίρως. Η υπηρεσία Συντομεύσεις Siri μπορεί να είναι αργή ή κολλημένη: επανεκκινήστε τη συσκευή (ή, με jailbreak, τερματίστε το siriactionsd) και δοκιμάστε ξανά· δείτε το Αρχείο καταγραφής.";
 "Access Route" = "Οδός πρόσβασης";
@@ -1365,7 +1365,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Ο φορέας αποθηκεύτηκε, αλλά το hotd0g δεν μπόρεσε να εμφανίσει έναν φάκελο: %@\n\nΔείτε το Log για λεπτομέρειες.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Τοπική ρύθμιση hotd0g: στο iOS 18 και στο iOS 27, το hotd0g χρειάζεται σελιδοδείκτη FileProvider· τα iOS 16/17 δεν χρειάζονται κανέναν. Με το iCloud Drive απενεργοποιημένο, επιλέξτε μία φορά έναν φάκελο στην On My iPhone· ο επιλεγμένος φάκελος δεν διαβάζεται. Όπου το worse_query λειτουργεί ήδη, αυτό είναι προαιρετικό — μόνο για την ταχύτερη άμεση λίστα του hotd0g. Στο iOS 18 και στο επιδιορθωμένο iOS 27.3, το WQ Files εμφανίζει τους φακέλους εφαρμογών μέσω του hotd0g αντί να σαρώνει όλα τα αρχεία.";
 "%@. The previous data was put back.%@" = "%@. Τα προηγούμενα δεδομένα επαναφέρθηκαν.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, και η επαναφορά των προηγούμενων δεδομένων απέτυχε επίσης (%@). Βρίσκονται στο αντίγραφο ασφαλείας %@· δείτε το Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, και η επαναφορά των προηγούμενων δεδομένων απέτυχε επίσης (%@). Βρίσκονται στο αντίγραφο ασφαλείας %@· δείτε το Αρχείο καταγραφής.%@";
 "%@ Some selected backups may still exist." = "%@ Ορισμένα επιλεγμένα αντίγραφα ασφαλείας μπορεί να υπάρχουν ακόμη.";
 "Cannot inspect the backup manifest (errno %d)" = "Δεν είναι δυνατή η επιθεώρηση του manifest του αντιγράφου ασφαλείας (errno %d)";
 "%@ is not a directory" = "Το %@ δεν είναι φάκελος";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "Διαφυγή sandbox worse_query";
 "hotd0g sandbox escape" = "Διαφυγή sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Απαρίθμηση κοντέινερ με fsgetpath";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Τοπικοποίηση σε 30 γλώσσες, καρτέλα ενημέρωσης, ροή ενημέρωσης SideStore/LiveContainer, ροή εργασίας δημιουργίας και κυκλοφορίας και η τοπικοποίησή της";
+"30-language localization" = "Τοπικοποίηση σε 30 γλώσσες";
 "Simplified Chinese localization and shared localization helper" = "Τοπική προσαρμογή στα απλοποιημένα κινεζικά και κοινός βοηθός τοπικής προσαρμογής";
 "Korean localization" = "Τοπική προσαρμογή στα κορεατικά";
 "Russian localization" = "Τοπική προσαρμογή στα ρωσικά";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Εγκατάσταση με TrollStore";
 "Download in Browser" = "Λήψη στο πρόγραμμα περιήγησης";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Η «Εγκατάσταση με TrollStore» απαιτεί ενεργό σχήμα URL στις ρυθμίσεις του TrollStore· αλλιώς το iOS ανοίγει την εφαρμογή Μεγεθυντικός φακός. Η «Λήψη στο πρόγραμμα περιήγησης» αποθηκεύει το .tipa για άνοιγμα στο TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Δεν αντιγράφηκε: το %@ περιέχει αλλαγές της ίδιας βάσης SQLite που δεν είναι ακόμα στο %@, οπότε ένα αντίγραφο δεν θα τις είχε. Δοκιμάστε ξανά όταν η εφαρμογή τις αποθηκεύσει, συνήθως αφού κλείσει.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Δεν αντιγράφηκε: το %@ ανήκει στη βάση SQLite %@ και αντιγράφεται μόνο μαζί της.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Βρέθηκε μια διακοπείσα επαναφορά, αλλά το ημερολόγιο ανάκτησής της δεν διαβάζεται. Τέθηκε στην άκρη, ώστε οι νέες επαναφορές να λειτουργούν ξανά. Τα δεδομένα από πριν από εκείνη την επαναφορά διατηρούνται στα Αντίγραφα ασφαλείας.";
+"(The first %@ of %@ are shown.)" = "(Εμφανίζονται τα πρώτα %@ από %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Εμφανίζεται μόνο η αρχή αυτής της τιμής. Για να τη δείτε ολόκληρη, εξαγάγετε το αποτέλεσμα ή επιλέξτε ένα μικρότερο μέρος με SQL, π.χ. substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Εμφανίζεται μόνο η αρχή αυτής της τιμής. Να εμφανιστεί ολόκληρη; Ένα πολύ μεγάλο κείμενο μπορεί να αργήσει να εμφανιστεί.";
+"Show Whole Value" = "Εμφάνιση ολόκληρης τιμής";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Αυτή η τιμή είναι πολύ μεγάλη για να εμφανιστεί εδώ. Εξαγάγετε τον πίνακα ή επιλέξτε ένα μικρότερο μέρος με SQL, π.χ. substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Δεν ήταν δυνατή η ανάγνωση της τιμής. Ίσως άλλαξε· επιστρέψτε και ανοίξτε ξανά τη γραμμή.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 σύνδεσμος ή ειδικό αρχείο δεν είναι στο ZIP· ένα ZIP δεν μπορεί να το περιέχει.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu σύνδεσμοι ή ειδικά αρχεία δεν είναι στο ZIP· ένα ZIP δεν μπορεί να τα περιέχει.";
+"%@ (%lu items left out)" = "%@ (παραλείφθηκαν %lu στοιχεία)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Η λίστα ιδιοτήτων ήταν πολύ μεγάλη για να δοθεί ολόκληρη στο σενάριο· είδε μόνο ένα μέρος της.";

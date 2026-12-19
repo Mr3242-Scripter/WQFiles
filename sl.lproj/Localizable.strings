@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (vrstica %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ni spremenjeno: %@ vsebuje spremembe iste zbirke podatkov SQLite, ki še niso v %@. Če premaknete ali preimenujete samo eno njeno datoteko, se izgubijo.";
 "This folder changed while it was being read. Reload the page." = "Ta mapa se je med branjem spremenila. Znova naložite stran.";
-"%@ (%lu unreadable items left out)" = "%@ (izpuščeni neberljivi elementi: %lu)";
 "Replace Existing Files" = "Zamenjaj obstoječe datoteke";
 "Replace Existing Files is off. Reload the page." = "»Zamenjaj obstoječe datoteke« je izklopljeno. Znova naložite stran.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Spustite datoteke sem ali uporabite »Naloži datoteke«. Datoteka z enakim imenom se zamenja; stara ostane v »Varnostne kopije datotek« v napravi.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Izključi";
 "Include" = "Vključi";
 "Hide in Apps and the Cache Cleaner" = "Skrij v Aplikacijah in Čistilcu predpomnilnika";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Izključene aplikacije se ne prikažejo v Aplikacijah ali Čistilcu predpomnilnika, zato se nikoli ne očistijo. Tapnite aplikacijo ali podrsajte po njej, da jo znova vključite.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Izključene aplikacije se ne prikažejo v Aplikacijah ne v Čistilniku predpomnilnika, »Počisti predpomnilnike vseh aplikacij« v Bližnjicah pa jih preskoči. »Počisti predpomnilnik aplikacije« še vedno počisti aplikacijo, ki jo navedete. Tapnite aplikacijo ali podrsajte po njej, da jo spet vključite.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ni izključenih aplikacij. Če želite aplikacijo izpustiti iz Aplikacij in Čistilca predpomnilnika, jo tam pridržite in izberite Izključi.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Samodejno";
 "hotd0g Local Setup" = "Lokalna nastavitev hotd0g";
 "Ready" = "Pripravljeno";
+"Not checked yet" = "Še ni preverjeno";
 "Choose On My iPhone folder" = "Izberi mapo v »V mojem iPhonu«";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g se ni pravočasno odzval. Storitev Siri Shortcuts je morda počasna ali zataknjena: znova zaženite napravo (ali z jailbreakom zaustavite siriactionsd) in poskusite znova; oglejte si dnevnik.";
 "Access Route" = "Pot dostopa";
@@ -1365,7 +1365,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nosilec je shranjen, vendar hotd0g ni mogel našteti mape: %@\n\nPodrobnosti so v Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokalna nastavitev hotd0g: v iOS 18 in iOS 27 hotd0g potrebuje zaznamek FileProvider; iOS 16/17 ne potrebujeta nobenega. Ko je iCloud Drive izklopljen, enkrat izberite mapo v On My iPhone; izbrana mapa se ne bere. Kjer worse_query že deluje, je to neobvezno — le za hitrejši neposredni seznam hotd0g. V iOS 18 in v popravljenem iOS 27.3 WQ Files našteva mape aplikacij prek hotd0g, namesto da bi pregledal vse datoteke.";
 "%@. The previous data was put back.%@" = "%@. Prejšnji podatki so bili povrnjeni.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ in tudi povrnitev prejšnjih podatkov ni uspela (%@). Ti so v varnostni kopiji %@; glejte Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ in tudi povrnitev prejšnjih podatkov ni uspela (%@). Ti so v varnostni kopiji %@; glejte Dnevnik.%@";
 "%@ Some selected backups may still exist." = "%@ Nekatere izbrane varnostne kopije morda še obstajajo.";
 "Cannot inspect the backup manifest (errno %d)" = "Ni mogoče pregledati manifesta varnostne kopije (errno %d)";
 "%@ is not a directory" = "%@ ni mapa";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "Pobeg iz peskovnika worse_query";
 "hotd0g sandbox escape" = "Pobeg iz peskovnika hotd0g";
 "Container enumeration with fsgetpath" = "Naštevanje vsebnikov s fsgetpath";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalizacija za 30 jezikov, zavihek Posodabljalnik, potek posodobitve SideStore/LiveContainer, potek dela za gradnjo in izdajo ter njegova lokalizacija";
+"30-language localization" = "Lokalizacija za 30 jezikov";
 "Simplified Chinese localization and shared localization helper" = "Lokalizacija v poenostavljeno kitajščino in skupni pomočnik za lokalizacijo";
 "Korean localization" = "Korejska lokalizacija";
 "Russian localization" = "Ruska lokalizacija";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Namesti s TrollStore";
 "Download in Browser" = "Prenesi v brskalniku";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "»Namesti s TrollStore« zahteva vklopljeno shemo URL v nastavitvah TrollStore; sicer iOS odpre aplikacijo Povečevalno steklo. »Prenesi v brskalniku« shrani datoteko .tipa za odpiranje v TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ni kopirano: %@ vsebuje spremembe iste zbirke podatkov SQLite, ki še niso v %@, zato bi jih v kopiji manjkalo. Poskusite znova, ko jih aplikacija shrani, običajno po zaprtju.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ni kopirano: %@ spada k zbirki podatkov SQLite %@ in se kopira le skupaj z njo.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Najdena je bila prekinjena obnovitev, vendar njenega dnevnika obnovitve ni mogoče prebrati. Odložen je bil na stran, da nove obnovitve spet delujejo. Podatki izpred te obnovitve ostanejo v Varnostnih kopijah.";
+"(The first %@ of %@ are shown.)" = "(Prikazanih je prvih %@ od %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Prikazan je le začetek te vrednosti. Če jo želite videti v celoti, izvozite rezultat ali s SQL izberite krajši del, na primer substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Prikazan je le začetek te vrednosti. Želite prikazati vse? Zelo dolgo besedilo se lahko prikaže z zamikom.";
+"Show Whole Value" = "Prikaži celotno vrednost";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ta vrednost je prevelika za prikaz tukaj. Izvozite tabelo ali s SQL izberite krajši del, na primer substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Vrednosti ni bilo mogoče prebrati. Morda se je spremenila; vrnite se in znova odprite vrstico.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 povezava ali posebna datoteka ni v ZIP-u; ZIP je ne more vsebovati.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu povezav ali posebnih datotek ni v ZIP-u; ZIP jih ne more vsebovati.";
+"%@ (%lu items left out)" = "%@ (izpuščenih elementov: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Seznam lastnosti je bil prevelik, da bi ga skripti predali v celoti; videla je le del.";

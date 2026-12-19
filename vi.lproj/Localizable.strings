@@ -1070,7 +1070,7 @@
 "Empty Folder" = "Thư mục trống";
 "There are no files or folders in here." = "Không có tệp hay thư mục nào ở đây.";
 "Empty" = "Trống";
-"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Không mở được thư mục nào trong %lu thư mục ứng dụng đã kiểm tra, kể cả sau khi sửa bộ nhớ đệm truy cập. Một ứng dụng khác dùng chung App Group với WQ Files (ví dụ trong LiveContainer) có thể gây cản trở: hãy đóng nó, rồi chạm Đặt lại Bộ nhớ Đệm Truy cập và Thử lại. Nếu vẫn vậy, hãy gửi Log.";
+"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Không mở được thư mục nào trong %lu thư mục ứng dụng đã kiểm tra, kể cả sau khi sửa bộ nhớ đệm truy cập. Một ứng dụng khác dùng chung App Group với WQ Files (ví dụ trong LiveContainer) có thể gây cản trở: hãy đóng nó, rồi chạm Đặt lại Bộ nhớ Đệm Truy cập và Thử lại. Nếu vẫn vậy, hãy gửi Nhật ký.";
 "Invert Selection" = "Đảo ngược lựa chọn";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ không phải là tệp thông thường, nên cơ sở dữ liệu được khôi phục có thể mở dữ liệu khác. Hãy xóa nó và khôi phục lại.";
 "%@ could not be reset: %@" = "Không thể đặt lại %@: %@";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (dòng %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Không thay đổi: %@ chứa các thay đổi của cùng cơ sở dữ liệu SQLite chưa có trong %@. Di chuyển hoặc đổi tên chỉ một tệp của nó sẽ làm mất chúng.";
 "This folder changed while it was being read. Reload the page." = "Thư mục này đã thay đổi trong khi đang đọc. Hãy tải lại trang.";
-"%@ (%lu unreadable items left out)" = "%@ (đã bỏ qua %lu mục không đọc được)";
 "Replace Existing Files" = "Thay thế tệp hiện có";
 "Replace Existing Files is off. Reload the page." = "“Thay thế tệp hiện có” đang tắt. Hãy tải lại trang.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Thả tệp vào đây hoặc dùng “Tải tệp lên”. Tệp cùng tên sẽ được thay thế; tệp cũ được giữ trong “Bản sao lưu Tệp” trên thiết bị.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Loại trừ";
 "Include" = "Bao gồm";
 "Hide in Apps and the Cache Cleaner" = "Ẩn trong Ứng dụng và Dọn dẹp Bộ đệm";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Ứng dụng bị loại trừ không xuất hiện trong Ứng dụng hay Dọn dẹp Bộ đệm, nên không bao giờ bị dọn dẹp. Chạm vào một ứng dụng hoặc vuốt trên nó để bao gồm lại.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Các ứng dụng bị loại trừ không xuất hiện trong Ứng dụng hay Trình dọn bộ nhớ đệm, và “Dọn bộ nhớ đệm của mọi ứng dụng” trong Phím tắt sẽ bỏ qua chúng. “Dọn bộ nhớ đệm của ứng dụng” vẫn dọn một ứng dụng bạn chỉ định. Chạm vào ứng dụng hoặc vuốt trên nó để bao gồm lại.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Không có ứng dụng bị loại trừ. Để loại một ứng dụng khỏi Ứng dụng và Dọn dẹp Bộ đệm, hãy chạm và giữ ứng dụng đó rồi chọn Loại trừ.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Tự động";
 "hotd0g Local Setup" = "Thiết lập cục bộ hotd0g";
 "Ready" = "Sẵn sàng";
+"Not checked yet" = "Chưa kiểm tra";
 "Choose On My iPhone folder" = "Chọn thư mục Trên iPhone của tôi";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g không phản hồi kịp. Dịch vụ Phím tắt Siri có thể chậm hoặc bị treo: hãy khởi động lại thiết bị (hoặc, nếu đã jailbreak, dừng siriactionsd) rồi thử lại; xem Nhật ký.";
 "Access Route" = "Cách truy cập";
@@ -1365,7 +1365,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Carrier đã được lưu, nhưng hotd0g không thể liệt kê thư mục: %@\n\nXem Log để biết chi tiết.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Thiết lập cục bộ hotd0g: trên iOS 18 và iOS 27, hotd0g cần bookmark FileProvider; iOS 16/17 không cần. Khi iCloud Drive tắt, hãy chọn một thư mục trong On My iPhone một lần; thư mục đã chọn không bị đọc. Ở nơi worse_query đã hoạt động, việc này là tùy chọn — chỉ để hotd0g liệt kê trực tiếp nhanh hơn. Trên iOS 18 và iOS 27.3 đã vá, WQ Files liệt kê các thư mục ứng dụng qua hotd0g thay vì quét mọi tệp.";
 "%@. The previous data was put back.%@" = "%@. Dữ liệu trước đó đã được khôi phục.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, và việc khôi phục dữ liệu trước đó cũng thất bại (%@). Dữ liệu nằm trong bản sao lưu %@; xem Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, và việc khôi phục dữ liệu trước đó cũng thất bại (%@). Dữ liệu nằm trong bản sao lưu %@; xem Nhật ký.%@";
 "%@ Some selected backups may still exist." = "%@ Một số bản sao lưu đã chọn có thể vẫn còn tồn tại.";
 "Cannot inspect the backup manifest (errno %d)" = "Không thể kiểm tra manifest sao lưu (errno %d)";
 "%@ is not a directory" = "%@ không phải là thư mục";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "Thoát sandbox worse_query";
 "hotd0g sandbox escape" = "Thoát sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Liệt kê container bằng fsgetpath";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Bản địa hóa 30 ngôn ngữ, tab Trình cập nhật, quy trình cập nhật SideStore/LiveContainer, quy trình build & phát hành và bản địa hóa của nó";
+"30-language localization" = "Bản địa hóa 30 ngôn ngữ";
 "Simplified Chinese localization and shared localization helper" = "Bản địa hóa tiếng Trung giản thể và trình hỗ trợ bản địa hóa dùng chung";
 "Korean localization" = "Bản địa hóa tiếng Hàn";
 "Russian localization" = "Bản địa hóa tiếng Nga";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Cài bằng TrollStore";
 "Download in Browser" = "Tải trong trình duyệt";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Cài bằng TrollStore” cần bật Lược đồ URL trong cài đặt của TrollStore; nếu không iOS sẽ mở ứng dụng Kính lúp. “Tải trong trình duyệt” lưu tệp .tipa để mở trong TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Không sao chép: %@ chứa các thay đổi của cùng cơ sở dữ liệu SQLite chưa có trong %@, nên bản sao sẽ thiếu chúng. Hãy thử lại khi ứng dụng đã lưu chúng, thường là sau khi đóng.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Không sao chép: %@ thuộc cơ sở dữ liệu SQLite %@ và chỉ được sao chép cùng với nó.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Đã tìm thấy một lần khôi phục bị gián đoạn, nhưng không đọc được nhật ký phục hồi của nó. Nhật ký đã được để riêng để các lần khôi phục mới hoạt động lại. Dữ liệu trước lần khôi phục đó được giữ trong Bản sao lưu.";
+"(The first %@ of %@ are shown.)" = "(Đang hiển thị %@ đầu tiên trong %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Chỉ phần đầu của giá trị này được hiển thị. Để xem toàn bộ, hãy xuất kết quả hoặc chọn một phần ngắn hơn bằng SQL, ví dụ substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Chỉ phần đầu của giá trị này được hiển thị. Hiển thị toàn bộ? Văn bản rất dài có thể mất một lúc để xuất hiện.";
+"Show Whole Value" = "Hiển thị toàn bộ giá trị";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Giá trị này quá lớn để hiển thị ở đây. Hãy xuất bảng hoặc chọn một phần ngắn hơn bằng SQL, ví dụ substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Không thể đọc giá trị. Có thể nó đã thay đổi; hãy quay lại và mở lại hàng.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 liên kết hoặc tệp đặc biệt không có trong ZIP; ZIP không thể chứa nó.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu liên kết hoặc tệp đặc biệt không có trong ZIP; ZIP không thể chứa chúng.";
+"%@ (%lu items left out)" = "%@ (bỏ qua %lu mục)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Danh sách thuộc tính quá lớn để chuyển toàn bộ cho script; script chỉ thấy một phần.";

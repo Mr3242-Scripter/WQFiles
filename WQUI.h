@@ -10,14 +10,16 @@ NS_ASSUME_NONNULL_BEGIN
 
 static inline UIBarButtonItemStyle wq_primary_button_style(void)
 {
-#if defined(__IPHONE_OS_VERSION_MAX_ALLOWED) && __IPHONE_OS_VERSION_MAX_ALLOWED >= 260000
     if (@available(iOS 26.0, *)) return UIBarButtonItemStyleProminent;
-#endif
     return UIBarButtonItemStylePlain;
 }
 
 dispatch_queue_t wq_io(void);
 void wq_alert(UIViewController *host, NSString *title, NSString *_Nullable message);
+// For outcomes that must not be lost (a restore, launch recovery): waits
+// while the app is in the background or another message is up, and then
+// shows it on the screen in front if `host` is gone or covered.
+void wq_alert_kept(UIViewController *_Nullable host, NSString *title, NSString *_Nullable message);
 // Runs `handler` instead of going back (to ask about unsaved changes first).
 // iOS 16+: the navigation item's backAction. iOS 15: a Back button in its
 // place that runs the same handler (the swipe-back gesture isn't covered).
@@ -88,10 +90,14 @@ BOOL wq_has_chosen_icon(NSString *bundleID);
 void wq_set_chosen_icon(NSString *bundleID, UIImage *_Nullable image, void (^_Nullable completion)(BOOL saved));
 // App Store search by name (the region's store, then those of the user's
 // languages); results as WQStoreIconsSearchResults, nil when no store answered.
-// Completions run on the main thread.
-void wq_store_search(NSString *term, void (^completion)(NSArray<NSDictionary *> *_Nullable results));
+// Completions run on the main thread. `cancel` (may be nil): once set, the
+// remaining requests stop and the completion runs with what was found so far.
+@class WQStoreCancel;
+void wq_store_search(NSString *term, WQStoreCancel *_Nullable cancel, void (^completion)(NSArray<NSDictionary *> *_Nullable results));
 UIImage *_Nullable wq_decode_icon_thumbnail(NSData *_Nullable data);
-void wq_store_download_icon(NSURL *artwork, void (^completion)(UIImage *_Nullable image));
+// `reached`: the App Store sent the picture (an image is nil then only when
+// it couldn't be decoded), as opposed to no answer.
+void wq_store_download_icon(NSURL *artwork, WQStoreCancel *_Nullable cancel, void (^completion)(UIImage *_Nullable image, BOOL reached));
 // Redraws the visible rows (not while editing, so a selection survives).
 void wq_reload_visible_rows(UITableView *tableView);
 // Excluded apps: left out of Apps and the Cache Cleaner (never selected or

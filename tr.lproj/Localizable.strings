@@ -1070,7 +1070,7 @@
 "Empty Folder" = "Boş Klasör";
 "There are no files or folders in here." = "Burada dosya veya klasör yok.";
 "Empty" = "Boş";
-"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Denetlenen %lu uygulama klasörünün hiçbiri, erişim önbelleği onarıldıktan sonra bile açılamadı. WQ Files'ın App Group'unu paylaşan başka bir uygulama (örneğin LiveContainer'da) engel olabilir: onu kapatın, ardından Erişim Önbelleğini Sıfırla'ya ve Tekrar Dene'ye dokunun. Böyle kalırsa Log'u gönderin.";
+"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Denetlenen %lu uygulama klasörünün hiçbiri, erişim önbelleği onarıldıktan sonra bile açılamadı. WQ Files'ın App Group'unu paylaşan başka bir uygulama (örneğin LiveContainer'da) engel olabilir: onu kapatın, ardından Erişim Önbelleğini Sıfırla'ya ve Tekrar Dene'ye dokunun. Böyle kalırsa Günlüğü gönderin.";
 "Invert Selection" = "Seçimi Tersine Çevir";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ normal bir dosya değil, bu yüzden geri yüklenen veritabanı başka verileri açabilir. Onu kaldırın ve yeniden geri yükleyin.";
 "%@ could not be reset: %@" = "%@ sıfırlanamadı: %@";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (satır %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Değiştirilmedi: %@, aynı SQLite veritabanının henüz %@ içinde olmayan değişikliklerini tutuyor. Dosyalarından yalnızca birini taşımak veya yeniden adlandırmak bunları kaybettirir.";
 "This folder changed while it was being read. Reload the page." = "Bu klasör okunurken değişti. Sayfayı yeniden yükleyin.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu okunamayan öge dışarıda bırakıldı)";
 "Replace Existing Files" = "Mevcut Dosyaları Değiştir";
 "Replace Existing Files is off. Reload the page." = "“Mevcut Dosyaları Değiştir” kapalı. Sayfayı yeniden yükleyin.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Dosyaları buraya bırakın veya “Dosya Yükle” seçeneğini kullanın. Aynı adlı dosya değiştirilir; eskisi aygıttaki “Dosya Yedekleri” içinde saklanır.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Hariç tut";
 "Include" = "Dahil et";
 "Hide in Apps and the Cache Cleaner" = "Uygulamalar’da ve Önbellek Temizleyici’de gizle";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Hariç tutulan uygulamalar Uygulamalar’da ve Önbellek Temizleyici’de görünmez, bu yüzden hiç temizlenmez. Yeniden dahil etmek için bir uygulamaya dokunun veya üzerinde kaydırın.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Hariç tutulan uygulamalar Uygulamalar'da ve Önbellek Temizleyici'de görünmez, Kestirmeler'deki “Tüm Uygulama Önbelleklerini Temizle” da onları atlar. “Uygulama önbelleğini temizle” belirttiğiniz bir uygulamayı yine de temizler. Yeniden dahil etmek için bir uygulamaya dokunun veya üzerinde kaydırın.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Hariç tutulan uygulama yok. Bir uygulamayı Uygulamalar’ın ve Önbellek Temizleyici’nin dışında tutmak için orada uygulamaya dokunup basılı tutun ve Hariç tut’u seçin.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Otomatik";
 "hotd0g Local Setup" = "hotd0g Yerel Kurulum";
 "Ready" = "Hazır";
+"Not checked yet" = "Henüz denetlenmedi";
 "Choose On My iPhone folder" = "iPhone'umda klasörü seç";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g zamanında yanıt vermedi. Siri Kestirmeleri hizmeti yavaş veya takılmış olabilir: cihazı yeniden başlatın (veya jailbreak yapılmışsa siriactionsd'yi sonlandırın) ve tekrar deneyin; Günlük'e bakın.";
 "Access Route" = "Erişim Yolu";
@@ -1365,7 +1365,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Taşıyıcı kaydedildi, ancak hotd0g bir klasörü listeleyemedi: %@\n\nAyrıntılar için Log'a bakın.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g yerel kurulumu: iOS 18 ve iOS 27'de hotd0g bir FileProvider yer imi gerektirir; iOS 16/17'de gerekmez. iCloud Drive kapalıyken On My iPhone altında bir klasörü bir kez seçin; seçilen klasör okunmaz. worse_query'nin zaten çalıştığı yerlerde bu isteğe bağlıdır — yalnızca hotd0g'nin daha hızlı doğrudan listelemesi içindir. iOS 18 ve yamalı iOS 27.3'te WQ Files, tüm dosyaları taramak yerine uygulama klasörlerini hotd0g üzerinden listeler.";
 "%@. The previous data was put back.%@" = "%@. Önceki veriler geri yüklendi.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ve önceki verileri geri yüklemek de başarısız oldu (%@). %@ yedeğinde; Log'a bakın.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ve önceki verileri geri yüklemek de başarısız oldu (%@). %@ yedeğinde; Günlüğe bakın.%@";
 "%@ Some selected backups may still exist." = "%@ Seçilen bazı yedekler hâlâ mevcut olabilir.";
 "Cannot inspect the backup manifest (errno %d)" = "Yedek bildirimi incelenemiyor (errno %d)";
 "%@ is not a directory" = "%@ bir klasör değil";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "worse_query sandbox kaçışı";
 "hotd0g sandbox escape" = "hotd0g sandbox kaçışı";
 "Container enumeration with fsgetpath" = "fsgetpath ile kapsayıcı listeleme";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "30 dilde yerelleştirme, güncelleyici sekmesi, SideStore/LiveContainer güncelleme akışı, derleme ve yayın iş akışı ve yerelleştirmesi";
+"30-language localization" = "30 dilde yerelleştirme";
 "Simplified Chinese localization and shared localization helper" = "Basitleştirilmiş Çince yerelleştirme ve paylaşılan yerelleştirme yardımcısı";
 "Korean localization" = "Korece yerelleştirme";
 "Russian localization" = "Rusça yerelleştirme";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "TrollStore ile yükle";
 "Download in Browser" = "Tarayıcıda indir";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore ile yükle” için TrollStore ayarlarında URL Şeması açık olmalı; aksi halde iOS Büyüteç uygulamasını açar. “Tarayıcıda indir” .tipa dosyasını TrollStore’da açmak üzere kaydeder.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Kopyalanmadı: %@, aynı SQLite veritabanının henüz %@ içinde olmayan değişikliklerini tutuyor; bir kopyada bunlar eksik olurdu. Uygulaması bunları kaydettikten sonra, genelde kapandıktan sonra yeniden deneyin.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Kopyalanmadı: %@, %@ SQLite veritabanına ait ve yalnızca onunla birlikte kopyalanır.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Yarıda kalmış bir geri yükleme bulundu ancak kurtarma günlüğü okunamıyor. Yeni geri yüklemelerin yeniden çalışması için kenara alındı. O geri yüklemeden önceki veriler Yedekler'de saklanıyor.";
+"(The first %@ of %@ are shown.)" = "(İlk %@ gösteriliyor; toplam %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Bu değerin yalnızca başı gösteriliyor. Tamamını görmek için sonucu dışa aktarın veya SQL ile daha kısa bir bölüm seçin, örneğin substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Bu değerin yalnızca başı gösteriliyor. Tamamı gösterilsin mi? Çok uzun metnin görünmesi biraz sürebilir.";
+"Show Whole Value" = "Değerin Tamamını Göster";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Bu değer burada gösterilemeyecek kadar büyük. Tabloyu dışa aktarın veya SQL ile daha kısa bir bölüm seçin, örneğin substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Değer okunamadı. Değişmiş olabilir; geri dönüp satırı yeniden açın.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 bağlantı veya özel dosya ZIP'te değil; ZIP bunu tutamaz.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu bağlantı veya özel dosya ZIP'te değil; ZIP bunları tutamaz.";
+"%@ (%lu items left out)" = "%@ (%lu öğe dışarıda bırakıldı)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Özellik listesi betiğe bütün olarak verilemeyecek kadar büyüktü; betik yalnızca bir kısmını gördü.";

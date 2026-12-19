@@ -1191,7 +1191,7 @@
 "Release Notes" = "Бележки към изданието";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Приложението продължи да променя файловете си по време на копирането. Затворете го с плъзгане в превключвателя на приложения, изчакайте и опитайте отново.";
 "WQ Files Quit Unexpectedly" = "WQ Files се затвори неочаквано";
-"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "При последното стартиране WQ Files се срина. Докладът е в журнала. Приложете го към сигнал за проблем в GitHub, за да помогнете за отстраняването на причината.";
+"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "При последното стартиране WQ Files се срина. Докладът е в дневника. Приложете го към сигнал за проблем в GitHub, за да помогнете за отстраняването на причината.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Изберете архив на група приложения, споделен от WQ Files: ZIP файла или разархивираната папка.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Тук има няколко архива на групи приложения (%@). Изберете една от тези папки.";
 "No App Group backup made by WQ Files was found in it." = "Тук не е намерен архив на група приложения, създаден с WQ Files.";
@@ -1210,7 +1210,7 @@
 "A restore brings these back." = "Възстановяването връща тези файлове.";
 "A restore removes these." = "Възстановяването премахва тези файлове.";
 "These files have the same size as in the backup, but could not be read to compare them." = "Тези файлове са със същия размер като в архива, но не можаха да бъдат прочетени за сравнение.";
-"The first %lu are shown; the Log lists all of them." = "Показани са първите %lu. Пълният списък е в журнала.";
+"The first %lu are shown; the Log lists all of them." = "Показани са първите %lu. Пълният списък е в дневника.";
 "Compare with Current Data…" = "Сравняване с текущите данни…";
 "Comparing %@ with the backup…" = "Сравняване на %@ с архива…";
 "Comparing %@: %lu of %lu…" = "Сравняване на %@: %lu от %lu…";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (ред %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Без промяна: %@ съдържа промени в същата SQLite база данни, които още не са в %@. Преместването или преименуването само на един от файловете ѝ ще ги загуби.";
 "This folder changed while it was being read. Reload the page." = "Тази папка се промени, докато се четеше. Презаредете страницата.";
-"%@ (%lu unreadable items left out)" = "%@ (пропуснати %lu нечетими елемента)";
 "Replace Existing Files" = "Замяна на съществуващи файлове";
 "Replace Existing Files is off. Reload the page." = "„Замяна на съществуващи файлове“ е изключено. Презаредете страницата.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Пуснете файлове тук или използвайте „Качване на файлове“. Файл със същото име се заменя; старият се пази в „Резервни копия на файлове“ на устройството.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Изключване";
 "Include" = "Включване";
 "Hide in Apps and the Cache Cleaner" = "Скриване в Приложения и Почистване на кеша";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Изключените приложения не се показват в Приложения и в Почистване на кеша, затова никога не се почистват. Докоснете приложение или плъзнете върху него, за да го включите отново.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Изключените приложения не се показват в Приложения и в Почистване на кеша, а „Изчистване на кеша на всички приложения“ в Бързи команди ги пропуска. „Изчистване на кеша на приложение“ все още почиства приложение, което посочите. Докоснете приложение или плъзнете по него, за да го включите отново.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Няма изключени приложения. За да оставите приложение извън Приложения и Почистване на кеша, задръжте върху него и изберете Изключване.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Автоматично";
 "hotd0g Local Setup" = "Локална настройка на hotd0g";
 "Ready" = "Готово";
+"Not checked yet" = "Все още не е проверено";
 "Choose On My iPhone folder" = "Избор на папка в „На iPhone“";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g не отговори навреме. Услугата Siri Shortcuts може да е бавна или блокирала: рестартирайте устройството (или, при джейлбрейк, прекратете siriactionsd) и опитайте отново; вижте дневника.";
 "Access Route" = "Път за достъп";
@@ -1365,7 +1365,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Носителят е запазен, но hotd0g не можа да изброи папка: %@\n\nВижте Log за подробности.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локална настройка на hotd0g: в iOS 18 и iOS 27 hotd0g се нуждае от отметка FileProvider; iOS 16/17 не се нуждаят от такава. Когато iCloud Drive е изключен, изберете веднъж папка в On My iPhone; избраната папка не се чете. Където worse_query вече работи, това е по избор — само за по-бързото директно изброяване на hotd0g. В iOS 18 и в поправения iOS 27.3 WQ Files изброява папките на приложенията чрез hotd0g, вместо да сканира всички файлове.";
 "%@. The previous data was put back.%@" = "%@. Предишните данни бяха възстановени.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, а връщането на предишните данни също е неуспешно (%@). Те са в резервно копие %@; вижте Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, а връщането на предишните данни също е неуспешно (%@). Те са в резервно копие %@; вижте дневника.%@";
 "%@ Some selected backups may still exist." = "%@ Някои избрани резервни копия може все още да съществуват.";
 "Cannot inspect the backup manifest (errno %d)" = "Не може да се прегледа манифестът на резервното копие (errno %d)";
 "%@ is not a directory" = "%@ не е папка";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "Излизане от sandbox worse_query";
 "hotd0g sandbox escape" = "Излизане от sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Изброяване на контейнери с fsgetpath";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Локализация на 30 езика, раздел за актуализации, процес на актуализиране SideStore/LiveContainer, работен процес за изграждане и издаване и неговата локализация";
+"30-language localization" = "Локализация на 30 езика";
 "Simplified Chinese localization and shared localization helper" = "Локализация на опростен китайски и споделен помощник за локализация";
 "Korean localization" = "Корейска локализация";
 "Russian localization" = "Руска локализация";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Инсталиране с TrollStore";
 "Download in Browser" = "Изтегляне в браузъра";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Инсталиране с TrollStore“ изисква включена URL схема в настройките на TrollStore; иначе iOS отваря приложението Лупа. „Изтегляне в браузъра“ запазва .tipa файла за отваряне в TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Не е копирано: %@ съдържа промени на същата SQLite база данни, които още не са в %@, така че копието няма да ги има. Опитайте отново, след като приложението ги запише, обикновено след затварянето му.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Не е копирано: %@ принадлежи към SQLite базата данни %@ и се копира само заедно с нея.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Открито е прекъснато възстановяване, но дневникът му за възстановяване не може да бъде прочетен. Той е оставен настрана, за да работят отново новите възстановявания. Данните отпреди това възстановяване се пазят в Резервни копия.";
+"(The first %@ of %@ are shown.)" = "(Показани са първите %@ от %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Показано е само началото на тази стойност. За да я видите цялата, експортирайте резултата или изберете по-къса част със SQL, например substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Показано е само началото на тази стойност. Да се покаже ли цялата? Много дълъг текст може да се появи със закъснение.";
+"Show Whole Value" = "Покажи цялата стойност";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Тази стойност е твърде голяма, за да се покаже тук. Експортирайте таблицата или изберете по-къса част със SQL, например substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Стойността не може да бъде прочетена. Може да се е променила; върнете се и отворете реда отново.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 връзка или специален файл не е в ZIP; ZIP не може да го съдържа.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu връзки или специални файла не са в ZIP; ZIP не може да ги съдържа.";
+"%@ (%lu items left out)" = "%@ (пропуснати елементи: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Списъкът със свойства беше твърде голям, за да се подаде цял на скрипта; той видя само част от него.";

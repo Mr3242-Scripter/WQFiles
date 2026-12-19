@@ -327,9 +327,9 @@
 "Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "La récupération automatique de %@ a échoué : %@. La sauvegarde de sécurité est %@ ; consultez le journal.";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "Une restauration interrompue a été détectée avec un état de récupération inconnu. Le journal a été conservé pour une récupération manuelle.";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "Une restauration interrompue a été détectée, mais son journal de récupération est invalide. Le journal a été conservé pour une récupération manuelle%@.";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "La restauration interrompue de %@ a été récupérée, mais son journal n’a pas pu être validé (%@). Il sera vérifié à nouveau au prochain lancement.";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "La restauration interrompue de %@ a été récupérée. Son journal validé sera nettoyé au prochain lancement (%@).";
-"An interrupted restore of %@ was recovered from its safety backup." = "La restauration interrompue de %@ a été récupérée depuis sa sauvegarde de sécurité.";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration, mais son journal n’a pas pu être validé (%@). Il sera vérifié à nouveau au prochain lancement.";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration. Son journal validé sera nettoyé au prochain lancement (%@).";
+"An interrupted restore of %@ was recovered from its safety backup." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration à partir de la copie de sécurité.";
 "The backup is not safe to restore (%@). Nothing was changed." = "La sauvegarde ne peut pas être restaurée en toute sécurité (%@). Rien n’a été modifié.";
 "%lu of %lu apps" = "%lu apps sur %lu";
 "%lu apps · %@ of app data" = "%lu apps · %@ de données d’app";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (ligne %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Non modifié : %@ contient des modifications de la même base de données SQLite qui ne sont pas encore dans %@. Déplacer ou renommer un seul de ses fichiers les perdrait.";
 "This folder changed while it was being read. Reload the page." = "Ce dossier a changé pendant sa lecture. Rechargez la page.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu éléments illisibles omis)";
 "Replace Existing Files" = "Remplacer les fichiers existants";
 "Replace Existing Files is off. Reload the page." = "« Remplacer les fichiers existants » est désactivé. Rechargez la page.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Déposez des fichiers ici ou utilisez « Téléverser des fichiers ». Un fichier du même nom est remplacé ; l’ancien est conservé dans « Sauvegardes de fichiers » sur l’appareil.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Exclure";
 "Include" = "Inclure";
 "Hide in Apps and the Cache Cleaner" = "Masquer dans Apps et le Nettoyeur de cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Les apps exclues n’apparaissent ni dans Apps ni dans le Nettoyeur de cache : elles ne sont donc jamais nettoyées. Touchez une app ou balayez-la pour l’inclure à nouveau.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Les apps exclues n’apparaissent ni dans Apps ni dans le Nettoyeur de cache, et « Vider les caches de toutes les apps » dans Raccourcis les ignore. « Vider les caches d’une app » nettoie toujours une app que vous indiquez. Touchez une app ou balayez-la pour l’inclure à nouveau.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Aucune app exclue. Pour retirer une app d’Apps et du Nettoyeur de cache, maintenez-la enfoncée et choisissez Exclure.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Automatique";
 "hotd0g Local Setup" = "Configuration locale de hotd0g";
 "Ready" = "Prêt";
+"Not checked yet" = "Pas encore vérifié";
 "Choose On My iPhone folder" = "Choisir un dossier Sur mon iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g n’a pas répondu à temps. Le service Raccourcis Siri est peut-être lent ou bloqué : redémarrez l’appareil (ou, s’il est jailbreaké, forcez l’arrêt de siriactionsd) et réessayez ; consultez le journal.";
 "Access Route" = "Voie d’accès";
@@ -1365,7 +1365,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Le porteur est enregistré, mais hotd0g n’a pas pu lister un dossier : %@\n\nConsultez Log pour plus de détails.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configuration locale de hotd0g : sous iOS 18 et iOS 27, hotd0g nécessite un signet FileProvider ; iOS 16/17 n’en nécessitent aucun. Si iCloud Drive est désactivé, choisissez une fois un dossier sous On My iPhone ; le dossier sélectionné n’est pas lu. Là où worse_query fonctionne déjà, cette étape est facultative — uniquement pour la liste directe plus rapide de hotd0g. Sous iOS 18 et iOS 27.3 corrigé, WQ Files liste les dossiers d’apps via hotd0g au lieu de scanner tous les fichiers.";
 "%@. The previous data was put back.%@" = "%@. Les données précédentes ont été restaurées.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, et la remise en place des données précédentes a aussi échoué (%@). Elles sont dans la sauvegarde %@ ; consultez le Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, et la remise en place des données précédentes a aussi échoué (%@). Elles sont dans la sauvegarde %@ ; consultez le Journal.%@";
 "%@ Some selected backups may still exist." = "%@ Certaines sauvegardes sélectionnées peuvent encore exister.";
 "Cannot inspect the backup manifest (errno %d)" = "Impossible d’inspecter le manifeste de sauvegarde (errno %d)";
 "%@ is not a directory" = "%@ n’est pas un dossier";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "Échappement du bac à sable worse_query";
 "hotd0g sandbox escape" = "Échappement du bac à sable hotd0g";
 "Container enumeration with fsgetpath" = "Énumération des conteneurs avec fsgetpath";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Localisation en 30 langues, onglet Mise à jour, flux de mise à jour SideStore/LiveContainer, workflow de build et de release et sa localisation";
+"30-language localization" = "Localisation en 30 langues";
 "Simplified Chinese localization and shared localization helper" = "Localisation en chinois simplifié et assistant de localisation partagé";
 "Korean localization" = "Localisation coréenne";
 "Russian localization" = "Localisation russe";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Installer avec TrollStore";
 "Download in Browser" = "Télécharger dans le navigateur";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "« Installer avec TrollStore » nécessite que le schéma d’URL soit activé dans les réglages de TrollStore ; sinon iOS ouvre l’app Loupe. « Télécharger dans le navigateur » enregistre le .tipa à ouvrir dans TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Non copié : %@ contient des modifications de la même base SQLite qui ne sont pas encore dans %@ ; une copie ne les aurait pas. Réessayez quand son app les aura enregistrées, généralement après sa fermeture.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Non copié : %@ appartient à la base SQLite %@ et n’est copié qu’avec elle.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Une restauration interrompue a été trouvée, mais son journal de récupération est illisible. Il a été mis de côté pour que les nouvelles restaurations fonctionnent à nouveau. Les données d’avant cette restauration sont conservées dans Sauvegardes.";
+"(The first %@ of %@ are shown.)" = "(Les premiers %@ sur %@ sont affichés.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Seul le début de cette valeur est affiché. Pour la voir en entier, exportez le résultat ou sélectionnez une partie plus courte en SQL, par exemple substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Seul le début de cette valeur est affiché. L’afficher en entier ? Un texte très long peut mettre un moment à apparaître.";
+"Show Whole Value" = "Afficher toute la valeur";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Cette valeur est trop volumineuse pour être affichée ici. Exportez la table ou sélectionnez une partie plus courte en SQL, par exemple substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "La valeur n’a pas pu être lue. Elle a peut-être changé ; revenez en arrière et rouvrez la ligne.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 lien ou fichier spécial n’est pas dans le ZIP ; un ZIP ne peut pas le contenir.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu liens ou fichiers spéciaux ne sont pas dans le ZIP ; un ZIP ne peut pas les contenir.";
+"%@ (%lu items left out)" = "%@ (%lu éléments omis)";
+"The property list was too large to pass to the script whole; it saw part of it." = "La liste de propriétés était trop volumineuse pour être transmise entière au script ; il n’en a vu qu’une partie.";

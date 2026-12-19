@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (%@행)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "변경되지 않음: %@에 아직 %@에 반영되지 않은 같은 SQLite 데이터베이스의 변경 사항이 있습니다. 파일 하나만 이동하거나 이름을 변경하면 이 변경 사항이 손실됩니다.";
 "This folder changed while it was being read. Reload the page." = "읽는 동안 이 폴더가 변경되었습니다. 페이지를 새로 고치십시오.";
-"%@ (%lu unreadable items left out)" = "%@ (읽을 수 없는 항목 %lu개 제외됨)";
 "Replace Existing Files" = "기존 파일 대치";
 "Replace Existing Files is off. Reload the page." = "‘기존 파일 대치’이(가) 꺼져 있습니다. 페이지를 새로 고치십시오.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "여기에 파일을 놓거나 ‘파일 업로드’을(를) 사용하십시오. 같은 이름의 파일은 대치되며, 이전 파일은 기기의 ‘파일 백업’에 보관됩니다.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "제외";
 "Include" = "포함";
 "Hide in Apps and the Cache Cleaner" = "앱 및 캐시 정리기에서 숨기기";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "제외된 앱은 앱과 캐시 정리기에 나타나지 않으므로 정리되지 않습니다. 다시 포함하려면 앱을 탭하거나 앱을 쓸어넘기세요.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "제외된 앱은 앱과 캐시 클리너에 나타나지 않으며, 단축어의 '모든 앱 캐시 비우기'도 이를 건너뜁니다. '앱 캐시 정리'은(는) 지정한 앱을 계속 정리합니다. 앱을 탭하거나 스와이프하면 다시 포함됩니다.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "제외된 앱이 없습니다. 앱과 캐시 정리기에서 앱을 빼려면 해당 앱을 길게 누른 다음 제외를 선택하세요.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "자동";
 "hotd0g Local Setup" = "hotd0g 로컬 설정";
 "Ready" = "준비됨";
+"Not checked yet" = "아직 확인되지 않음";
 "Choose On My iPhone folder" = "‘나의 iPhone’ 폴더 선택";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g가 제때 응답하지 않았습니다. Siri 단축어 서비스가 느리거나 멈췄을 수 있습니다. 기기를 재시동하고(탈옥된 경우 siriactionsd를 종료하고) 다시 시도하십시오. 로그를 참조하십시오.";
 "Access Route" = "접근 경로";
@@ -1365,7 +1365,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "캐리어는 저장되었지만 hotd0g가 폴더를 나열하지 못했습니다: %@\n\n자세한 내용은 Log를 참조하세요.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g 로컬 설정: iOS 18 및 iOS 27에서 hotd0g에는 FileProvider 북마크가 필요하며 iOS 16/17에서는 필요하지 않습니다. iCloud Drive가 꺼져 있으면 On My iPhone 아래에서 폴더를 한 번 선택하세요. 선택한 폴더는 읽지 않습니다. worse_query가 이미 동작하는 환경에서는 이는 선택 사항이며 hotd0g의 더 빠른 직접 나열을 위한 것입니다. iOS 18 및 패치된 iOS 27.3에서 WQ Files는 모든 파일을 스캔하는 대신 hotd0g를 통해 앱 폴더를 나열합니다.";
 "%@. The previous data was put back.%@" = "%@. 이전 데이터가 복원되었습니다.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, 이전 데이터를 복원하는 것도 실패했습니다(%@). 백업 %@에 있습니다. Log를 참조하세요.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, 이전 데이터를 복원하는 것도 실패했습니다(%@). 백업 %@에 있습니다. 로그를 참조하세요.%@";
 "%@ Some selected backups may still exist." = "%@ 선택한 백업 중 일부가 여전히 존재할 수 있습니다.";
 "Cannot inspect the backup manifest (errno %d)" = "백업 매니페스트를 검사할 수 없음 (errno %d)";
 "%@ is not a directory" = "%@은(는) 디렉터리가 아닙니다";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "worse_query 샌드박스 탈출";
 "hotd0g sandbox escape" = "hotd0g 샌드박스 탈출";
 "Container enumeration with fsgetpath" = "fsgetpath를 이용한 컨테이너 열거";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "30개 언어 현지화, 업데이트 탭, SideStore/LiveContainer 업데이트 흐름, 빌드 및 릴리스 워크플로와 그 현지화";
+"30-language localization" = "30개 언어 현지화";
 "Simplified Chinese localization and shared localization helper" = "간체 중국어 현지화 및 공통 현지화 도우미";
 "Korean localization" = "한국어 현지화";
 "Russian localization" = "러시아어 현지화";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "TrollStore로 설치";
 "Download in Browser" = "브라우저에서 다운로드";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "‘TrollStore로 설치’를 사용하려면 TrollStore 설정에서 URL 스킴을 켜야 합니다. 꺼져 있으면 iOS가 돋보기 앱을 엽니다. ‘브라우저에서 다운로드’는 TrollStore에서 열 .tipa 파일을 저장합니다.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "복사하지 않음: %@에 같은 SQLite 데이터베이스의 변경 사항 중 아직 %@에 없는 내용이 있어 사본에서 빠지게 됩니다. 앱이 이를 저장한 후(보통 앱을 닫은 후) 다시 시도하십시오.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "복사하지 않음: %@은(는) SQLite 데이터베이스 %@에 속하며 그것과 함께만 복사됩니다.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "중단된 복원이 발견되었지만 해당 복구 저널을 읽을 수 없습니다. 새 복원이 다시 작동하도록 따로 보관했습니다. 그 복원 이전의 데이터는 백업에 남아 있습니다.";
+"(The first %@ of %@ are shown.)" = "(처음 %@만 표시됩니다. 전체는 %@입니다.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "이 값은 앞부분만 표시됩니다. 전체를 보려면 결과를 내보내거나 SQL로 더 짧은 부분을 선택하세요(예: substr(c, 1, 100000)).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "이 값은 앞부분만 표시됩니다. 전체를 표시할까요? 매우 긴 텍스트는 나타나는 데 시간이 걸릴 수 있습니다.";
+"Show Whole Value" = "전체 값 보기";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "이 값은 너무 커서 여기에 표시할 수 없습니다. 테이블을 내보내거나 SQL로 더 짧은 부분을 선택하세요(예: substr(c, 1, 100000)).";
+"The value could not be read. It may have changed; go back and open the row again." = "값을 읽을 수 없습니다. 값이 변경되었을 수 있습니다. 돌아가서 행을 다시 여세요.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "링크 또는 특수 파일 1개는 ZIP에 없습니다. ZIP에는 담을 수 없습니다.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "링크 또는 특수 파일 %lu개는 ZIP에 없습니다. ZIP에는 담을 수 없습니다.";
+"%@ (%lu items left out)" = "%@(%lu개 항목 제외됨)";
+"The property list was too large to pass to the script whole; it saw part of it." = "속성 목록이 너무 커서 스크립트에 전부 전달하지 못했습니다. 스크립트는 일부만 보았습니다.";

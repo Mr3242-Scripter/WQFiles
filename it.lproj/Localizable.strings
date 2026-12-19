@@ -1183,7 +1183,7 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Dopo un ripristino riuscito quel backup viene eliminato (Conserva dati prima del ripristino è disattivato).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "L'App Group %@ contiene di nuovo i file del backup. I dati precedenti non sono stati conservati (Conserva dati prima del ripristino è disattivato).";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "L'App Group %@ contiene di nuovo i file del backup. I dati precedenti sono conservati come backup %@.%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "La copia non corrisponde all'originale (%@); il registro elenca tutte le differenze";
+"The copy doesn't match the original (%@); the Log lists every difference" = "La copia non corrisponde all'originale (%@); il Log elenca tutte le differenze";
 "Release Notes" = "Note di rilascio";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "L'app ha continuato a modificare i suoi file durante la copia. Chiudila (scorrila via nel selettore app), attendi un momento e riprova";
 "WQ Files Quit Unexpectedly" = "WQ Files si è chiuso in modo imprevisto";
@@ -1293,7 +1293,6 @@
 "%@ (line %@)" = "%@ (riga %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Non modificato: %@ contiene modifiche dello stesso database SQLite che non sono ancora in %@. Spostare o rinominare uno solo dei suoi file le perderebbe.";
 "This folder changed while it was being read. Reload the page." = "Questa cartella è cambiata durante la lettura. Ricarica la pagina.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu elementi illeggibili esclusi)";
 "Replace Existing Files" = "Sostituisci file esistenti";
 "Replace Existing Files is off. Reload the page." = "«Sostituisci file esistenti» è disattivato. Ricarica la pagina.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Trascina qui i file o usa «Carica file». Un file con lo stesso nome viene sostituito; quello vecchio resta in «Backup file» sul dispositivo.";
@@ -1301,7 +1300,7 @@
 "The app containers can't be listed on this device" = "Impossibile elencare i contenitori delle app su questo dispositivo";
 "Clean All App Caches" = "Svuota le cache di tutte le app";
 "Clean the caches of all apps" = "Svuota le cache di tutte le app";
-"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Svuota Library/Caches e tmp di tutte le app ed estensioni e restituisce il numero di byte liberati. Le app che non si possono svuotare vengono saltate (vedi il registro). Richiede «Consenti a Comandi Rapidi di modificare i file» e «Consenti eliminazione» nelle impostazioni di WQ Files.";
+"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Svuota Library/Caches e tmp di tutte le app ed estensioni e restituisce il numero di byte liberati. Le app che non si possono svuotare vengono saltate (vedi il Log). Richiede «Consenti a Comandi Rapidi di modificare i file» e «Consenti eliminazione» nelle impostazioni di WQ Files.";
 "From Photos" = "Da Foto";
 "From Files" = "Da File";
 "This image can't be used as an icon." = "Questa immagine non può essere usata come icona.";
@@ -1315,7 +1314,7 @@
 "Exclude" = "Escludi";
 "Include" = "Includi";
 "Hide in Apps and the Cache Cleaner" = "Nascondi in App e in Pulizia cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Le app escluse non compaiono in App né in Pulizia cache, quindi non vengono mai pulite. Tocca un’app o scorri su di essa per includerla di nuovo.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Le app escluse non compaiono in App né nella Pulizia cache, e «Svuota le cache di tutte le app» in Comandi Rapidi le salta. «Svuota la cache dell’app» pulisce comunque un’app che indichi. Tocca un’app o scorri su di essa per includerla di nuovo.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nessuna app esclusa. Per escludere un’app da App e da Pulizia cache, tienila premuta lì e scegli Escludi.";
 
 /* hotd0g */
@@ -1340,6 +1339,7 @@
 "Automatic" = "Automatico";
 "hotd0g Local Setup" = "Configurazione locale di hotd0g";
 "Ready" = "Pronto";
+"Not checked yet" = "Non ancora verificato";
 "Choose On My iPhone folder" = "Scegli cartella Sul mio iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g non ha risposto in tempo. Il servizio Comandi rapidi di Siri potrebbe essere lento o bloccato: riavvia il dispositivo (o, con jailbreak, termina siriactionsd) e riprova; vedi Log.";
 "Access Route" = "Via di accesso";
@@ -1408,7 +1408,7 @@
 "worse_query sandbox escape" = "Fuga dalla sandbox worse_query";
 "hotd0g sandbox escape" = "Fuga dalla sandbox hotd0g";
 "Container enumeration with fsgetpath" = "Enumerazione dei container con fsgetpath";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Localizzazione in 30 lingue, scheda Aggiornamenti, flusso di aggiornamento SideStore/LiveContainer, workflow di build e rilascio e la sua localizzazione";
+"30-language localization" = "Localizzazione in 30 lingue";
 "Simplified Chinese localization and shared localization helper" = "Localizzazione in cinese semplificato e assistente di localizzazione condiviso";
 "Korean localization" = "Localizzazione coreana";
 "Russian localization" = "Localizzazione russa";
@@ -1421,3 +1421,16 @@
 "Install with TrollStore" = "Installa con TrollStore";
 "Download in Browser" = "Scarica nel browser";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«Installa con TrollStore» richiede lo schema URL attivo nelle impostazioni di TrollStore; altrimenti iOS apre l’app Lente d’ingrandimento. «Scarica nel browser» salva il .tipa da aprire in TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Non copiato: %@ contiene modifiche dello stesso database SQLite non ancora in %@, quindi una copia non le avrebbe. Riprova quando la sua app le avrà salvate, di solito dopo la chiusura.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Non copiato: %@ appartiene al database SQLite %@ e viene copiato solo insieme a esso.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "È stato trovato un ripristino interrotto, ma il suo registro di recupero non è leggibile. È stato messo da parte, così i nuovi ripristini funzionano di nuovo. I dati di prima di quel ripristino restano nei Backup.";
+"(The first %@ of %@ are shown.)" = "(Sono mostrati i primi %@ di %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "È mostrato solo l’inizio di questo valore. Per vederlo tutto, esporta il risultato o seleziona una parte più breve con SQL, ad esempio substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "È mostrato solo l’inizio di questo valore. Mostrarlo tutto? Un testo molto lungo può richiedere un momento.";
+"Show Whole Value" = "Mostra valore intero";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Questo valore è troppo grande per essere mostrato qui. Esporta la tabella o seleziona una parte più breve con SQL, ad esempio substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Impossibile leggere il valore. Potrebbe essere cambiato; torna indietro e apri di nuovo la riga.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link o file speciale non è nello ZIP; uno ZIP non può contenerlo.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu link o file speciali non sono nello ZIP; uno ZIP non può contenerli.";
+"%@ (%lu items left out)" = "%@ (%lu elementi esclusi)";
+"The property list was too large to pass to the script whole; it saw part of it." = "La property list era troppo grande per passarla intera allo script; ne ha vista solo una parte.";

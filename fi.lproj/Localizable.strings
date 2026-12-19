@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rivi %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ei muutettu: %@ sisältää saman SQLite-tietokannan muutoksia, jotka eivät ole vielä tiedostossa %@. Vain yhden sen tiedoston siirtäminen tai nimeäminen uudelleen hävittäisi ne.";
 "This folder changed while it was being read. Reload the page." = "Tämä kansio muuttui luettaessa. Lataa sivu uudelleen.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu lukukelvotonta kohdetta jätetty pois)";
 "Replace Existing Files" = "Korvaa olemassa olevat tiedostot";
 "Replace Existing Files is off. Reload the page." = "”Korvaa olemassa olevat tiedostot” on pois päältä. Lataa sivu uudelleen.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Pudota tiedostot tähän tai käytä toimintoa ”Lataa tiedostoja”. Samanniminen tiedosto korvataan; vanha säilyy laitteella kohdassa ”Tiedostojen varmuuskopiot”.";
@@ -1319,7 +1318,7 @@
 "Exclude" = "Sulje pois";
 "Include" = "Ota mukaan";
 "Hide in Apps and the Cache Cleaner" = "Piilota Sovelluksista ja Välimuistin puhdistuksesta";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Poissuljetut sovellukset eivät näy Sovelluksissa eivätkä Välimuistin puhdistuksessa, joten niitä ei koskaan puhdisteta. Ota sovellus taas mukaan napauttamalla tai pyyhkäisemällä sitä.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Pois suljetut apit eivät näy Apeissa eikä Välimuistin siivouksessa, ja Pikakomentojen ”Tyhjennä kaikkien appien välimuistit” ohittaa ne. ”Tyhjennä apin välimuistit” siivoaa yhä nimeämäsi apin. Napauta appia tai pyyhkäise sen yli ottaaksesi sen taas mukaan.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ei poissuljettuja sovelluksia. Jos haluat jättää sovelluksen pois Sovelluksista ja Välimuistin puhdistuksesta, paina sitä pitkään ja valitse Sulje pois.";
 
 /* hotd0g */
@@ -1344,6 +1343,7 @@
 "Automatic" = "Automaattinen";
 "hotd0g Local Setup" = "hotd0g-paikallismääritys";
 "Ready" = "Valmis";
+"Not checked yet" = "Ei vielä tarkistettu";
 "Choose On My iPhone folder" = "Valitse kansio kohteesta ”Omassa iPhonessa”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ei vastannut ajoissa. Siri-pikakomentojen palvelu voi olla hidas tai jumissa: käynnistä laite uudelleen (tai jailbreakatussa laitteessa lopeta siriactionsd) ja yritä uudelleen; katso loki.";
 "Access Route" = "Käyttöreitti";
@@ -1412,7 +1412,7 @@
 "worse_query sandbox escape" = "worse_query-hiekkalaatikosta pakeneminen";
 "hotd0g sandbox escape" = "hotd0g-hiekkalaatikosta pakeneminen";
 "Container enumeration with fsgetpath" = "Säiliöiden luettelointi fsgetpathilla";
-"30-language localization, Updater tab, SideStore/LiveContainer update flow, build & release workflow and its localization" = "Lokalisointi 30 kielelle, päivitys-välilehti, SideStore/LiveContainer-päivityskulku, koonti- ja julkaisutyönkulku ja sen lokalisointi";
+"30-language localization" = "Lokalisointi 30 kielelle";
 "Simplified Chinese localization and shared localization helper" = "Yksinkertaistetun kiinan lokalisointi ja jaettu lokalisointiapuri";
 "Korean localization" = "Korean lokalisointi";
 "Russian localization" = "Venäjän lokalisointi";
@@ -1425,3 +1425,16 @@
 "Install with TrollStore" = "Asenna TrollStorella";
 "Download in Browser" = "Lataa selaimessa";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "”Asenna TrollStorella” vaatii, että URL-skeema on päällä TrollStoren asetuksissa; muuten iOS avaa Suurennuslasi-apin. ”Lataa selaimessa” tallentaa .tipa-tiedoston avattavaksi TrollStoressa.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ei kopioitu: %@ sisältää saman SQLite-tietokannan muutoksia, jotka eivät vielä ole tiedostossa %@, joten kopiosta ne puuttuisivat. Yritä uudelleen, kun apin on tallentanut ne, yleensä sen sulkeuduttua.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ei kopioitu: %@ kuuluu SQLite-tietokantaan %@ ja kopioidaan vain yhdessä sen kanssa.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Keskeytynyt palautus löytyi, mutta sen palautuslokia ei voi lukea. Se siirrettiin sivuun, jotta uudet palautukset toimivat taas. Palautusta edeltävät tiedot säilyvät Varmuuskopioissa.";
+"(The first %@ of %@ are shown.)" = "(Näytetään ensimmäiset %@ / %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Tästä arvosta näytetään vain alku. Näet sen kokonaan viemällä tuloksen tai valitsemalla lyhyemmän osan SQL:llä, esimerkiksi substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Tästä arvosta näytetään vain alku. Näytetäänkö koko arvo? Hyvin pitkän tekstin näyttäminen voi kestää hetken.";
+"Show Whole Value" = "Näytä koko arvo";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Tämä arvo on liian suuri näytettäväksi tässä. Vie taulukko tai valitse lyhyempi osa SQL:llä, esimerkiksi substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Arvoa ei voitu lukea. Se on ehkä muuttunut; palaa takaisin ja avaa rivi uudelleen.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 linkki tai erikoistiedosto ei ole ZIP-tiedostossa; ZIP ei voi sisältää sitä.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linkkiä tai erikoistiedostoa ei ole ZIP-tiedostossa; ZIP ei voi sisältää niitä.";
+"%@ (%lu items left out)" = "%@ (%lu kohdetta jätetty pois)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Ominaisuusluettelo oli liian suuri annettavaksi skriptille kokonaan; se näki siitä vain osan.";
